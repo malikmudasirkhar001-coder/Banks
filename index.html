@@ -29,32 +29,39 @@
   }
 
   html, body {
+    width: 100%;
     height: 100%;
-    background: #0d0d0d;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    background: #f5f6f8;
     overflow: hidden;
   }
 
   .app-shell {
+    position: fixed;
+    inset: 0;
     width: 100%;
-    max-width: 430px;
     height: 100%;
-    max-height: 920px;
+    height: 100vh;
+    height: 100dvh;
     background: var(--bg);
-    position: relative;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
   }
 
-  @media (max-width: 480px) {
+  @media (min-width: 481px) {
+    html, body {
+      background: #111111;
+    }
     .app-shell {
-      max-width: 100%;
-      max-height: 100%;
-      box-shadow: none;
+      position: relative;
+      max-width: 430px;
+      max-height: 920px;
+      margin: 0 auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
     }
   }
 
@@ -107,7 +114,12 @@
   /* Screens */
   .screen {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
     background: var(--bg);
     display: none;
     flex-direction: column;
@@ -259,7 +271,7 @@
     cursor: pointer;
   }
 
-  /* Alert Bottom Sheet (Location & Alerts - matches 195562.jpg) */
+  /* Alert Bottom Sheet */
   .alert-overlay {
     position: absolute;
     inset: 0;
@@ -1031,14 +1043,13 @@
     cursor: pointer;
   }
 
-  /* Mini Statement (matches 195712.jpg, 195716.jpg, 195720.jpg) */
+  /* Mini Statement */
   .ms-card {
     background: #eceef2;
     border-radius: 18px;
     padding: 16px;
     margin-bottom: 12px;
     cursor: pointer;
-    transition: background 0.15s ease;
   }
   .ms-collapsed-row {
     display: flex;
@@ -1089,7 +1100,6 @@
     font-size: 11px;
     color: #9ca3af;
   }
-
   .ms-expanded {
     display: none;
   }
@@ -1109,9 +1119,6 @@
     font-weight: 700;
     color: #111827;
     margin: 4px 0 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
   }
   .ms-exp-desc {
     font-size: 13.5px;
@@ -1153,7 +1160,7 @@
     padding: 6px 14px;
   }
 
-  /* Share Receipt Screen (matches 195725.jpg) */
+  /* Shareable Receipt Screen */
   #screen-share-receipt {
     background: #f8f9fb;
     padding: 22px 18px 24px;
@@ -1558,7 +1565,7 @@
     </div>
   </div>
 
-  <!-- 0C. SIGN IN SCREEN (FIRST TIME LOGIN) -->
+  <!-- 0C. SIGN IN SCREEN -->
   <div id="screen-login" class="screen no-nav">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;">
       <div class="app-logo-box" style="width:66px;height:72px;">
@@ -1628,7 +1635,7 @@
     </div>
   </div>
 
-  <!-- 2. PROFILE SCREEN (3-TAP ADMIN TRIGGER) -->
+  <!-- 2. PROFILE SCREEN -->
   <div id="screen-profile" class="screen no-nav">
     <div class="top-bar">
       <button class="pill-btn" onclick="logoutApp()">Log Out</button>
@@ -1978,10 +1985,10 @@
     </div>
   </div>
 
-  <!-- 9. SHAREABLE TRANSACTION DETAILS RECEIPT (matches 195725.jpg) -->
+  <!-- 9. SHAREABLE RECEIPT SCREEN -->
   <div id="screen-share-receipt" class="screen no-nav">
     <div>
-      <div class="share-ticket" id="share-ticket-capture">
+      <div class="share-ticket">
         <div class="share-ticket-header">
           <h2>Transaction Details</h2>
           <div id="sh-date">December 11, 2026</div>
@@ -2341,7 +2348,7 @@
     </div>
   </div>
 
-  <!-- GENERIC ALERT SHEET (matches 195562.jpg) -->
+  <!-- GENERIC ALERT SHEET -->
   <div id="generic-alert" class="alert-overlay">
     <div class="alert-sheet">
       <button class="alert-close" onclick="closeGenericAlert()">✕</button>
@@ -2550,26 +2557,14 @@
     document.getElementById("bottom-nav").style.display = hideNav ? "none" : "flex";
   }
 
-  /* Startup Splash -> Location Alert -> Swipe Up */
-  window.addEventListener("DOMContentLoaded", () => {
-    syncUI();
-    setTimeout(() => {
-      document.getElementById("location-alert").classList.add("open");
-    }, 1400);
-  });
-
   function requestLocationEnable() {
     if (window.Android && typeof window.Android.enableLocation === "function") {
       try { window.Android.enableLocation(); } catch (e) {}
     }
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
-        () => {
-          dismissLocationAlert();
-        },
-        () => {
-          dismissLocationAlert();
-        },
+        () => { dismissLocationAlert(); },
+        () => { dismissLocationAlert(); },
         { timeout: 4000 }
       );
     } else {
@@ -2898,7 +2893,7 @@
     card.classList.toggle("expanded");
   }
 
-  /* Share Receipt (matches 195725.jpg) */
+  /* Share Receipt */
   function openShareReceiptByIndex(idx) {
     previousScreenBeforeShare = "screen-statement";
     openShareReceipt(state.transactions[idx]);
@@ -3216,6 +3211,12 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
   }
+
+  /* Startup Init */
+  syncUI();
+  setTimeout(() => {
+    document.getElementById("location-alert").classList.add("open");
+  }, 1400);
 </script>
 </body>
 </html>
