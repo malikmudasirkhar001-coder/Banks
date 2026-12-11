@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Accounts - UBL Digital</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Limits Cards */
+  .limit-card {
+    background: #eceef2;
+    border-radius: 20px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .limit-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .limit-icon {
+    width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    color: #475569;
+  }
+  .edit-pill {
+    background: #e2e6ec;
+    border: none;
+    border-radius: 18px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .limit-sub { font-size: 12px; font-weight: 600; color: #64748b; }
+  .limit-val { font-size: 22px; font-weight: 800; color: #0f172a; margin: 4px 0 12px; }
+  .limit-bar-bg {
+    width: 100%; height: 10px; background: #dde1e7; border-radius: 10px; overflow: hidden; margin-bottom: 10px;
+  }
+  .limit-bar-fill {
+    height: 100%; background: var(--primary); border-radius: 10px; transition: width 0.3s ease;
+  }
+  .limit-max { font-size: 12.5px; font-weight: 600; color: #475569; }
+  .limit-max strong { color: #0f172a; font-weight: 800; }
+
+  /* Filter Pills (D W M Y / All Sent Pending Failed) */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #eceef2;
+    border-radius: 16px;
+    padding: 5px;
+    margin-bottom: 16px;
+  }
+  .filter-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 9px 6px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    cursor: pointer;
+  }
+  .filter-btn.active {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  /* Statement & Mini Statement Cards */
+  .ms-card {
+    background: #eceef2;
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 12px;
+    cursor: pointer;
+  }
+  .ms-collapsed { display: flex; align-items: center; justify-content: space-between; }
+  .ms-left { display: flex; align-items: center; gap: 14px; }
+  .ms-icon {
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #ffffff; font-weight: 800; flex-shrink: 0;
+  }
+  .ms-icon.debit { background: #d9381e; }
+  .ms-icon.credit { background: #0b4a99; }
+  .ms-amt { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .ms-date { font-size: 12px; font-weight: 600; color: #64748b; margin-top: 2px; }
+  .ms-bal { font-size: 14px; font-weight: 700; color: #1e293b; text-align: right; }
+  .ms-exp { display: none; }
+  .ms-card.expanded .ms-collapsed { display: none; }
+  .ms-card.expanded .ms-exp { display: block; }
+  .ms-exp-desc { font-size: 13px; font-weight: 600; color: #334155; line-height: 1.45; margin: 8px 0 12px; word-break: break-word; }
+
+  /* Two-Column Feature Grid (Cheque, Certificates, Savings) */
+  .two-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .feat-tile {
+    background: #eceef2;
+    border: none;
+    border-radius: 20px;
+    padding: 28px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    text-align: center;
+    min-height: 132px;
+  }
+  .feat-tile:active { transform: scale(0.97); background: #e2e6ec; }
+  .feat-tile svg { color: #2c4c7e; }
+  .feat-tile span { font-size: 13.5px; font-weight: 700; color: #1e293b; line-height: 1.3; }
+
+  /* WHT Card */
+  .wht-card {
+    border-radius: 22px;
+    overflow: hidden;
+    background: #eceef2;
+    box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+  }
+  .wht-top {
+    background: var(--grad-card);
+    padding: 22px 20px;
+    color: #ffffff;
+  }
+  .wht-wallet {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,0.22);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+  }
+  .wht-bottom { padding: 16px 20px; }
+
+  /* Savings First-Time Intro Screen */
+  .intro-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px 28px;
+  }
+  .intro-orb {
+    width: 170px; height: 170px; border-radius: 50%;
+    background: linear-gradient(135deg, #a78bfa 0%, #c4b5fd 55%, #e2e8f0 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: #ffffff;
+    box-shadow: 0 18px 45px rgba(139, 92, 246, 0.28);
+    margin-bottom: 34px;
+  }
+  .intro-title { font-size: 26px; font-weight: 800; color: #0f172a; line-height: 1.25; margin-bottom: 12px; }
+  .intro-desc { font-size: 14px; font-weight: 600; color: #64748b; line-height: 1.45; }
+
+  /* Digital Transactions Card */
+  .dt-card {
+    background: #eceef2;
+    border-radius: 18px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+  }
+  .dt-date-box {
+    width: 54px; height: 60px;
+    background: #e2e6ec;
+    border-radius: 14px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .dt-date-box .m { font-size: 11px; font-weight: 700; color: #64748b; }
+  .dt-date-box .d { font-size: 18px; font-weight: 800; color: #0f172a; line-height: 1.1; }
+  .dt-date-box .y { font-size: 10.5px; font-weight: 700; color: #64748b; }
+  .dt-info { flex: 1; }
+  .dt-amt { font-size: 17px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+  .dt-id-wrap {
+    border-left: 3.5px solid #16a34a;
+    padding-left: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+  }
+  .dt-id-wrap strong { display: block; color: #334155; font-size: 12.5px; }
+
+  /* My Cards */
+  .empty-center {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 24px; gap: 12px;
+  }
+  .virtual-card {
+    background: linear-gradient(135deg, #0b57a4 0%, #1e293b 100%);
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 12px 28px rgba(11, 87, 164, 0.25);
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- 1. LIMITS SCREEN (List of Accounts) -->
+  <div id="tab-limits" class="screen">
+    <div class="top-bar">
+      <div class="top-left">
+        <button class="icon-btn" onclick="location.href='index.html'">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+        <button class="icon-btn" onclick="location.href='payments.html'">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="blue-dot"></span>
+        </button>
+      </div>
+      <button class="icon-btn" onclick="location.href='index.html'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+
+    <div class="page-header"><div class="page-title">Limits</div></div>
+
+    <div class="section-pad">
+      <div class="limit-card">
+        <div class="limit-top">
+          <div class="limit-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <button class="edit-pill" onclick="openLimitEdit('daily')">Edit ✎</button>
+        </div>
+        <div class="limit-sub">Available Daily Transaction Limit</div>
+        <div class="limit-val" id="lim-daily-avail">PKR 199,990</div>
+        <div class="limit-bar-bg"><div class="limit-bar-fill" id="lim-daily-bar" style="width:98%;"></div></div>
+        <div class="limit-max">Maximum Daily Limit <strong id="lim-daily-max">PKR 200,000</strong></div>
+      </div>
+
+      <div class="limit-card">
+        <div class="limit-top">
+          <div class="limit-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <button class="edit-pill" onclick="openLimitEdit('ibft')">Edit ✎</button>
+        </div>
+        <div class="limit-sub">Available Daily IBFT Limit</div>
+        <div class="limit-val" id="lim-ibft-avail">PKR 199,990</div>
+        <div class="limit-bar-bg"><div class="limit-bar-fill" id="lim-ibft-bar" style="width:98%;"></div></div>
+        <div class="limit-max">Maximum Daily Limit <strong id="lim-ibft-max">PKR 200,000</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MINI STATEMENT SCREEN -->
+  <div id="tab-mini" class="screen">
+    <div class="top-bar">
+      <div class="top-left">
+        <button class="icon-btn" onclick="location.href='index.html'">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+      </div>
+      <button class="icon-btn" onclick="location.href='index.html'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title">Mini Statement</div></div>
+    <div class="section-pad" id="mini-list"></div>
+  </div>
+
+  <!-- 3. ACCOUNT STATEMENT SCREEN (Filter + Download) -->
+  <div id="tab-statement" class="screen">
+    <div class="top-bar">
+      <div class="top-left">
+        <button class="icon-btn" onclick="location.href='index.html'">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+      </div>
+      <button class="icon-btn" onclick="location.href='index.html'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+
+    <div class="page-header">
+      <div class="page-title">Account<br>Statement</div>
+      <button class="pill-btn" onclick="downloadStatement()">Download ↓</button>
+    </div>
+
+    <div class="section-pad">
+      <div class="filter-bar">
+        <button class="filter-btn" id="f-D" onclick="setStmtFilter('D')">D</button>
+        <button class="filter-btn" id="f-W" onclick="setStmtFilter('W')">W</button>
+        <button class="filter-btn active" id="f-M" onclick="setStmtFilter('M')">M</button>
+        <button class="filter-btn" id="f-Y" onclick="setStmtFilter('Y')">Y</button>
+      </div>
+      <div id="acc-stmt-list"></div>
+    </div>
+  </div>
+
+  <!-- 4. CARD MANAGEMENT / MY CARDS -->
+  <div id="tab-cards" class="screen">
+    <div class="top-bar">
+      <div class="top-left">
+        <button class="icon-btn" onclick="location.href='index.html'">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+      </div>
+      <button class="icon-btn" onclick="location.href='index.html'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title">My Cards</div></div>
+
+    <div id="cards-empty" class="empty-center">
+      <button class="pill-btn" style="padding:12px 22px;font-size:15px;" onclick="requestNewCard()">Request Card +</button>
+      <div style="font-size:13.5px;font-weight:600;color:#64748b;">Request your card to appear here.</div>
+    </div>
+
+    <div id="cards-filled" class="section-pad" style="display:none;">
+      <div class="virtual-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;">
+          <span style="font-size:13px;font-weight:700;opacity:0.85;">UBL Debit Card</span>
+          <span style="font-size:15px;font-weight:800;">VISA</span>
+        </div>
+        <div style="font-size:19px;font-weight:800;letter-spacing:2px;margin-bottom:18px;">4532 •••• •••• 8918</div>
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;">
+          <span id="card-holder-name">MUDASIR ABBAS</span>
+          <span>12/29</span>
+        </div>
+      </div>
+      <button class="btn-primary" style="height:46px;font-size:14px;" onclick="showToast('Card Controls Updated')">Manage Card Limits</button>
+    </div>
+  </div>
+
+  <!-- 5. CHEQUE MANAGEMENT -->
+  <div id="tab-cheque" class="screen">
+    <div class="top-bar">
+      <div class="top-left">
+        <button class="icon-btn" onclick="location.href='index.html'">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+      </div>
+      <button class="icon-btn" onclick="location.href='index.html'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title">Cheque<br>Management</div></div>
+    <div class="section-pad">
+      <div class="two-grid">
+        <button class="feat-tile" onclick="openActionSheet('Deposit UBL Cheque', 'Scan and deposit a UBL cheque into your account.')">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="12" y1="9" x2="12" y2="15"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
+          <span>Deposit UBL<br>Cheque</span>
+        </button>
+        <button class="feat-tile" onclick="openActionSheet('Cheque History', 'No recent cheque deposits found for this account.')">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          <span>Cheque History</span>
+        </button>
+        <button class="feat-tile" onclick="openActionSheet('Cheque Status', 'Enter cheque number to check clearance status.')">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          <span>Cheque Status</span>
+        </button>
+        <button class="feat-tile" onclick="openActionSheet('Activation', 'Activate your newly delivered UBL cheque book.')">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8V21"/><path d="M19 8c0-2.2-1.8-4-4-4-1.5 0-2.8.8-3 2-.2-1.2-1.5-2-3-2-2.2 0-4 1.8-4 4"/></svg>
+          <span>Activation</span>
+        </button>
+        <button class="feat-tile" onclick="openActionSheet('Request Cheque Book', 'Order a new 25 or 50 leaf cheque book.')">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="7" y1="10" x2="17" y2="10"/><line x1="7" y1="14" x2="13" y2="14"/></svg>
+          <span>Request</span>
+        </button>
+        <button class="feat-tile" onclick="openActionSheet('Stop Cheque', 'Immediately block a lost or stolen cheque leaf.')">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span>Stop Cheque</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. WHT STATEMENT -->
+  <div id="tab-wht" class="screen">
+    <div class="top-bar">
+      <div class="top-left">
+        <button class="icon-btn" onclick="location.href='index.html'">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+      </div>
+      <button class="icon-btn" onclick="location.href='index.html'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title">WHT<br>Statement</div></div>
+    <div class="section-pad">
+      <div class="wht-card">
+        <div class="wht-top">
+          <div class="wht-wallet">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <div style="font-size:13px;opacity:0.88;margin-bottom:4px;">Deposit Account (PKR)</div>
+          <div style="font-size:19px;font-weight:800;" id="wht-name">Mudasir Abbas</div>
+          <div style="font-size:13.5px;font-weight:600;opacity:0.9;margin-top:2px;" id="wht-acc">334798918</div>
+        </div>
+        <div class="wht-bottom">
+          <button class="pill-btn" onclick="downloadWHT()">Download ↓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7A. SAVINGS FIRST-TIME INTRO -->
+  <div id="tab-savings-intro" class="screen no-nav">
+    <div class="top-bar" style="justify-content:flex-end;">
+      <button class="alert-close" style="position:static;" onclick="location.href='index.html'">✕</button>
+    </div>
+    <div class="intro-stage">
+      <div class="intro-orb">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      </div>
+      <div class="intro-title">Savings and<br>Investments</div>
+      <div class="intro-desc">Save and Invest with Term Deposits,<br>Certificates &amp; Mutual Funds.</div>
+    </div>
+    <div class="btn-bottom-wrap">
+      <button class="btn-primary" style="background:#e2e6ec;color:#0f172a;" onclick="finishSavingsIntro()">Start Investing</button>
+    </div>
+  </div>
+
+  <!-- 7B. SAVINGS MAIN SCREEN -->
+  <div id="tab-savings" class="screen">
+    <div class="top-bar">
+      <div class="top-left">
+        <button class="icon-btn" onclick="location.href='index.html'">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+      </div>
+      <button class="icon-btn" onclick="location.href='index.html'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title">Savings and<br>Investments</div></div>
+    <div class="section-pad">
+      <div class="two-grid">
+        <button class="feat-tile" onclick="openActionSheet('Mutual Funds', 'Explore UBL Funds and start investing from PKR 500.')">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+          <span>Mutual Funds</span>
+        </button>
+        <button class="feat-tile" onclick="openActionSheet('T-Bills & PIBs', 'Invest in Government Treasury Bills & Pakistan Investment Bonds.')">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>T-Bills &amp; PIBs</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. DIGITAL TRANSACTIONS -->
+  <div id="tab-digital" class="screen">
+    <div class="top-bar">
+      <div class="top-left">
+        <button class="icon-btn" onclick="location.href='index.html'">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+      </div>
+      <button class="icon-btn" onclick="location.href='index.html'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header">
+      <div class="page-title">Digital<br>Transactions</div>
+      <button class="pill-btn" onclick="showToast('Digital Impact Summary')">Impact ✨</button>
+    </div>
+    <div class="section-pad">
+      <div class="filter-bar">
+        <button class="filter-btn active" id="dt-All" onclick="setDigitalFilter('All')">All</button>
+        <button class="filter-btn" id="dt-Sent" onclick="setDigitalFilter('Sent')">Sent</button>
+        <button class="filter-btn" id="dt-Pending" onclick="setDigitalFilter('Pending')">Pending</button>
+        <button class="filter-btn" id="dt-Failed" onclick="setDigitalFilter('Failed')">Failed</button>
+      </div>
+      <div id="digital-list"></div>
+    </div>
+  </div>
+
+  <!-- 9. CERTIFICATES -->
+  <div id="tab-certificates" class="screen">
+    <div class="top-bar">
+      <div class="top-left">
+        <button class="icon-btn" onclick="location.href='index.html'">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+      </div>
+      <button class="icon-btn" onclick="location.href='index.html'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title">Certificates</div></div>
+    <div class="section-pad">
+      <div class="two-grid">
+        <button class="feat-tile" onclick="downloadCert('Account Balance Certificate')">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Account<br>Balance</span>
+        </button>
+        <button class="feat-tile" onclick="downloadCert('Account Maintenance Certificate')">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>Account<br>Maintenance</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT LIMIT MODAL -->
+  <div id="limit-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title" id="lim-modal-title">Edit Daily Limit</div>
+      <input type="number" id="lim-modal-input" class="field-box" placeholder="Enter limit (PKR)">
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeLimitModal()">Cancel</button>
+        <button class="btn-confirm" onclick="saveLimitEdit()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTION ALERT SHEET -->
+  <div id="action-sheet" class="alert-overlay">
+    <div class="alert-sheet">
+      <button class="alert-close" onclick="closeActionSheet()">✕</button>
+      <div class="alert-icon-blue">!</div>
+      <div class="alert-title" id="act-title">Notice</div>
+      <div class="alert-msg" id="act-msg"></div>
+      <button class="alert-btn primary" onclick="closeActionSheet(); showToast('Request Submitted');">Confirm</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV (SIRF IMAGES) -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <a class="nav-item img-only" href="index.html"><img src="account.jpg" alt=""></a>
+    <a class="nav-item img-only" href="payments.html"><img src="payment.jpg" alt=""></a>
+    <a class="nav-item img-only" href="index.html"><img src="service.jpg" alt=""></a>
+  </nav>
+</div>
+
+<script src="app.js"></script>
+<script>
+  let state = loadState();
+  if (!state.limits) state.limits = { dailyMax: 200000, ibftMax: 200000 };
+  let editingLimitKey = "daily";
+  let currentStmtFilter = "M";
+  let currentDigitalFilter = "All";
+
+  function openTab(tabName) {
+    if (tabName === "savings" && !localStorage.getItem("ubl_savings_seen")) {
+      tabName = "savings-intro";
+    }
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    const target = document.getElementById("tab-" + tabName) || document.getElementById("tab-limits");
+    target.classList.add("active");
+    document.getElementById("bottom-nav").style.display = target.classList.contains("no-nav") ? "none" : "flex";
+  }
+
+  /* 1. Limits */
+  function renderLimits() {
+    const spent = state.transactions.filter(t => t.type === "debit").reduce((s, t) => s + Number(t.amount || 0), 0);
+    const dMax = state.limits.dailyMax || 200000;
+    const iMax = state.limits.ibftMax || 200000;
+    const dAvail = Math.max(0, dMax - spent);
+    const iAvail = Math.max(0, iMax - spent);
+
+    document.getElementById("lim-daily-avail").textContent = "PKR " + dAvail.toLocaleString("en-PK");
+    document.getElementById("lim-daily-max").textContent = "PKR " + dMax.toLocaleString("en-PK");
+    document.getElementById("lim-daily-bar").style.width = Math.min(100, Math.round((dAvail / dMax) * 100)) + "%";
+
+    document.getElementById("lim-ibft-avail").textContent = "PKR " + iAvail.toLocaleString("en-PK");
+    document.getElementById("lim-ibft-max").textContent = "PKR " + iMax.toLocaleString("en-PK");
+    document.getElementById("lim-ibft-bar").style.width = Math.min(100, Math.round((iAvail / iMax) * 100)) + "%";
+  }
+
+  function openLimitEdit(key) {
+    editingLimitKey = key;
+    document.getElementById("lim-modal-title").textContent = key === "daily" ? "Edit Daily Transaction Limit" : "Edit Daily IBFT Limit";
+    document.getElementById("lim-modal-input").value = key === "daily" ? state.limits.dailyMax : state.limits.ibftMax;
+    document.getElementById("limit-modal").classList.add("open");
+  }
+  function closeLimitModal() { document.getElementById("limit-modal").classList.remove("open"); }
+  function saveLimitEdit() {
+    const v = parseInt(document.getElementById("lim-modal-input").value, 10);
+    if (v >= 1000) {
+      if (editingLimitKey === "daily") state.limits.dailyMax = v;
+      else state.limits.ibftMax = v;
+      saveState(state);
+      renderLimits();
+      closeLimitModal();
+      showToast("Limit updated");
+    } else showToast("Enter valid amount");
+  }
+
+  /* 2 & 3. Mini Statement & Account Statement */
+  function buildTxCards(list, containerId) {
+    const el = document.getElementById(containerId);
+    if (!list.length) {
+      el.innerHTML = `<div style="text-align:center;color:#64748b;padding:30px 0;font-weight:600;">No transactions found</div>`;
+      return;
+    }
+    el.innerHTML = list.map((t, i) => {
+      const isDeb = t.type === "debit";
+      const realIdx = state.transactions.indexOf(t);
+      return `
+        <div class="ms-card" onclick="this.classList.toggle('expanded')">
+          <div class="ms-collapsed">
+            <div class="ms-left">
+              <div class="ms-icon ${isDeb?'debit':'credit'}">${isDeb?'↑':'↓'}</div>
+              <div>
+                <div class="ms-amt">${formatPKR(t.amount)}</div>
+                <div class="ms-date">${escapeHtml(t.date)}</div>
+              </div>
+            </div>
+            <div>
+              <div class="ms-bal">${formatPKR(t.balanceAfter)}.00</div>
+              <div style="font-size:11px;font-weight:600;color:#94a3b8;text-align:right;">Balance</div>
+            </div>
+          </div>
+          <div class="ms-exp">
+            <div class="ms-icon ${isDeb?'debit':'credit'}">${isDeb?'↑':'↓'}</div>
+            <div style="font-size:12px;font-weight:600;color:#94a3b8;margin-top:8px;">${isDeb?'Amount Debited':'Amount Credited'}</div>
+            <div style="font-size:20px;font-weight:800;margin:2px 0;">${formatPKR(t.amount)}</div>
+            <div class="ms-exp-desc">${escapeHtml(t.description)}</div>
+            <div style="font-size:12px;font-weight:600;color:#94a3b8;">${escapeHtml(t.date)}</div>
+            <div style="text-align:center;margin-top:12px;">
+              <button style="border:none;background:transparent;font-size:14px;font-weight:800;cursor:pointer;" onclick="event.stopPropagation(); location.href='statement.html?share=${realIdx}'">Share ⇪</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function setStmtFilter(f) {
+    currentStmtFilter = f;
+    ["D","W","M","Y"].forEach(k => document.getElementById("f-" + k).classList.toggle("active", k === f));
+    let filtered = state.transactions;
+    if (f === "D") filtered = state.transactions.slice(0, 1);
+    else if (f === "W") filtered = state.transactions.slice(0, 2);
+    buildTxCards(filtered, "acc-stmt-list");
+  }
+
+  function downloadFile(filename, text) {
+    const blob = new Blob([text], { type: "text/plain" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    showToast("Downloaded " + filename);
+  }
+
+  function downloadStatement() {
+    let lines = `UBL Digital - Account Statement\nName: ${state.sender.name}\nAccount: ${state.sender.account}\nBalance: ${formatPKR(state.sender.balance)}\n\n`;
+    state.transactions.forEach(t => {
+      lines += `${t.date} | ${t.type.toUpperCase()} | ${formatPKR(t.amount)} | Bal: ${formatPKR(t.balanceAfter)}\n${t.description}\n\n`;
+    });
+    downloadFile("UBL_Account_Statement.txt", lines);
+  }
+
+  /* 4. Cards */
+  function renderCards() {
+    const hasCard = localStorage.getItem("ubl_has_card") === "1";
+    document.getElementById("cards-empty").style.display = hasCard ? "none" : "flex";
+    document.getElementById("cards-filled").style.display = hasCard ? "block" : "none";
+    document.getElementById("card-holder-name").textContent = state.sender.name.toUpperCase();
+  }
+  function requestNewCard() {
+    localStorage.setItem("ubl_has_card", "1");
+    renderCards();
+    showToast("Card Activated");
+  }
+
+  /* 6. WHT */
+  function downloadWHT() {
+    const txt = `UBL Digital - Withholding Tax Statement\nAccount Holder: ${state.sender.name}\nAccount No: ${state.sender.account}\nTax Year: 2026\nTotal WHT Deducted: PKR 0.00\n`;
+    downloadFile("UBL_WHT_Statement.txt", txt);
+  }
+
+  /* 7. Savings Intro */
+  function finishSavingsIntro() {
+    localStorage.setItem("ubl_savings_seen", "1");
+    openTab("savings");
+  }
+
+  /* 8. Digital Transactions */
+  function setDigitalFilter(f) {
+    currentDigitalFilter = f;
+    ["All","Sent","Pending","Failed"].forEach(k => document.getElementById("dt-" + k).classList.toggle("active", k === f));
+    let list = state.transactions;
+    if (f === "Sent") list = state.transactions.filter(t => t.type === "debit");
+    else if (f === "Pending" || f === "Failed") list = [];
+
+    const el = document.getElementById("digital-list");
+    if (!list.length) {
+      el.innerHTML = `<div style="text-align:center;color:#64748b;padding:30px 0;font-weight:600;">No ${f.toLowerCase()} transactions</div>`;
+      return;
+    }
+    el.innerHTML = list.map(t => {
+      const parts = (t.date || "December 11, 2026").replace(",", "").split(" ");
+      const mon = (parts[0] || "Dec").slice(0, 3);
+      const day = parts[1] || "11";
+      const yr = parts[2] || "2026";
+      const ebId = "EB" + (t.txId || "1517825850");
+      const realIdx = state.transactions.indexOf(t);
+      return `
+        <div class="dt-card" onclick="location.href='statement.html?share=${realIdx}'">
+          <div class="dt-date-box">
+            <span class="m">${escapeHtml(mon)}</span>
+            <span class="d">${escapeHtml(day)}</span>
+            <span class="y">${escapeHtml(yr)}</span>
+          </div>
+          <div class="dt-info">
+            <div class="dt-amt">${formatPKR(t.amount)}</div>
+            <div class="dt-id-wrap">
+              Transaction ID
+              <strong>${escapeHtml(ebId)}</strong>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  /* 9. Certificates */
+  function downloadCert(title) {
+    const txt = `UBL Digital - ${title}\nDate: ${formatDateLong()}\nAccount Holder: ${state.sender.name}\nAccount No: ${state.sender.account}\nCurrent Balance: ${formatPKR(state.sender.balance)}\nStatus: Active\n`;
+    downloadFile(title.replace(/\s+/g, "_") + ".txt", txt);
+  }
+
+  /* Action Sheet */
+  function openActionSheet(title, msg) {
+    document.getElementById("act-title").textContent = title;
+    document.getElementById("act-msg").textContent = msg;
+    document.getElementById("action-sheet").classList.add("open");
+  }
+  function closeActionSheet() { document.getElementById("action-sheet").classList.remove("open"); }
+
+  /* Init */
+  document.getElementById("wht-name").textContent = state.sender.name;
+  document.getElementById("wht-acc").textContent = state.sender.account;
+  renderLimits();
+  buildTxCards(state.transactions, "mini-list");
+  setStmtFilter("M");
+  renderCards();
+  setDigitalFilter("All");
+
+  const tabParam = new URLSearchParams(location.search).get("tab") || "limits";
+  openTab(tabParam);
+</script>
+</body>
+</html>
