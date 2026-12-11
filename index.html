@@ -4,1611 +4,122 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>UBL Digital</title>
+<link rel="stylesheet" href="style.css">
 <style>
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  }
-
-  :root {
-    --bg: #f5f6f8;
-    --surface: #ffffff;
-    --card-gray: #eceef2;
-    --text: #111827;
-    --text-muted: #6b7280;
-    --primary: #0b57a4;
-    --primary-light: #e6f0fa;
-    --grad-card: linear-gradient(135deg, #3b66f5 0%, #8f41e9 100%);
-    --grad-profile: linear-gradient(135deg, #c64b8c 0%, #d98236 100%);
-    --grad-receipt: linear-gradient(90deg, #c548f7 0%, #ed8679 52%, #fdd42f 100%);
-    --green: #16a34a;
-    --red: #dc2626;
-  }
-
-  html, body {
-    width: 100%;
-    height: 100%;
-    height: 100vh;
-    height: 100dvh;
-    margin: 0;
-    padding: 0;
-    background: #f5f6f8;
-    overflow: hidden;
-  }
-
-  .app-shell {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    height: 100vh;
-    height: 100dvh;
-    background: var(--bg);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-
-  @media (min-width: 481px) {
-    html, body {
-      background: #111111;
-    }
-    .app-shell {
-      position: relative;
-      max-width: 430px;
-      max-height: 920px;
-      margin: 0 auto;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
-    }
-  }
-
-  /* Logo Component */
-  .app-logo-box {
-    width: 72px;
-    height: 78px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-  .app-logo-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    border-radius: 14px;
-  }
-  .logo-fallback {
-    width: 68px;
-    border-radius: 14px;
-    overflow: hidden;
-    background: #ffffff;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
-    display: none;
-    flex-direction: column;
-    align-items: center;
-  }
-  .logo-fallback-top {
-    width: 100%;
-    background: #0055a5;
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 18px;
-    letter-spacing: 0.5px;
-    text-align: center;
-    padding: 10px 0 8px;
-  }
-  .logo-fallback-bot {
-    width: 100%;
-    background: #ffffff;
-    color: #0055a5;
-    font-size: 11px;
-    font-weight: 600;
-    text-align: center;
-    padding: 4px 0 6px;
-  }
-
-  /* Screens */
-  .screen {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--bg);
-    display: none;
-    flex-direction: column;
-    overflow-y: auto;
-    padding-bottom: 84px;
-    z-index: 1;
-  }
-  .screen.active {
-    display: flex;
-  }
-  .screen.no-nav {
-    padding-bottom: 24px;
-    z-index: 20;
-  }
-
-  /* Splash Screen */
-  #screen-splash {
-    background: #ffffff;
-    align-items: center;
-    justify-content: center;
-    z-index: 40;
-    padding-bottom: 0;
-  }
-
-  /* Swipe Up Screen */
+  #screen-splash { background:#ffffff; align-items:center; justify-content:center; z-index:40; padding-bottom:0; }
   #screen-swipe {
     background: linear-gradient(160deg, #dde4f7 0%, #e7def7 48%, #e4c4eb 76%, #bca7e8 100%);
-    align-items: center;
-    justify-content: space-between;
-    padding: 90px 24px 30px;
-    z-index: 30;
-    user-select: none;
-    touch-action: pan-y;
+    align-items:center; justify-content:space-between; padding:90px 24px 30px; z-index:30; user-select:none;
   }
-  .swipe-center {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-    padding: 20px 30px;
-  }
+  .swipe-center { display:flex; flex-direction:column; align-items:center; gap:12px; cursor:pointer; padding:20px 30px; }
   .swipe-arrow-circle {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.45);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #1f2937;
-    animation: bounceUp 1.6s infinite;
+    width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,0.5);
+    display:flex; align-items:center; justify-content:center; color:#0f172a; animation:bounceUp 1.6s infinite;
   }
-  @keyframes bounceUp {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-7px); }
-  }
-  .swipe-text {
-    font-size: 15px;
-    font-weight: 500;
-    color: #374151;
-  }
-  .swipe-footer {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 4px;
-  }
-  .swipe-more-btn {
-    background: rgba(255,255,255,0.38);
-    border: none;
-    border-radius: 20px;
-    padding: 8px 16px;
-    font-size: 13px;
-    font-weight: 500;
-    color: #1f2937;
-    cursor: pointer;
-  }
-  .swipe-open-btn {
-    background: transparent;
-    border: none;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #1f2937;
-    cursor: pointer;
-  }
+  @keyframes bounceUp { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-7px);} }
+  .swipe-text { font-size:15.5px; font-weight:700; color:#1e293b; }
+  .swipe-footer { width:100%; display:flex; align-items:center; justify-content:space-between; }
+  .swipe-more-btn { background:rgba(255,255,255,0.45); border:none; border-radius:20px; padding:8px 16px; font-size:13px; font-weight:700; color:#0f172a; cursor:pointer; }
+  .swipe-open-btn { background:transparent; border:none; font-size:13.5px; font-weight:700; color:#0f172a; cursor:pointer; }
 
-  /* Login Screen */
-  #screen-login {
-    background: linear-gradient(160deg, #dde4f7 0%, #e7def7 50%, #dfd0f5 100%);
-    padding: 20px 24px 30px;
-    z-index: 32;
-  }
-  .login-title {
-    font-size: 32px;
-    font-weight: 600;
-    color: #111827;
-    margin: 26px 0 28px;
-  }
-  .login-input-wrap {
-    position: relative;
-    margin-bottom: 14px;
-  }
+  #screen-login { background: linear-gradient(160deg, #dde4f7 0%, #e7def7 50%, #dfd0f5 100%); padding:20px 24px 30px; z-index:32; }
+  .login-title { font-size:32px; font-weight:800; color:#0f172a; margin:26px 0 28px; }
+  .login-input-wrap { position:relative; margin-bottom:14px; }
   .login-input {
-    width: 100%;
-    height: 54px;
-    background: rgba(255,255,255,0.72);
-    border: 1.5px solid rgba(255,255,255,0.9);
-    border-radius: 14px;
-    padding: 0 44px 0 16px;
-    font-size: 15px;
-    color: #111827;
-    outline: none;
+    width:100%; height:54px; background:rgba(255,255,255,0.78); border:1.5px solid #ffffff;
+    border-radius:14px; padding:0 44px 0 16px; font-size:15px; font-weight:600; color:#0f172a; outline:none;
   }
-  .login-input:focus {
-    background: #ffffff;
-    border-color: var(--primary);
-  }
-  .eye-btn {
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    border: none;
-    background: transparent;
-    color: #4b5563;
-    cursor: pointer;
-    padding: 4px;
-  }
-  .login-links {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 8px;
-    font-size: 13.5px;
-    color: #374151;
-    font-weight: 500;
-  }
-  .login-btn-dark {
-    margin-top: auto;
-    width: 100%;
-    height: 52px;
-    border: none;
-    border-radius: 12px;
-    background: #0b0d12;
-    color: #ffffff;
-    font-size: 15.5px;
-    font-weight: 600;
-    cursor: pointer;
-  }
+  .eye-btn { position:absolute; right:12px; top:50%; transform:translateY(-50%); border:none; background:transparent; color:#475569; cursor:pointer; }
+  .login-links { display:flex; justify-content:space-between; margin-top:8px; font-size:13.5px; font-weight:700; color:#334155; }
+  .login-btn-dark { margin-top:auto; width:100%; height:52px; border:none; border-radius:12px; background:#0b0d12; color:#ffffff; font-size:15.5px; font-weight:700; cursor:pointer; }
 
-  /* Alert Bottom Sheet */
-  .alert-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.55);
-    display: none;
-    align-items: flex-end;
-    justify-content: center;
-    z-index: 60;
-  }
-  .alert-overlay.open {
-    display: flex;
-  }
-  .alert-sheet {
-    width: 100%;
-    background: #ffffff;
-    border-radius: 26px 26px 0 0;
-    padding: 20px 22px 28px;
-    position: relative;
-    text-align: center;
-    animation: slideUp 0.25s ease;
-  }
-  @keyframes slideUp {
-    from { transform: translateY(100%); }
-    to { transform: translateY(0); }
-  }
-  .alert-close {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: none;
-    background: #9ca3af;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-  }
-  .alert-icon-blue {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: #0b57a4;
-    color: #ffffff;
-    font-size: 28px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 10px auto 14px;
-  }
-  .alert-title {
-    font-size: 20px;
-    font-weight: 700;
-    color: #111827;
-    margin-bottom: 8px;
-  }
-  .alert-msg {
-    font-size: 13.5px;
-    color: #6b7280;
-    line-height: 1.45;
-    margin-bottom: 22px;
-    padding: 0 10px;
-  }
-  .alert-btn {
-    width: 100%;
-    height: 48px;
-    border: none;
-    border-radius: 12px;
-    background: #e5e7eb;
-    color: #111827;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .alert-btn.primary {
-    background: var(--primary);
-    color: #ffffff;
-  }
-
-  /* Biometric Sheet */
-  .bio-circle {
-    width: 68px;
-    height: 68px;
-    border-radius: 50%;
-    background: var(--primary-light);
-    color: var(--primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 14px auto 12px;
-    cursor: pointer;
-    border: 2px solid #bfdbfe;
-  }
-  .bio-circle:active {
-    transform: scale(0.95);
-    background: #dbeafe;
-  }
-
-  /* Top Bar */
-  .top-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 20px 10px;
-    flex-shrink: 0;
-  }
-  .top-left {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .icon-btn {
-    width: 36px;
-    height: 36px;
-    border: none;
-    background: transparent;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #1f2937;
-    cursor: pointer;
-    position: relative;
-    border-radius: 50%;
-  }
-  .icon-btn:active {
-    background: rgba(0,0,0,0.06);
-  }
-  .blue-dot {
-    position: absolute;
-    top: 4px;
-    right: 4px;
-    width: 8px;
-    height: 8px;
-    background: #1d4ed8;
-    border-radius: 50%;
-  }
-
-  /* Home Screen */
-  .home-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding: 12px 22px 10px;
-  }
-  .greeting-sub {
-    font-size: 14px;
-    color: var(--text-muted);
-    margin-bottom: 2px;
-  }
-  .greeting-name {
-    font-size: 26px;
-    font-weight: 600;
-    color: var(--text);
-    letter-spacing: -0.3px;
-  }
-  .header-right-icons {
-    display: flex;
-    gap: 14px;
-    padding-top: 10px;
-    color: #4b5563;
-  }
-  .balance-stage {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    gap: 36px;
-  }
+  .home-header { display:flex; justify-content:space-between; align-items:flex-start; padding:12px 22px 10px; }
+  .greeting-sub { font-size:14px; font-weight:600; color:var(--text-muted); margin-bottom:2px; }
+  .greeting-name { font-size:27px; font-weight:800; color:var(--text); letter-spacing:-0.4px; }
+  .header-right-icons { display:flex; gap:14px; padding-top:10px; color:#334155; }
+  .balance-stage { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; gap:36px; }
   .balance-orb {
-    width: 220px;
-    height: 220px;
-    border-radius: 50%;
-    background: #ffffff;
-    border: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow:
-      -12px 18px 36px rgba(56, 189, 248, 0.32),
-      12px -8px 28px rgba(255, 255, 255, 0.9),
-      0 8px 24px rgba(15, 23, 42, 0.06);
-    transition: transform 0.2s ease;
-    text-align: center;
-    padding: 20px;
+    width:225px; height:225px; border-radius:50%; background:#ffffff; border:none;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer;
+    box-shadow: -12px 18px 36px rgba(56,189,248,0.34), 12px -8px 28px rgba(255,255,255,0.9), 0 8px 24px rgba(15,23,42,0.06);
+    text-align:center; padding:20px;
   }
-  .balance-orb:active {
-    transform: scale(0.97);
-  }
-  .orb-label {
-    font-size: 16px;
-    font-weight: 600;
-    color: #1f2937;
-    line-height: 1.3;
-  }
-  .orb-amount {
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--primary);
-    margin-top: 4px;
-  }
-  .orb-sub {
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-top: 6px;
-  }
-  .mic-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: none;
-    background: #eef1f5;
-    color: #374151;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-  }
+  .orb-label { font-size:17px; font-weight:800; color:#0f172a; line-height:1.3; }
+  .orb-amount { font-size:23px; font-weight:800; color:var(--primary); margin-top:4px; }
+  .orb-sub { font-size:11.5px; font-weight:600; color:var(--text-muted); margin-top:6px; }
+  .mic-btn { width:46px; height:46px; border-radius:50%; border:none; background:#e9ecf1; color:#1e293b; display:flex; align-items:center; justify-content:center; cursor:pointer; }
 
-  /* Bottom Navigation */
-  .bottom-nav {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 70px;
-    background: #f8f9fb;
-    border-top: 1px solid #e5e7eb;
-    display: none;
-    align-items: center;
-    justify-content: space-around;
-    z-index: 15;
-    padding-bottom: 6px;
-  }
-  .nav-item {
-    flex: 1;
-    border: none;
-    background: transparent;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    color: #4b5563;
-    font-size: 12px;
-    font-weight: 500;
-    cursor: pointer;
-    height: 100%;
-  }
-  .nav-item.active {
-    color: var(--primary);
-    font-weight: 600;
-  }
-
-  /* Bottom Sheets */
-  .sheet-backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.42);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s ease;
-    z-index: 12;
-  }
-  .sheet-backdrop.open {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .bottom-sheet {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 70px;
-    background: #f5f6f8;
-    border-radius: 26px 26px 0 0;
-    padding: 12px 18px 22px;
-    transform: translateY(110%);
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    z-index: 14;
-    box-shadow: 0 -8px 30px rgba(0,0,0,0.12);
-    max-height: 76%;
-    overflow-y: auto;
-  }
-  .bottom-sheet.full-bottom {
-    bottom: 0;
-    z-index: 35;
-    padding-bottom: 30px;
-  }
-  .bottom-sheet.open {
-    transform: translateY(0);
-  }
-  .sheet-handle {
-    width: 38px;
-    height: 4px;
-    background: #cbd5e1;
-    border-radius: 4px;
-    margin: 0 auto 16px;
-  }
-  .sheet-title {
-    text-align: center;
-    font-size: 20px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 18px;
-    user-select: none;
-  }
-  .sheet-subtitle {
-    text-align: center;
-    font-size: 13px;
-    color: var(--text-muted);
-    margin-top: -12px;
-    margin-bottom: 18px;
-  }
-
-  .grid-menu {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-  .grid-tile {
-    background: #eef0f4;
-    border: none;
-    border-radius: 16px;
-    padding: 16px 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    cursor: pointer;
-    min-height: 98px;
-  }
-  .grid-tile:active {
-    background: #e2e6ec;
-    transform: scale(0.97);
-  }
-  .grid-tile svg {
-    color: #2c4c7e;
-  }
-  .grid-tile span {
-    font-size: 11.5px;
-    color: #4b5563;
-    text-align: center;
-    line-height: 1.25;
-    font-weight: 500;
-  }
-
-  /* Payee Type Options */
-  .payee-type-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .payee-type-btn {
-    width: 100%;
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 14px;
-    padding: 16px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text);
-  }
-  .payee-type-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .type-badge {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: var(--primary-light);
-    color: var(--primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 12px;
-  }
-
-  /* Common Page Styles */
-  .page-header {
-    padding: 4px 20px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .page-title {
-    font-size: 26px;
-    font-weight: 600;
-    color: var(--text);
-    letter-spacing: -0.3px;
-  }
-  .pill-btn {
-    border: none;
-    background: #e9ecf1;
-    color: #1f2937;
-    padding: 8px 14px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .section-pad {
-    padding: 0 20px;
-  }
-  .search-box {
-    width: 100%;
-    background: #ebedf0;
-    border-radius: 14px;
-    padding: 12px 14px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 18px;
-  }
-  .search-box input {
-    border: none;
-    background: transparent;
-    outline: none;
-    font-size: 15px;
-    color: var(--text);
-    width: 100%;
-  }
-  .sub-label {
-    font-size: 13px;
-    color: var(--text-muted);
-    margin-bottom: 10px;
-    font-weight: 500;
-  }
-
-  /* Saved Payees */
-  .payee-card {
-    background: #eceef2;
-    border-radius: 16px;
-    padding: 14px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-    cursor: pointer;
-  }
-  .payee-left {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .avatar-circle {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: #dfe3e8;
-    color: #374151;
-    font-size: 14px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .payee-name {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text);
-  }
-  .payee-acc {
-    font-size: 13px;
-    color: #4b5563;
-    margin-top: 2px;
-  }
-  .payee-bank {
-    font-size: 11.5px;
-    color: var(--text-muted);
-    margin-top: 1px;
-  }
-
-  /* Forms & Bank Picker */
-  .field-box {
-    width: 100%;
-    background: #ebedf0;
-    border: 1.5px solid transparent;
-    border-radius: 14px;
-    padding: 16px;
-    font-size: 15px;
-    color: var(--text);
-    outline: none;
-    margin-bottom: 14px;
-  }
-  .field-box:focus {
-    border-color: var(--primary);
-    background: #ffffff;
-  }
-  .select-bank-trigger {
-    width: 100%;
-    background: #ebedf0;
-    border: none;
-    border-radius: 14px;
-    padding: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-    margin-bottom: 14px;
-    color: var(--text);
-    font-size: 15px;
-    font-weight: 500;
-  }
-  .bank-list-card {
-    background: #ffffff;
-    border-radius: 18px;
-    padding: 14px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-    margin-bottom: 16px;
-  }
-  .bank-search-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 10px 12px;
-    border-bottom: 1px solid #f1f5f9;
-    margin-bottom: 8px;
-  }
-  .bank-search-row input {
-    border: none;
-    outline: none;
-    font-size: 15px;
-    width: 100%;
-    color: var(--text);
-  }
-  .bank-scroll {
-    max-height: 270px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .bank-option {
-    width: 100%;
-    text-align: left;
-    background: #f5f6f8;
-    border: none;
-    border-radius: 12px;
-    padding: 14px;
-    font-size: 14.5px;
-    color: var(--text);
-    cursor: pointer;
-    font-weight: 500;
-  }
-  .bank-option.selected {
-    background: var(--primary-light);
-    color: var(--primary);
-    font-weight: 600;
-  }
-  .btn-bottom-wrap {
-    margin-top: auto;
-    padding: 16px 20px 12px;
-  }
-  .btn-primary {
-    width: 100%;
-    height: 50px;
-    border: none;
-    border-radius: 12px;
-    background: var(--primary);
-    color: #ffffff;
-    font-size: 15.5px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .btn-primary:disabled {
-    background: #9bb8d3;
-    cursor: not-allowed;
-  }
-
-  /* Pay / Review / Success */
-  .pay-from-card {
-    background: #eceef2;
-    border-radius: 16px;
-    padding: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 18px;
-  }
-  .pay-to-card {
-    background: var(--grad-card);
-    border-radius: 18px;
-    padding: 20px;
-    color: #ffffff;
-    margin-bottom: 18px;
-    box-shadow: 0 10px 26px rgba(79, 70, 229, 0.25);
-  }
-  .pay-to-card .to-name {
-    font-size: 20px;
-    font-weight: 600;
-    margin-bottom: 14px;
-  }
-  .pay-to-card .to-meta-label {
-    font-size: 11.5px;
-    opacity: 0.8;
-  }
-  .pay-to-card .to-meta-val {
-    font-size: 14.5px;
-    font-weight: 500;
-    margin-bottom: 10px;
-  }
-  .amount-card {
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: 14px;
-    border: 1px solid #e5e7eb;
-  }
-  .amount-input-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 6px;
-  }
-  .amount-prefix {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--text);
-  }
-  .amount-input {
-    border: none;
-    outline: none;
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--text);
-    width: 100%;
-    background: transparent;
-  }
-
-  .ticket-card {
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-    margin: 6px 20px 18px;
-    background: #ffffff;
-  }
-  .ticket-top-white {
-    background: #eceef2;
-    padding: 20px;
-  }
-  .ticket-grad {
-    background: var(--grad-card);
-    color: #ffffff;
-    padding: 24px 20px;
-  }
-  .scallop-to-grad {
-    height: 10px;
-    width: 100%;
-    background-color: #eceef2;
-    background-image: radial-gradient(circle at 10px 10px, #4f5df2 6px, transparent 6.5px);
-    background-size: 20px 10px;
-    background-repeat: repeat-x;
-  }
-  .scallop-divider {
-    height: 10px;
-    width: 100%;
-    background-image: radial-gradient(circle at 10px 0, transparent 6px, #eceef2 6.5px);
-    background-size: 20px 10px;
-    background-repeat: repeat-x;
-    margin-top: -10px;
-    position: relative;
-    z-index: 2;
-  }
-  .review-footer {
-    margin-top: auto;
-    padding: 14px 20px 18px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    background: var(--bg);
-    border-top: 1px solid #e5e7eb;
-  }
-  .review-charges {
-    font-size: 11.5px;
-    color: var(--text-muted);
-    margin-bottom: 4px;
-  }
-  .review-amount {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--text);
-  }
-  .pay-now-btn {
-    background: var(--primary);
-    color: #ffffff;
-    border: none;
-    border-radius: 12px;
-    padding: 14px 26px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .success-check {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: var(--green);
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 14px;
-    box-shadow: 0 6px 18px rgba(22, 163, 74, 0.35);
-  }
-  .receipt-body {
-    background: #eceef2;
-    padding: 20px;
-  }
-  .receipt-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding: 12px 0;
-    border-bottom: 1px solid #dde1e7;
-  }
-  .receipt-row:last-of-type {
-    border-bottom: none;
-  }
-  .receipt-label {
-    font-size: 13px;
-    color: var(--text-muted);
-  }
-  .receipt-val {
-    text-align: right;
-  }
-  .receipt-val strong {
-    display: block;
-    font-size: 15px;
-    color: var(--text);
-  }
-  .receipt-val span {
-    font-size: 12.5px;
-    color: var(--text-muted);
-  }
-  .receipt-actions {
-    display: flex;
-    justify-content: center;
-    gap: 28px;
-    margin-top: 18px;
-    padding-top: 14px;
-  }
-  .receipt-action-btn {
-    border: none;
-    background: transparent;
-    color: var(--text);
-    font-size: 14px;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-  }
-
-  /* Mini Statement */
-  .ms-card {
-    background: #eceef2;
-    border-radius: 18px;
-    padding: 16px;
-    margin-bottom: 12px;
-    cursor: pointer;
-  }
-  .ms-collapsed-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .ms-left {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .ms-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffffff;
-    flex-shrink: 0;
-  }
-  .ms-icon.debit {
-    background: #d9381e;
-  }
-  .ms-icon.credit {
-    background: #0b4a99;
-  }
-  .ms-amt {
-    font-size: 16px;
-    font-weight: 700;
-    color: #111827;
-  }
-  .ms-date {
-    font-size: 12px;
-    color: #6b7280;
-    margin-top: 2px;
-  }
-  .ms-right {
-    text-align: right;
-  }
-  .ms-bal {
-    font-size: 14px;
-    font-weight: 600;
-    color: #374151;
-  }
-  .ms-bal-lbl {
-    font-size: 11px;
-    color: #9ca3af;
-  }
-  .ms-expanded {
-    display: none;
-  }
-  .ms-card.expanded .ms-collapsed-row {
-    display: none;
-  }
-  .ms-card.expanded .ms-expanded {
-    display: block;
-  }
-  .ms-exp-type {
-    font-size: 12px;
-    color: #9ca3af;
-    margin-top: 10px;
-  }
-  .ms-exp-amt {
-    font-size: 20px;
-    font-weight: 700;
-    color: #111827;
-    margin: 4px 0 8px;
-  }
-  .ms-exp-desc {
-    font-size: 13.5px;
-    color: #374151;
-    line-height: 1.45;
-    margin-bottom: 12px;
-    word-break: break-word;
-  }
-  .ms-exp-date {
-    font-size: 12px;
-    color: #9ca3af;
-    margin-bottom: 8px;
-  }
-  .ms-exp-bal-lbl {
-    font-size: 12px;
-    color: #9ca3af;
-  }
-  .ms-exp-bal {
-    font-size: 16px;
-    font-weight: 600;
-    color: #1f2937;
-    margin-top: 2px;
-  }
-  .ms-share-wrap {
-    display: flex;
-    justify-content: center;
-    margin-top: 16px;
-  }
-  .ms-share-btn {
-    border: none;
-    background: transparent;
-    font-size: 14.5px;
-    font-weight: 600;
-    color: #111827;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    padding: 6px 14px;
-  }
-
-  /* Shareable Receipt Screen */
-  #screen-share-receipt {
-    background: #f8f9fb;
-    padding: 22px 18px 24px;
-    z-index: 55;
-    justify-content: space-between;
-  }
-  .share-ticket {
-    background: #ffffff;
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
-    position: relative;
-  }
-  .share-ticket-header {
-    background: var(--grad-receipt);
-    padding: 24px 22px 22px;
-    color: #ffffff;
-  }
-  .share-ticket-header h2 {
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-  .share-ticket-header div {
-    font-size: 14px;
-    opacity: 0.95;
-  }
-  .share-ticket-body {
-    padding: 20px 22px 10px;
-  }
-  .share-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 14px 0;
-    border-bottom: 1px solid #f1f5f9;
-  }
-  .share-row:last-child {
-    border-bottom: none;
-  }
-  .share-lbl {
-    font-size: 14px;
-    color: #8c95a3;
-    flex-shrink: 0;
-  }
-  .share-val {
-    text-align: right;
-    font-size: 15.5px;
-    font-weight: 700;
-    color: #111827;
-    line-height: 1.4;
-    word-break: break-word;
-  }
-  .share-val small {
-    display: block;
-    font-size: 13.5px;
-    font-weight: 500;
-    color: #6b7280;
-    margin-top: 2px;
-  }
-  .ticket-cut-line {
-    position: relative;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    padding: 0 22px;
-  }
-  .ticket-cut-line::before,
-  .ticket-cut-line::after {
-    content: "";
-    position: absolute;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: #f8f9fb;
-    top: 2px;
-  }
-  .ticket-cut-line::before { left: -13px; }
-  .ticket-cut-line::after { right: -13px; }
-  .ticket-dots {
-    width: 100%;
-    border-top: 4px dotted #eef0f4;
-  }
-  .share-amount-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 22px 26px;
-  }
-  .share-amount-val {
-    font-size: 28px;
-    font-weight: 800;
-    color: #111827;
-  }
-  .share-brand-footer {
-    text-align: center;
-    padding: 18px 16px 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
-  .share-brand-note {
-    font-size: 12.5px;
-    color: #7c8594;
-    line-height: 1.4;
-    max-width: 290px;
-  }
-  .share-brand-url {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #111827;
-  }
-  .share-controls {
-    display: flex;
-    gap: 10px;
-    margin-top: 14px;
-  }
-
-  /* Profile Screen */
-  .profile-card {
-    margin: 8px 20px 18px;
-    border-radius: 22px;
-    background: var(--grad-profile);
-    padding: 26px 20px 22px;
-    text-align: center;
-    color: #1f2937;
-    user-select: none;
-    cursor: pointer;
-  }
-  .profile-initials {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    background: rgba(68, 28, 36, 0.45);
-    color: #2b1216;
-    font-size: 22px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 14px;
-  }
-  .profile-name {
-    font-size: 22px;
-    font-weight: 600;
-    color: #111827;
-  }
-  .profile-acc {
-    font-size: 13.5px;
-    color: #27272a;
-    margin-top: 4px;
-    margin-bottom: 18px;
-  }
-  .profile-btn-row {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-  }
-  .profile-pill {
-    background: #ffffff;
-    border: none;
-    border-radius: 20px;
-    padding: 8px 18px;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #111827;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-  }
-  .menu-list-card {
-    margin: 0 20px 14px;
-    background: #eceef2;
-    border-radius: 18px;
-    overflow: hidden;
-  }
-  .menu-list-item {
-    width: 100%;
-    border: none;
-    background: transparent;
-    padding: 16px 18px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 15px;
-    color: var(--text);
-    cursor: pointer;
-    border-bottom: 1px solid #e2e5ea;
-    text-align: left;
-  }
-  .menu-list-item:last-child {
-    border-bottom: none;
-  }
-  .two-col-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin: 0 20px;
-  }
-  .sq-card {
-    background: #eceef2;
-    border: none;
-    border-radius: 18px;
-    padding: 24px 14px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    font-size: 13.5px;
-    font-weight: 500;
-    color: var(--text);
-    cursor: pointer;
-    text-align: center;
-  }
-  .profile-footer-ver {
-    margin-top: auto;
-    padding: 20px;
-    text-align: center;
-    font-size: 11.5px;
-    color: #6b7280;
-  }
-
-  /* Admin & PIN Modal */
-  .modal-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.55);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 65;
-    padding: 20px;
-  }
-  .modal-overlay.open {
-    display: flex;
-  }
-  .modal-box {
-    width: 100%;
-    max-width: 350px;
-    background: #ffffff;
-    border-radius: 20px;
-    padding: 22px;
-    box-shadow: 0 18px 45px rgba(0,0,0,0.25);
-  }
-  .modal-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 14px;
-    text-align: center;
-  }
-  .pin-input {
-    width: 100%;
-    text-align: center;
-    letter-spacing: 12px;
-    font-size: 26px;
-    font-weight: 700;
-    padding: 12px;
-    border-radius: 12px;
-    border: 1.5px solid #cbd5e1;
-    outline: none;
-    margin-bottom: 14px;
-  }
-  .modal-actions {
-    display: flex;
-    gap: 10px;
-  }
-  .btn-secondary {
-    flex: 1;
-    height: 44px;
-    border: none;
-    border-radius: 10px;
-    background: #e5e7eb;
-    color: #1f2937;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .btn-confirm {
-    flex: 1;
-    height: 44px;
-    border: none;
-    border-radius: 10px;
-    background: var(--primary);
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .admin-section {
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 16px;
-    margin: 0 20px 16px;
-    border: 1px solid #e5e7eb;
-  }
-  .admin-section h3 {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 12px;
-  }
-  .admin-label {
-    display: block;
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-bottom: 5px;
-    font-weight: 600;
-  }
-  .admin-input {
-    width: 100%;
-    padding: 11px 12px;
-    border-radius: 10px;
-    border: 1px solid #d1d5db;
-    font-size: 14px;
-    margin-bottom: 12px;
-    outline: none;
-    background: #f9fafb;
-  }
-  .admin-payee-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 12px;
-    background: #f3f4f6;
-    border-radius: 10px;
-    margin-bottom: 8px;
-  }
-  .del-btn {
-    border: none;
-    background: #fee2e2;
-    color: var(--red);
-    padding: 6px 10px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .toast {
-    position: absolute;
-    bottom: 86px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: #111827;
-    color: #ffffff;
-    padding: 10px 18px;
-    border-radius: 24px;
-    font-size: 13px;
-    font-weight: 500;
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.25s ease;
-    z-index: 80;
-    white-space: nowrap;
-  }
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
+  .profile-card { margin:8px 20px 18px; border-radius:22px; background:var(--grad-profile); padding:26px 20px 22px; text-align:center; user-select:none; cursor:pointer; }
+  .profile-initials { width:72px; height:72px; border-radius:50%; background:rgba(68,28,36,0.45); color:#2b1216; font-size:22px; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; }
+  .profile-name { font-size:22px; font-weight:800; color:#0f172a; }
+  .profile-acc { font-size:14px; font-weight:700; color:#1e293b; margin:4px 0 18px; }
+  .profile-btn-row { display:flex; justify-content:center; gap:12px; }
+  .profile-pill { background:#ffffff; border:none; border-radius:20px; padding:8px 18px; font-size:13.5px; font-weight:700; color:#0f172a; cursor:pointer; }
+  .menu-list-card { margin:0 20px 14px; background:#eceef2; border-radius:18px; overflow:hidden; }
+  .menu-list-item { width:100%; border:none; background:transparent; padding:16px 18px; display:flex; align-items:center; gap:14px; font-size:15px; font-weight:700; color:var(--text); cursor:pointer; border-bottom:1px solid #e2e5ea; text-align:left; }
+  .menu-list-item:last-child { border-bottom:none; }
+  .two-col-cards { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 20px; }
+  .sq-card { background:#eceef2; border:none; border-radius:18px; padding:24px 14px; display:flex; flex-direction:column; align-items:center; gap:10px; font-size:13.5px; font-weight:700; color:var(--text); cursor:pointer; text-align:center; }
+  .bio-circle { width:68px; height:68px; border-radius:50%; background:var(--primary-light); color:var(--primary); display:flex; align-items:center; justify-content:center; margin:14px auto 12px; cursor:pointer; border:2px solid #bfdbfe; }
 </style>
 </head>
 <body>
-
 <div class="app-shell">
 
-  <!-- 0. SPLASH SCREEN -->
+  <!-- SPLASH -->
   <div id="screen-splash" class="screen no-nav active">
-    <div class="app-logo-box" style="width:92px;height:100px;">
-      <img src="1.png" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-      <div class="logo-fallback">
-        <div class="logo-fallback-top">UBL</div>
-        <div class="logo-fallback-bot">digital</div>
-      </div>
-    </div>
+    <img src="a.png" class="app-logo" style="width:94px;height:94px;" alt="Logo">
   </div>
 
-  <!-- 0B. SWIPE UP TO SIGN IN SCREEN -->
+  <!-- SWIPE UP -->
   <div id="screen-swipe" class="screen no-nav">
-    <div class="app-logo-box" style="width:82px;height:88px;">
-      <img src="1.png" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-      <div class="logo-fallback">
-        <div class="logo-fallback-top">UBL</div>
-        <div class="logo-fallback-bot">digital</div>
-      </div>
-    </div>
-
+    <img src="a.png" class="app-logo" style="width:84px;height:84px;" alt="Logo">
     <div class="swipe-center" onclick="handleSwipeSignIn()">
       <div class="swipe-arrow-circle">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
       </div>
       <div class="swipe-text">Swipe up to sign in</div>
     </div>
-
     <div class="swipe-footer">
-      <button class="swipe-more-btn" onclick="openServiceDetail('More Options', 'Branch locator, contact center and exchange rates.')">more</button>
-      <button class="swipe-open-btn" onclick="openServiceDetail('Open an Account', 'Digital account opening.')">Open an Account</button>
+      <button class="swipe-more-btn" onclick="showToast('UBL Digital')">more</button>
+      <button class="swipe-open-btn" onclick="showToast('Open an Account')">Open an Account</button>
     </div>
   </div>
 
-  <!-- 0C. SIGN IN SCREEN -->
+  <!-- LOGIN -->
   <div id="screen-login" class="screen no-nav">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;">
-      <div class="app-logo-box" style="width:66px;height:72px;">
-        <img src="1.png" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="logo-fallback">
-          <div class="logo-fallback-top">UBL</div>
-          <div class="logo-fallback-bot">digital</div>
-        </div>
-      </div>
+      <img src="a.png" class="app-logo" style="width:68px;height:68px;" alt="Logo">
       <button class="icon-btn" onclick="showScreen('screen-swipe')">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
       </button>
     </div>
-
     <div class="login-title">Hi there!</div>
-
     <div class="login-input-wrap">
       <input type="text" id="login-username" class="login-input" placeholder="Username" autocomplete="off">
     </div>
     <div class="login-input-wrap">
       <input type="password" id="login-password" class="login-input" placeholder="Password">
-      <button class="eye-btn" type="button" onclick="togglePassVisibility()">
+      <button class="eye-btn" type="button" onclick="togglePass()">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
       </button>
     </div>
-
     <div class="login-links">
-      <span onclick="showToast('Sign Up')" style="cursor:pointer;">Sign Up</span>
-      <span onclick="showToast('Forgot Password')" style="cursor:pointer;">Forgot Password?</span>
+      <span>Sign Up</span>
+      <span>Forgot Password?</span>
     </div>
-
     <button class="login-btn-dark" onclick="performLogin()">Sign in</button>
   </div>
 
-  <!-- 1. HOME SCREEN -->
+  <!-- HOME -->
   <div id="screen-home" class="screen">
     <div class="top-bar">
       <div class="top-left">
         <button class="icon-btn" onclick="openProfile()">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </button>
-        <button class="icon-btn" onclick="openSearch()">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <button class="icon-btn" onclick="location.href='payments.html'">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <span class="blue-dot"></span>
         </button>
       </div>
@@ -1620,8 +131,8 @@
         <div class="greeting-name" id="home-user-name">Mudasir Abbas</div>
       </div>
       <div class="header-right-icons">
-        <svg onclick="openMiniStatement()" style="cursor:pointer;" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        <svg onclick="toggleSheet('sheet-accounts', 'nav-accounts')" style="cursor:pointer;" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <svg onclick="location.href='statement.html'" style="cursor:pointer;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <svg onclick="toggleSheet('sheet-accounts','nav-accounts')" style="cursor:pointer;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
       </div>
     </div>
 
@@ -1629,18 +140,18 @@
       <button class="balance-orb" onclick="toggleBalance()">
         <span class="orb-label" id="orb-text">Show<br>Balance</span>
       </button>
-      <button class="mic-btn" onclick="openSearch()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      <button class="mic-btn" onclick="location.href='payments.html'">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
       </button>
     </div>
   </div>
 
-  <!-- 2. PROFILE SCREEN -->
+  <!-- PROFILE (3-TAP ADMIN TRIGGER) -->
   <div id="screen-profile" class="screen no-nav">
     <div class="top-bar">
-      <button class="pill-btn" onclick="logoutApp()">Log Out</button>
-      <button class="icon-btn" onclick="goHome()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      <button class="pill-btn" onclick="showScreen('screen-swipe')">Log Out</button>
+      <button class="icon-btn" onclick="showScreen('screen-home')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
       </button>
     </div>
 
@@ -1655,707 +166,107 @@
     </div>
 
     <div class="menu-list-card">
-      <button class="menu-list-item" onclick="goHome()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-        <span>Dashboard</span>
-      </button>
-      <button class="menu-list-item" onclick="openMiniStatement()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        <span>Notifications</span>
-      </button>
-      <button class="menu-list-item" onclick="openServiceDetail('Complaint', 'Submit and track your account complaints.')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>Complaint</span>
-      </button>
+      <button class="menu-list-item" onclick="showScreen('screen-home')"><span>Dashboard</span></button>
+      <button class="menu-list-item" onclick="location.href='statement.html'"><span>Notifications</span></button>
+      <button class="menu-list-item" onclick="showToast('Complaint Portal')"><span>Complaint</span></button>
     </div>
 
     <div class="two-col-cards">
-      <button class="sq-card" onclick="openMiniStatement()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <button class="sq-card" onclick="location.href='statement.html'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         <span>Account<br>Statement</span>
       </button>
-      <button class="sq-card" onclick="openMyPayees()">
+      <button class="sq-card" onclick="location.href='payments.html'">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span>Payee<br>Management</span>
       </button>
     </div>
-
-    <div class="profile-footer-ver">UBL Digital Version 3.53.0 &nbsp; Terms &amp; Conditions</div>
   </div>
 
-  <!-- 3. MINI STATEMENT SCREEN -->
-  <div id="screen-statement" class="screen">
-    <div class="top-bar">
-      <div class="top-left">
-        <button class="icon-btn" onclick="openProfile()">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </button>
-        <button class="icon-btn" onclick="openSearch()">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <span class="blue-dot"></span>
-        </button>
-      </div>
-      <button class="icon-btn" onclick="goHome()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-      </button>
-    </div>
-
-    <div class="page-header">
-      <div class="page-title">Mini Statement</div>
-    </div>
-
-    <div class="section-pad" id="statement-list"></div>
-  </div>
-
-  <!-- 4. MY PAYEES SCREEN -->
-  <div id="screen-payees" class="screen">
-    <div class="top-bar">
-      <div class="top-left">
-        <button class="icon-btn" onclick="openProfile()">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </button>
-        <button class="icon-btn" onclick="openSearch()">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <span class="blue-dot"></span>
-        </button>
-      </div>
-      <button class="icon-btn" onclick="goHome()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-      </button>
-    </div>
-
-    <div class="page-header">
-      <div class="page-title">My Payees</div>
-      <button class="pill-btn" onclick="openPayeeTypeSheet()">New Payee +</button>
-    </div>
-
-    <div class="section-pad">
-      <div class="search-box">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="payee-search-input" placeholder="Search" oninput="renderPayeesList()">
-      </div>
-
-      <div class="sub-label">Saved</div>
-      <div id="saved-payees-container"></div>
-    </div>
-  </div>
-
-  <!-- 5. ACCOUNT DETAILS / SELECT BANK SCREEN -->
-  <div id="screen-account-details" class="screen">
-    <div class="top-bar">
-      <div class="top-left">
-        <button class="icon-btn" onclick="openProfile()">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </button>
-        <button class="icon-btn" onclick="openSearch()">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <span class="blue-dot"></span>
-        </button>
-      </div>
-      <button class="icon-btn" onclick="openMyPayees()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-      </button>
-    </div>
-
-    <div class="page-header">
-      <div class="page-title">Account Details</div>
-    </div>
-
-    <div class="section-pad">
-      <div id="bank-selector-wrap" style="display:none;">
-        <button class="select-bank-trigger" onclick="toggleBankDropdown()">
-          <span style="display:flex;align-items:center;gap:12px;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-8h6v8"/></svg>
-            <span id="selected-bank-label">Select Bank</span>
-          </span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-
-        <div id="bank-dropdown-card" class="bank-list-card" style="display:none;">
-          <div class="bank-search-row">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="bank-search-input" placeholder="Search Bank" oninput="renderBankList()">
-          </div>
-          <div class="bank-scroll" id="bank-list-container"></div>
-        </div>
-      </div>
-
-      <input type="text" id="input-acc-number" class="field-box" placeholder="Account Number/IBAN" oninput="validateAccountStep()">
-      <div id="auto-fetched-preview" style="display:none;background:#e6f0fa;color:#0b57a4;padding:12px 14px;border-radius:12px;font-size:13.5px;font-weight:600;margin-bottom:14px;"></div>
-    </div>
-
-    <div class="btn-bottom-wrap">
-      <button id="btn-acc-continue" class="btn-primary" disabled onclick="proceedToPayScreen()">Continue</button>
-    </div>
-  </div>
-
-  <!-- 6. PAY SCREEN -->
-  <div id="screen-pay" class="screen">
-    <div class="top-bar">
-      <div class="top-left">
-        <button class="icon-btn" onclick="openProfile()">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </button>
-        <button class="icon-btn" onclick="openSearch()">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <span class="blue-dot"></span>
-        </button>
-      </div>
-      <button class="icon-btn" onclick="openMyPayees()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-      </button>
-    </div>
-
-    <div class="page-header">
-      <div class="page-title">Pay</div>
-    </div>
-
-    <div class="section-pad">
-      <div class="sub-label">Pay From</div>
-      <div class="pay-from-card">
-        <div style="display:flex;align-items:center;gap:14px;">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-          <div>
-            <div style="font-size:12px;color:#6b7280;">Account</div>
-            <div style="font-size:15px;font-weight:600;color:#111827;" id="pay-from-name">Mudasir Abbas</div>
-            <div style="font-size:13px;color:#4b5563;" id="pay-from-acc">334798918</div>
-          </div>
-        </div>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-      </div>
-
-      <div class="sub-label">Pay To</div>
-      <div class="pay-to-card">
-        <div class="to-name" id="pay-to-name">Aziz Bibi</div>
-        <div class="to-meta-label">Account Number</div>
-        <div class="to-meta-val" id="pay-to-acc">03084191378</div>
-        <div class="to-meta-label">Bank</div>
-        <div class="to-meta-val" id="pay-to-bank" style="margin-bottom:0;">Raast</div>
-      </div>
-
-      <div class="amount-card">
-        <div class="sub-label" style="margin-bottom:4px;">Amount (PKR)</div>
-        <div class="amount-input-wrap">
-          <span class="amount-prefix">Rs.</span>
-          <input type="number" id="pay-amount-input" class="amount-input" placeholder="0" min="1" oninput="validatePayAmount()">
-        </div>
-      </div>
-
-      <select id="pay-purpose-select" class="field-box" style="appearance:auto;">
-        <option value="Others">Purpose: Others</option>
-        <option value="Family Support">Purpose: Family Support</option>
-        <option value="Business">Purpose: Business</option>
-        <option value="Bill Payment">Purpose: Bill Payment</option>
-        <option value="Education">Purpose: Education</option>
-      </select>
-    </div>
-
-    <div class="btn-bottom-wrap">
-      <button id="btn-pay-continue" class="btn-primary" disabled onclick="openReviewScreen()">Continue</button>
-    </div>
-  </div>
-
-  <!-- 7. REVIEW PAYMENT SCREEN -->
-  <div id="screen-review" class="screen no-nav">
-    <div class="top-bar">
-      <div class="top-left">
-        <button class="icon-btn" onclick="openProfile()">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </button>
-        <button class="icon-btn" onclick="openSearch()">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <span class="blue-dot"></span>
-        </button>
-      </div>
-      <button class="icon-btn" onclick="showScreen('screen-pay')">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-      </button>
-    </div>
-
-    <div class="page-header">
-      <div class="page-title">Review<br>Payment</div>
-      <button class="pill-btn" onclick="showToast('Scheduled')">Schedule</button>
-    </div>
-
-    <div class="ticket-card">
-      <div class="ticket-top-white">
-        <div style="display:flex;align-items:center;gap:14px;">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-          <div>
-            <div style="font-size:16px;font-weight:600;color:#111827;" id="rev-from-name">Mudasir Abbas</div>
-            <div style="font-size:11.5px;color:#6b7280;margin-top:2px;">Account Number</div>
-            <div style="font-size:13.5px;color:#374151;" id="rev-from-acc">334798918</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="scallop-to-grad"></div>
-
-      <div class="ticket-grad">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
-          <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-weight:700;" id="rev-to-initial">A</div>
-          <div>
-            <div style="font-size:11.5px;opacity:0.8;">Pay To</div>
-            <div style="font-size:18px;font-weight:600;" id="rev-to-name">Aziz Bibi</div>
-          </div>
-        </div>
-
-        <div style="font-size:11.5px;opacity:0.8;">Account Number</div>
-        <div style="font-size:14.5px;font-weight:500;margin-bottom:12px;" id="rev-to-acc">03084191378</div>
-
-        <div style="font-size:11.5px;opacity:0.8;">Bank</div>
-        <div style="font-size:14.5px;font-weight:500;margin-bottom:12px;" id="rev-to-bank">Raast</div>
-
-        <div style="font-size:11.5px;opacity:0.8;">Date</div>
-        <div style="font-size:14.5px;font-weight:500;" id="rev-date">December 11, 2026</div>
-      </div>
-    </div>
-
-    <div class="review-footer">
-      <div>
-        <div class="review-charges">Charges</div>
-        <div class="review-charges" id="rev-fee-text" style="color:#374151;font-weight:500;">Free of Cost via Raast</div>
-        <div class="review-amount" id="rev-amount">Rs. 10</div>
-      </div>
-      <button class="pay-now-btn" onclick="completePayment()">Pay Now</button>
-    </div>
-  </div>
-
-  <!-- 8. PAYMENT SUCCESSFUL SCREEN -->
-  <div id="screen-success" class="screen">
-    <div class="top-bar">
-      <div class="top-left">
-        <button class="icon-btn" onclick="openProfile()">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </button>
-        <button class="icon-btn" onclick="openSearch()">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        </button>
-      </div>
-      <button class="icon-btn" onclick="goHome()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-      </button>
-    </div>
-
-    <div class="page-header">
-      <div class="page-title">Payment Successful</div>
-    </div>
-
-    <div class="ticket-card">
-      <div class="ticket-grad" style="text-align:center;padding:28px 20px 30px;">
-        <div class="success-check">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        </div>
-        <div style="font-size:13px;opacity:0.88;">Amount Sent</div>
-        <div style="font-size:30px;font-weight:700;margin:6px 0;" id="suc-amount">Rs. 10</div>
-        <div style="font-size:13px;opacity:0.9;" id="suc-date">December 11, 2026</div>
-      </div>
-
-      <div class="scallop-divider"></div>
-
-      <div class="receipt-body">
-        <div class="receipt-row">
-          <div class="receipt-label">From</div>
-          <div class="receipt-val">
-            <strong id="suc-from-name">Mudasir Abbas</strong>
-            <span id="suc-from-acc">334798918</span>
-          </div>
-        </div>
-        <div class="receipt-row">
-          <div class="receipt-label">To</div>
-          <div class="receipt-val">
-            <strong id="suc-to-name">Aziz Bibi</strong>
-            <span id="suc-to-acc">03084191378</span>
-          </div>
-        </div>
-        <div style="text-align:center;font-size:12px;color:#6b7280;margin-top:14px;cursor:pointer;" onclick="openMiniStatement()">
-          Check your payment status in<br>Transaction History
-        </div>
-        <div class="receipt-actions">
-          <button class="receipt-action-btn" onclick="openShareReceipt(lastCompletedTx)">
-            <span>Share</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-          </button>
-          <button class="receipt-action-btn" onclick="goHome()">
-            <span>Done</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 9. SHAREABLE RECEIPT SCREEN -->
-  <div id="screen-share-receipt" class="screen no-nav">
-    <div>
-      <div class="share-ticket">
-        <div class="share-ticket-header">
-          <h2>Transaction Details</h2>
-          <div id="sh-date">December 11, 2026</div>
-        </div>
-        <div class="share-ticket-body">
-          <div class="share-row">
-            <div class="share-lbl">From</div>
-            <div class="share-val">
-              <span id="sh-from-name">Mudasir Abbas</span>
-              <small id="sh-from-acc">334798918</small>
-            </div>
-          </div>
-          <div class="share-row">
-            <div class="share-lbl" id="sh-to-label">To</div>
-            <div class="share-val" id="sh-desc"></div>
-          </div>
-          <div class="share-row">
-            <div class="share-lbl">Status</div>
-            <div class="share-val" id="sh-status" style="color:#e06c65;font-weight:500;">Debit</div>
-          </div>
-        </div>
-
-        <div class="ticket-cut-line">
-          <div class="ticket-dots"></div>
-        </div>
-
-        <div class="share-amount-row">
-          <div class="share-lbl" id="sh-amt-label">Amount<br>Debited</div>
-          <div class="share-amount-val" id="sh-amt">Rs. 10</div>
-        </div>
-      </div>
-
-      <div class="share-brand-footer">
-        <div class="app-logo-box" style="width:58px;height:62px;">
-          <img src="1.png" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-          <div class="logo-fallback" style="width:54px;">
-            <div class="logo-fallback-top" style="font-size:15px;padding:7px 0 6px;">UBL</div>
-            <div class="logo-fallback-bot" style="font-size:10px;">digital</div>
-          </div>
-        </div>
-        <div class="share-brand-note">For latest schedule of charges, kindly visit your branch or UBL Digital website.</div>
-        <div class="share-brand-url">www.ubldigital.com</div>
-      </div>
-    </div>
-
-    <div class="share-controls">
-      <button class="btn-secondary" style="height:48px;" onclick="closeShareReceipt()">Back</button>
-      <button class="btn-confirm" style="height:48px;" onclick="triggerNativeShare()">Share Receipt</button>
-    </div>
-  </div>
-
-  <!-- 10. SERVICE DETAIL SCREEN -->
-  <div id="screen-service-detail" class="screen">
-    <div class="top-bar">
-      <button class="icon-btn" onclick="goBackFromService()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-      </button>
-    </div>
-    <div class="page-header">
-      <div class="page-title" id="srv-detail-title">Service</div>
-    </div>
-    <div class="section-pad">
-      <div class="admin-section" style="margin:0;">
-        <p id="srv-detail-desc" style="font-size:14.5px;color:#374151;line-height:1.5;margin-bottom:16px;"></p>
-        <button class="btn-primary" onclick="showToast('Submitted'); goBackFromService();">Continue</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 11. SEARCH SCREEN -->
-  <div id="screen-search" class="screen no-nav">
-    <div class="top-bar">
-      <div class="page-title" style="font-size:20px;">Search</div>
-      <button class="icon-btn" onclick="goHome()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="section-pad">
-      <div class="search-box">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="global-search-input" placeholder="Search payees..." oninput="runGlobalSearch()">
-      </div>
-      <div id="global-search-results"></div>
-    </div>
-  </div>
-
-  <!-- 12. ADMIN PANEL SCREEN -->
-  <div id="screen-admin" class="screen no-nav">
-    <div class="top-bar">
-      <div class="page-title" style="font-size:22px;">Admin Panel</div>
-      <button class="pill-btn" onclick="goHome()">Close</button>
-    </div>
-
-    <div class="admin-section">
-      <h3>Sender Account Details</h3>
-      <label class="admin-label">Account Holder Name</label>
-      <input type="text" id="adm-sender-name" class="admin-input">
-
-      <label class="admin-label">Account Number</label>
-      <input type="text" id="adm-sender-acc" class="admin-input">
-
-      <label class="admin-label">Available Balance (PKR)</label>
-      <input type="number" id="adm-sender-bal" class="admin-input">
-
-      <button class="btn-primary" style="height:44px;font-size:14px;" onclick="saveSenderDetails()">Save Account Details</button>
-    </div>
-
-    <div class="admin-section">
-      <h3>Add Received Payment (Credit Statement)</h3>
-      <label class="admin-label">Sender Name</label>
-      <input type="text" id="adm-rec-name" class="admin-input" placeholder="e.g. Muddasir Abbas">
-
-      <label class="admin-label">Sender Bank / Wallet</label>
-      <select id="adm-rec-bank" class="admin-input">
-        <option value="Easypaisa">Easypaisa</option>
-        <option value="Jazzcash">Jazzcash</option>
-        <option value="UBL">UBL</option>
-        <option value="Raast">Raast</option>
-        <option value="Meezan Bank">Meezan Bank</option>
-        <option value="HBL">HBL</option>
-        <option value="Allied Bank">Allied Bank</option>
-      </select>
-
-      <label class="admin-label">Sender Account / Mobile Number</label>
-      <input type="text" id="adm-rec-acc" class="admin-input" placeholder="e.g. 03084191411">
-
-      <label class="admin-label">Amount Received (PKR)</label>
-      <input type="number" id="adm-rec-amt" class="admin-input" placeholder="e.g. 50000">
-
-      <label class="admin-label">Date (Optional)</label>
-      <input type="text" id="adm-rec-date" class="admin-input" placeholder="December 11, 2026">
-
-      <button class="btn-primary" style="height:44px;font-size:14px;background:#16a34a;" onclick="addReceivedPayment()">Add Credit &amp; Update Balance</button>
-    </div>
-
-    <div class="admin-section">
-      <h3>Add Payee (Auto-Fetch Directory)</h3>
-      <label class="admin-label">Account Number / Mobile Number</label>
-      <input type="text" id="adm-new-num" class="admin-input" placeholder="e.g. 03084191378">
-
-      <label class="admin-label">Account Title / Recipient Name</label>
-      <input type="text" id="adm-new-name" class="admin-input" placeholder="e.g. Aziz Bibi">
-
-      <label class="admin-label">Bank / Wallet</label>
-      <select id="adm-new-bank" class="admin-input">
-        <option value="Jazzcash">Jazzcash</option>
-        <option value="Easypaisa">Easypaisa</option>
-        <option value="Raast">Raast</option>
-        <option value="UBL">UBL</option>
-        <option value="Meezan Bank">Meezan Bank</option>
-        <option value="HBL">HBL</option>
-        <option value="Al Baraka">Al Baraka</option>
-        <option value="ABHI Microfinance Bank Limited">ABHI Microfinance Bank Limited</option>
-        <option value="APNA Microfinance Bank">APNA Microfinance Bank</option>
-        <option value="Advans Pakistan Micro Finance Bank LTD">Advans Pakistan Micro Finance Bank LTD</option>
-        <option value="Other Banks">Other Banks</option>
-      </select>
-
-      <button class="btn-primary" style="height:44px;font-size:14px;" onclick="addAdminPayee()">Add Account</button>
-    </div>
-
-    <div class="admin-section">
-      <h3>Saved Accounts</h3>
-      <div id="adm-payees-list"></div>
-    </div>
-  </div>
-
-  <!-- BACKDROP -->
+  <!-- BACKDROP & BOTTOM SHEETS -->
   <div id="sheet-backdrop" class="sheet-backdrop" onclick="closeAllSheets()"></div>
 
-  <!-- ACCOUNTS BOTTOM SHEET -->
   <div id="sheet-accounts" class="bottom-sheet">
     <div class="sheet-handle"></div>
     <div class="sheet-title" onclick="handleAdminTap()">Accounts</div>
     <div class="grid-menu">
-      <button class="grid-tile" onclick="closeAllSheets(); openMiniStatement();">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-        <span>List of Accounts</span>
-      </button>
-      <button class="grid-tile" onclick="closeAllSheets(); openMiniStatement();">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>
-        <span>Mini Statement</span>
-      </button>
-      <button class="grid-tile" onclick="closeAllSheets(); openMiniStatement();">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="16" y2="16"/></svg>
-        <span>Account Statement</span>
-      </button>
-      <button class="grid-tile" onclick="closeAllSheets(); openServiceDetail('Card Management', 'Manage debit cards, limits and status.');">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-        <span>Card Management</span>
-      </button>
-      <button class="grid-tile" onclick="closeAllSheets(); openServiceDetail('Cheque Management', 'Request cheque book or stop cheque.');">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
-        <span>Cheque Management</span>
-      </button>
-      <button class="grid-tile" onclick="closeAllSheets(); openServiceDetail('Withholding Tax Statement', 'Download annual tax certificate.');">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        <span>Withholding Tax Statement</span>
-      </button>
-      <button class="grid-tile" onclick="closeAllSheets(); openServiceDetail('Savings and Investments', 'View savings plans and mutual funds.');">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-        <span>Savings and Investments</span>
-      </button>
-      <button class="grid-tile" onclick="closeAllSheets(); openMiniStatement();">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        <span>Digital Transactions</span>
-      </button>
-      <button class="grid-tile" onclick="closeAllSheets(); openServiceDetail('Certificates', 'Account maintenance and balance certificates.');">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/></svg>
-        <span>Certificates</span>
-      </button>
+      <button class="grid-tile" onclick="location.href='statement.html'"><span>List of Accounts</span></button>
+      <button class="grid-tile" onclick="location.href='statement.html'"><span>Mini Statement</span></button>
+      <button class="grid-tile" onclick="location.href='statement.html'"><span>Account Statement</span></button>
+      <button class="grid-tile" onclick="showToast('Card Management')"><span>Card Management</span></button>
+      <button class="grid-tile" onclick="showToast('Cheque Management')"><span>Cheque Management</span></button>
+      <button class="grid-tile" onclick="showToast('Withholding Tax')"><span>Withholding Tax</span></button>
+      <button class="grid-tile" onclick="showToast('Savings & Investments')"><span>Savings &amp; Investments</span></button>
+      <button class="grid-tile" onclick="location.href='statement.html'"><span>Digital Transactions</span></button>
+      <button class="grid-tile" onclick="showToast('Certificates')"><span>Certificates</span></button>
     </div>
   </div>
 
-  <!-- PAYMENTS BOTTOM SHEET -->
   <div id="sheet-payments" class="bottom-sheet">
     <div class="sheet-handle"></div>
     <div class="sheet-title">Payments</div>
     <div class="grid-menu">
-      <button class="grid-tile" onclick="closeAllSheets(); openMyPayees();">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span>Pay Anyone</span>
-      </button>
-      <button class="grid-tile" onclick="closeAllSheets(); openServiceDetail('Bills & Payments', 'Pay electricity, gas, water and internet bills.');">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
-        <span>Bills &amp; Payments</span>
-      </button>
-      <button class="grid-tile" onclick="closeAllSheets(); openServiceDetail('Mobile Payments', 'Prepaid load and postpaid mobile bills.');">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-        <span>Mobile Payments</span>
-      </button>
-      <button class="grid-tile" onclick="closeAllSheets(); openServiceDetail('Donations & Zakat', 'Contribute to verified charities and Zakat funds.');">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-        <span>Donations &amp; Zakat</span>
-      </button>
-      <button class="grid-tile" onclick="closeAllSheets(); openServiceDetail('QR Pay', 'Scan Raast or merchant QR code to pay.');">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-        <span>QR Pay</span>
-      </button>
-      <button class="grid-tile" onclick="closeAllSheets(); openServiceDetail('Schedule Payments', 'View and manage recurring scheduled transfers.');">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span>Schedule Payments</span>
-      </button>
-      <button class="grid-tile" onclick="closeAllSheets(); openServiceDetail('Remittances', 'Track and receive home remittances.');">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        <span>Remittances</span>
-      </button>
-      <button class="grid-tile" onclick="closeAllSheets(); openServiceDetail('Digital Invoice', 'View and settle digital invoices.');">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16l4-2 4 2 4-2 4 2V8z"/></svg>
-        <span>Digital Invoice</span>
-      </button>
-      <button class="grid-tile" onclick="closeAllSheets(); openServiceDetail('Payment Requests', 'Approve or decline incoming payment requests.');">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-        <span>Payment Requests</span>
-      </button>
+      <button class="grid-tile" onclick="location.href='payments.html'"><span>Pay Anyone</span></button>
+      <button class="grid-tile" onclick="showToast('Bills & Payments')"><span>Bills &amp; Payments</span></button>
+      <button class="grid-tile" onclick="showToast('Mobile Payments')"><span>Mobile Payments</span></button>
+      <button class="grid-tile" onclick="showToast('Donations & Zakat')"><span>Donations &amp; Zakat</span></button>
+      <button class="grid-tile" onclick="showToast('QR Pay')"><span>QR Pay</span></button>
+      <button class="grid-tile" onclick="showToast('Schedule Payments')"><span>Schedule Payments</span></button>
+      <button class="grid-tile" onclick="showToast('Remittances')"><span>Remittances</span></button>
+      <button class="grid-tile" onclick="showToast('Digital Invoice')"><span>Digital Invoice</span></button>
+      <button class="grid-tile" onclick="showToast('Payment Requests')"><span>Payment Requests</span></button>
     </div>
   </div>
 
-  <!-- SERVICES BOTTOM SHEET -->
   <div id="sheet-services" class="bottom-sheet">
     <div class="sheet-handle"></div>
     <div class="sheet-title">Services</div>
     <div class="grid-menu">
-      <button class="grid-tile" onclick="closeAllSheets(); openServiceDetail('Car Loan', 'Calculate monthly installments and apply for auto financing.');">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/></svg>
-        <span>Car Loan</span>
-      </button>
-      <button class="grid-tile" onclick="closeAllSheets(); openServiceDetail('Debit Card Services', 'Activate card, change PIN or manage online spending.');">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-        <span>Debit Card Services</span>
-      </button>
-      <button class="grid-tile" onclick="closeAllSheets(); openServiceDetail('Deals & Discounts', 'Explore dining, shopping and travel card discounts.');">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-        <span>Deals &amp; Discounts</span>
-      </button>
-      <button class="grid-tile" onclick="closeAllSheets(); openServiceDetail('Rewards', 'Redeem your accumulated reward points.');">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        <span>Rewards</span>
-      </button>
+      <button class="grid-tile" onclick="showToast('Car Loan')"><span>Car Loan</span></button>
+      <button class="grid-tile" onclick="showToast('Debit Card Services')"><span>Debit Card Services</span></button>
+      <button class="grid-tile" onclick="showToast('Deals & Discounts')"><span>Deals &amp; Discounts</span></button>
+      <button class="grid-tile" onclick="showToast('Rewards')"><span>Rewards</span></button>
     </div>
   </div>
 
-  <!-- SELECT PAYEE TYPE BOTTOM SHEET -->
-  <div id="sheet-payee-type" class="bottom-sheet full-bottom">
-    <div class="sheet-handle"></div>
-    <div class="sheet-title">Select Payee Type</div>
-    <div class="sheet-subtitle">Choose the type of payee for this transaction.</div>
-    <div class="payee-type-list">
-      <button class="payee-type-btn" onclick="selectPayeeType('UBL')">
-        <span class="payee-type-left">
-          <span class="type-badge">UBL</span>
-          <span>UBL</span>
-        </span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
-      <button class="payee-type-btn" onclick="selectPayeeType('Other Banks')">
-        <span class="payee-type-left">
-          <span class="type-badge">BNK</span>
-          <span>Other Banks</span>
-        </span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
-      <button class="payee-type-btn" onclick="selectPayeeType('Raast ID')">
-        <span class="payee-type-left">
-          <span class="type-badge">RST</span>
-          <span>Raast ID</span>
-        </span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- BOTTOM NAVIGATION -->
-  <nav class="bottom-nav" id="bottom-nav">
-    <button class="nav-item" id="nav-accounts" onclick="toggleSheet('sheet-accounts', 'nav-accounts')">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav" id="bottom-nav" style="display:none;">
+    <button class="nav-item" id="nav-accounts" onclick="toggleSheet('sheet-accounts','nav-accounts')">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
       <span>Accounts</span>
     </button>
-    <button class="nav-item" id="nav-payments" onclick="toggleSheet('sheet-payments', 'nav-payments')">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+    <button class="nav-item" id="nav-payments" onclick="toggleSheet('sheet-payments','nav-payments')">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
       <span>Payments</span>
     </button>
-    <button class="nav-item" id="nav-services" onclick="toggleSheet('sheet-services', 'nav-services')">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-8h6v8"/></svg>
+    <button class="nav-item" id="nav-services" onclick="toggleSheet('sheet-services','nav-services')">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-8h6v8"/></svg>
       <span>Services</span>
     </button>
   </nav>
 
-  <!-- LOCATION ALERT BOTTOM SHEET -->
+  <!-- LOCATION ALERT -->
   <div id="location-alert" class="alert-overlay">
     <div class="alert-sheet">
-      <button class="alert-close" onclick="dismissLocationAlert()">✕</button>
+      <button class="alert-close" onclick="dismissLocation()">✕</button>
       <div class="alert-icon-blue">!</div>
       <div class="alert-title">Alert!</div>
       <div class="alert-msg">Please enable device location to continue using UBL Digital services.</div>
-      <button class="alert-btn primary" onclick="requestLocationEnable()">Enable Location</button>
+      <button class="alert-btn primary" onclick="enableLocation()">Enable Location</button>
     </div>
   </div>
 
-  <!-- BIOMETRIC AUTH BOTTOM SHEET -->
+  <!-- BIOMETRIC MODAL -->
   <div id="biometric-modal" class="alert-overlay">
     <div class="alert-sheet">
-      <button class="alert-close" onclick="closeBiometricModal()">✕</button>
-      <div class="app-logo-box" style="width:60px;height:66px;margin:4px auto 8px;">
-        <img src="1.png" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="logo-fallback" style="width:56px;">
-          <div class="logo-fallback-top" style="font-size:15px;padding:7px 0 6px;">UBL</div>
-          <div class="logo-fallback-bot" style="font-size:10px;">digital</div>
-        </div>
-      </div>
+      <button class="alert-close" onclick="closeBio()">✕</button>
+      <img src="a.png" class="app-logo" style="width:62px;height:62px;margin:4px auto 10px;" alt="Logo">
       <div class="alert-title">Biometric Sign In</div>
-      <div class="alert-msg" style="margin-bottom:8px;">Touch the fingerprint sensor to sign in as <strong id="bio-user-label">Mudasir Abbas</strong></div>
-      <div class="bio-circle" onclick="confirmBiometric()">
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
+      <div class="alert-msg" style="margin-bottom:8px;">Touch the fingerprint sensor to sign in</div>
+      <div class="bio-circle" onclick="confirmBio()">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
       </div>
-      <button class="alert-btn" style="margin-top:10px;" onclick="closeBiometricModal(); showScreen('screen-login');">Use Password</button>
-    </div>
-  </div>
-
-  <!-- GENERIC ALERT SHEET -->
-  <div id="generic-alert" class="alert-overlay">
-    <div class="alert-sheet">
-      <button class="alert-close" onclick="closeGenericAlert()">✕</button>
-      <div class="alert-icon-blue">!</div>
-      <div class="alert-title">Alert!</div>
-      <div class="alert-msg" id="generic-alert-msg"></div>
-      <button class="alert-btn" onclick="closeGenericAlert()">Done</button>
+      <button class="alert-btn" onclick="closeBio(); showScreen('screen-login');">Use Password</button>
     </div>
   </div>
 
@@ -2366,186 +277,28 @@
       <input type="password" id="admin-pin-input" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••">
       <div class="modal-actions">
         <button class="btn-secondary" onclick="closePinModal()">Cancel</button>
-        <button class="btn-confirm" onclick="verifyAdminPin()">Unlock</button>
+        <button class="btn-confirm" onclick="verifyPin()">Unlock</button>
       </div>
     </div>
   </div>
-
-  <div id="toast" class="toast"></div>
-
 </div>
 
+<script src="app.js"></script>
 <script>
-  const STORAGE_KEY = "ubl_digital_state_v2";
-
-  const BANKS = [
-    "ABHI Microfinance Bank Limited",
-    "APNA Microfinance Bank",
-    "Advans Pakistan Micro Finance Bank LTD",
-    "Al Baraka",
-    "Jazzcash",
-    "Easypaisa",
-    "HBL",
-    "Meezan Bank",
-    "UBL",
-    "MCB Bank",
-    "Allied Bank",
-    "Bank Alfalah",
-    "Faysal Bank",
-    "Other Banks"
-  ];
-
-  const DEFAULT_STATE = {
-    isLoggedInOnce: false,
-    sender: {
-      name: "Mudasir Abbas",
-      account: "334798918",
-      balance: 489990
-    },
-    payees: [
-      { number: "03084191378", name: "Aziz Bibi", bank: "Jazzcash" },
-      { number: "03291667862", name: "Muddasir Abbas", bank: "Raast" },
-      { number: "167599586", name: "Qadeer Motors", bank: "UBL" }
-    ],
-    transactions: [
-      {
-        id: "Ubl111226092418839991391",
-        type: "debit",
-        amount: 10,
-        balanceAfter: 489990,
-        date: "December 11, 2026",
-        fromName: "Mudasir Abbas",
-        fromAcc: "334798918",
-        toName: "Aziz Bibi",
-        toAcc: "03084191378",
-        bank: "Jazzcash",
-        description: "Raast P2p Ft To Aziz Bibi Jazzcash Acct: Pk90jcma*********378 Msgid: Ubl111226092418839991391"
-      },
-      {
-        id: "Tmicfbpk071226059736116725",
-        type: "credit",
-        amount: 50000,
-        balanceAfter: 490000,
-        date: "December 07, 2026",
-        fromName: "Muddasir Abbas",
-        fromAcc: "Pk77tmfb*********411",
-        toName: "Mudasir Abbas",
-        toAcc: "334798918",
-        bank: "Easypaisa",
-        description: "Raast P2p Ft From Muddasir Abbas Easypaisa Acct: Pk77tmfb*********411 Msgid: Tmicfbpk071226059736116725"
-      },
-      {
-        id: "Tmicfbpk301126059363717862",
-        type: "credit",
-        amount: 30000,
-        balanceAfter: 440000,
-        date: "November 30, 2026",
-        fromName: "Muddasir Abbas",
-        fromAcc: "Pk77tmfb*********411",
-        toName: "Mudasir Abbas",
-        toAcc: "334798918",
-        bank: "Easypaisa",
-        description: "Raast P2p Ft From Muddasir Abbas Easypaisa Acct: Pk77tmfb*********411 Msgid: Tmicfbpk301126059363717862"
-      }
-    ]
-  };
-
   let state = loadState();
   let balanceVisible = false;
-  let activeSheetId = null;
-  let previousScreenBeforeShare = "screen-statement";
-  let previousScreenBeforeService = "screen-home";
-  let lastCompletedTx = state.transactions[0] || null;
-  let currentShareTx = null;
+  let activeSheet = null;
+  let tapCount = 0, tapTimer = null;
 
-  let currentPayeeType = "Raast ID";
-  let selectedBank = "";
-  let currentTransfer = {
-    toName: "",
-    toAcc: "",
-    toBank: "",
-    amount: 0,
-    purpose: "Others",
-    date: ""
-  };
-
-  let tapCount = 0;
-  let tapTimer = null;
-
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.sender && Array.isArray(parsed.payees)) {
-          return parsed;
-        }
-      }
-    } catch (e) {}
-    return JSON.parse(JSON.stringify(DEFAULT_STATE));
-  }
-
-  function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    syncUI();
-  }
-
-  function getInitials(name) {
-    const parts = (name || "U").trim().split(/\s+/);
-    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-    return parts[0].substring(0, 2).toUpperCase();
-  }
-
-  function formatPKR(num) {
-    return "Rs. " + Number(num || 0).toLocaleString("en-PK");
-  }
-
-  function formatDateNow() {
-    const d = new Date();
-    const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-    const day = String(d.getDate()).padStart(2, "0");
-    return `${months[d.getMonth()]} ${day}, ${d.getFullYear()}`;
-  }
-
-  function maskAccountIBAN(acc, bank) {
-    const clean = (acc || "").replace(/\s+/g, "");
-    const last3 = clean.slice(-3) || "000";
-    const b = (bank || "").toLowerCase();
-    let prefix = "Pk90ublp";
-    if (b.includes("jazz")) prefix = "Pk90jcma";
-    else if (b.includes("easy")) prefix = "Pk77tmfb";
-    else if (b.includes("meezan")) prefix = "Pk44mezn";
-    else if (b.includes("hbl")) prefix = "Pk12habb";
-    return `${prefix}*********${last3}`;
-  }
-
-  function generateMsgId(bank, isCredit) {
-    const now = new Date();
-    const dd = String(now.getDate()).padStart(2, "0");
-    const mm = String(now.getMonth() + 1).padStart(2, "0");
-    const yy = String(now.getFullYear()).slice(-2);
-    const rand = Math.floor(1000000000000 + Math.random() * 9000000000000);
-    const prefix = isCredit ? "Tmicfbpk" : "Ubl";
-    return `${prefix}${dd}${mm}${yy}${rand}`;
-  }
-
-  function syncUI() {
+  function syncHome() {
+    state = loadState();
     document.getElementById("home-user-name").textContent = state.sender.name;
     document.getElementById("profile-user-name").textContent = state.sender.name;
     document.getElementById("profile-user-acc").textContent = state.sender.account;
     document.getElementById("profile-initials").textContent = getInitials(state.sender.name);
-    document.getElementById("pay-from-name").textContent = state.sender.name;
-    document.getElementById("pay-from-acc").textContent = state.sender.account;
-    document.getElementById("bio-user-label").textContent = state.sender.name;
-
-    if (balanceVisible) {
-      document.getElementById("orb-text").innerHTML =
-        `<span style="font-size:12px;color:#6b7280;font-weight:500;">Available Balance</span>` +
-        `<div class="orb-amount">${formatPKR(state.sender.balance)}</div>` +
-        `<div class="orb-sub">Tap to hide</div>`;
-    } else {
-      document.getElementById("orb-text").innerHTML = `Show<br>Balance`;
-    }
+    document.getElementById("orb-text").innerHTML = balanceVisible
+      ? `<span style="font-size:12px;color:#64748b;font-weight:700;">Available Balance</span><div class="orb-amount">${formatPKR(state.sender.balance)}</div><div class="orb-sub">Tap to hide</div>`
+      : `Show<br>Balance`;
   }
 
   function showScreen(id) {
@@ -2553,670 +306,111 @@
     document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
     const el = document.getElementById(id);
     el.classList.add("active");
-    const hideNav = el.classList.contains("no-nav");
-    document.getElementById("bottom-nav").style.display = hideNav ? "none" : "flex";
+    document.getElementById("bottom-nav").style.display = el.classList.contains("no-nav") ? "none" : "flex";
   }
 
-  function requestLocationEnable() {
+  function toggleBalance() { balanceVisible = !balanceVisible; syncHome(); }
+  function openProfile() { syncHome(); showScreen("screen-profile"); }
+
+  function closeAllSheets() {
+    document.querySelectorAll(".bottom-sheet").forEach(s => s.classList.remove("open"));
+    document.getElementById("sheet-backdrop").classList.remove("open");
+    document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+    activeSheet = null;
+  }
+
+  function toggleSheet(sheetId, navId) {
+    if (activeSheet === sheetId) { closeAllSheets(); return; }
+    closeAllSheets();
+    document.getElementById(sheetId).classList.add("open");
+    document.getElementById("sheet-backdrop").classList.add("open");
+    document.getElementById(navId).classList.add("active");
+    activeSheet = sheetId;
+  }
+
+  /* Location & Startup */
+  function enableLocation() {
     if (window.Android && typeof window.Android.enableLocation === "function") {
       try { window.Android.enableLocation(); } catch (e) {}
     }
     if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        () => { dismissLocationAlert(); },
-        () => { dismissLocationAlert(); },
-        { timeout: 4000 }
-      );
-    } else {
-      dismissLocationAlert();
-    }
+      navigator.geolocation.getCurrentPosition(dismissLocation, dismissLocation, { timeout: 3500 });
+    } else dismissLocation();
   }
-
-  function dismissLocationAlert() {
+  function dismissLocation() {
     document.getElementById("location-alert").classList.remove("open");
     showScreen("screen-swipe");
   }
 
-  /* Swipe Up Touch Support */
-  let touchStartY = 0;
-  const swipeScreen = document.getElementById("screen-swipe");
-  swipeScreen.addEventListener("touchstart", e => {
-    touchStartY = e.changedTouches[0].screenY;
-  }, { passive: true });
-  swipeScreen.addEventListener("touchend", e => {
-    const touchEndY = e.changedTouches[0].screenY;
-    if (touchStartY - touchEndY > 45) {
-      handleSwipeSignIn();
-    }
+  /* Swipe Up */
+  let sy = 0;
+  document.getElementById("screen-swipe").addEventListener("touchstart", e => sy = e.changedTouches[0].screenY, { passive: true });
+  document.getElementById("screen-swipe").addEventListener("touchend", e => {
+    if (sy - e.changedTouches[0].screenY > 45) handleSwipeSignIn();
   }, { passive: true });
 
   function handleSwipeSignIn() {
+    state = loadState();
     if (state.isLoggedInOnce) {
       if (window.Android && typeof window.Android.requestBiometric === "function") {
         try { window.Android.requestBiometric(); } catch (e) {}
       }
       document.getElementById("biometric-modal").classList.add("open");
     } else {
-      document.getElementById("login-username").value = "";
-      document.getElementById("login-password").value = "";
       showScreen("screen-login");
     }
   }
 
-  window.onBiometricSuccess = function() {
-    confirmBiometric();
-  };
+  window.onBiometricSuccess = () => confirmBio();
+  function closeBio() { document.getElementById("biometric-modal").classList.remove("open"); }
+  function confirmBio() { closeBio(); sessionStorage.setItem("ubl_unlocked", "1"); syncHome(); showScreen("screen-home"); }
 
-  function closeBiometricModal() {
-    document.getElementById("biometric-modal").classList.remove("open");
-  }
-
-  function confirmBiometric() {
-    closeBiometricModal();
-    goHome();
-  }
-
-  function togglePassVisibility() {
-    const inp = document.getElementById("login-password");
-    inp.type = inp.type === "password" ? "text" : "password";
+  function togglePass() {
+    const p = document.getElementById("login-password");
+    p.type = p.type === "password" ? "text" : "password";
   }
 
   function performLogin() {
-    const rawUser = (document.getElementById("login-username").value || "").trim().toLowerCase().replace(/[\s:]/g, "");
-    const rawPass = (document.getElementById("login-password").value || "").trim().toLowerCase().replace(/\s+/g, "");
-
-    if (rawUser === "mudasir1233" && rawPass === "mudasir110") {
+    const u = (document.getElementById("login-username").value || "").trim().toLowerCase().replace(/[\s:]/g, "");
+    const p = (document.getElementById("login-password").value || "").trim().toLowerCase().replace(/\s+/g, "");
+    if (u === "mudasir1233" && p === "mudasir110") {
       state.isLoggedInOnce = true;
-      saveState();
-      goHome();
+      saveState(state);
+      sessionStorage.setItem("ubl_unlocked", "1");
+      syncHome();
+      showScreen("screen-home");
     } else {
-      openGenericAlert("Invalid username or password. Please check your credentials and try again.");
+      showToast("Invalid username or password");
     }
   }
 
-  function logoutApp() {
-    showScreen("screen-swipe");
-  }
-
-  function openGenericAlert(msg) {
-    document.getElementById("generic-alert-msg").textContent = msg;
-    document.getElementById("generic-alert").classList.add("open");
-  }
-
-  function closeGenericAlert() {
-    document.getElementById("generic-alert").classList.remove("open");
-  }
-
-  /* Navigation & Sheets */
-  function toggleBalance() {
-    balanceVisible = !balanceVisible;
-    syncUI();
-  }
-
-  function goHome() {
-    showScreen("screen-home");
-    clearNavActive();
-  }
-
-  function openProfile() {
-    syncUI();
-    showScreen("screen-profile");
-  }
-
-  function clearNavActive() {
-    document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
-  }
-
-  function closeAllSheets() {
-    document.querySelectorAll(".bottom-sheet").forEach(s => s.classList.remove("open"));
-    document.getElementById("sheet-backdrop").classList.remove("open");
-    activeSheetId = null;
-    clearNavActive();
-  }
-
-  function toggleSheet(sheetId, navId) {
-    if (activeSheetId === sheetId) {
-      closeAllSheets();
-      return;
-    }
-    closeAllSheets();
-    document.getElementById(sheetId).classList.add("open");
-    document.getElementById("sheet-backdrop").classList.add("open");
-    activeSheetId = sheetId;
-    if (navId) document.getElementById(navId).classList.add("active");
-  }
-
-  /* Triple-Tap Admin Trigger */
+  /* 3-Tap Admin */
   function handleAdminTap() {
     tapCount++;
     clearTimeout(tapTimer);
     if (tapCount >= 3) {
       tapCount = 0;
-      openPinModal();
-      return;
-    }
-    tapTimer = setTimeout(() => { tapCount = 0; }, 700);
-  }
-
-  function openPinModal() {
-    const inp = document.getElementById("admin-pin-input");
-    inp.value = "";
-    document.getElementById("pin-modal").classList.add("open");
-    setTimeout(() => inp.focus(), 100);
-  }
-
-  function closePinModal() {
-    document.getElementById("pin-modal").classList.remove("open");
-  }
-
-  function verifyAdminPin() {
-    const pin = document.getElementById("admin-pin-input").value.trim();
-    if (pin === "0000") {
-      closePinModal();
-      openAdminPanel();
-    } else {
-      showToast("Incorrect password");
       document.getElementById("admin-pin-input").value = "";
-    }
-  }
-
-  document.getElementById("admin-pin-input").addEventListener("keydown", e => {
-    if (e.key === "Enter") verifyAdminPin();
-  });
-
-  function openAdminPanel() {
-    document.getElementById("adm-sender-name").value = state.sender.name;
-    document.getElementById("adm-sender-acc").value = state.sender.account;
-    document.getElementById("adm-sender-bal").value = state.sender.balance;
-    document.getElementById("adm-rec-date").value = formatDateNow();
-    renderAdminPayees();
-    showScreen("screen-admin");
-  }
-
-  function saveSenderDetails() {
-    const name = document.getElementById("adm-sender-name").value.trim();
-    const acc = document.getElementById("adm-sender-acc").value.trim();
-    const bal = parseFloat(document.getElementById("adm-sender-bal").value);
-    if (!name || !acc) {
-      showToast("Enter name and account");
+      document.getElementById("pin-modal").classList.add("open");
       return;
     }
-    state.sender.name = name;
-    state.sender.account = acc;
-    state.sender.balance = isNaN(bal) ? 0 : bal;
-    saveState();
-    showToast("Saved");
+    tapTimer = setTimeout(() => tapCount = 0, 700);
   }
-
-  function addReceivedPayment() {
-    const senderName = document.getElementById("adm-rec-name").value.trim();
-    const bank = document.getElementById("adm-rec-bank").value;
-    const senderAcc = document.getElementById("adm-rec-acc").value.trim();
-    const amt = parseFloat(document.getElementById("adm-rec-amt").value);
-    const dateStr = document.getElementById("adm-rec-date").value.trim() || formatDateNow();
-
-    if (!senderName || !senderAcc || !(amt > 0)) {
-      showToast("Fill all credit fields");
-      return;
-    }
-
-    state.sender.balance = Number(state.sender.balance || 0) + amt;
-    const maskedAcc = maskAccountIBAN(senderAcc, bank);
-    const msgId = generateMsgId(bank, true);
-    const desc = `Raast P2p Ft From ${senderName} ${bank} Acct: ${maskedAcc} Msgid: ${msgId}`;
-
-    const tx = {
-      id: msgId,
-      type: "credit",
-      amount: amt,
-      balanceAfter: state.sender.balance,
-      date: dateStr,
-      fromName: senderName,
-      fromAcc: maskedAcc,
-      toName: state.sender.name,
-      toAcc: state.sender.account,
-      bank: bank,
-      description: desc
-    };
-
-    state.transactions.unshift(tx);
-    document.getElementById("adm-sender-bal").value = state.sender.balance;
-    document.getElementById("adm-rec-name").value = "";
-    document.getElementById("adm-rec-acc").value = "";
-    document.getElementById("adm-rec-amt").value = "";
-    saveState();
-    showToast("Credit added to statement");
-  }
-
-  function addAdminPayee() {
-    const num = document.getElementById("adm-new-num").value.trim();
-    const name = document.getElementById("adm-new-name").value.trim();
-    const bank = document.getElementById("adm-new-bank").value;
-    if (!num || !name) {
-      showToast("Enter number and name");
-      return;
-    }
-    const cleanNum = num.replace(/\s+/g, "");
-    const existingIdx = state.payees.findIndex(p => p.number.replace(/\s+/g, "") === cleanNum);
-    if (existingIdx >= 0) {
-      state.payees[existingIdx] = { number: cleanNum, name, bank };
+  function closePinModal() { document.getElementById("pin-modal").classList.remove("open"); }
+  function verifyPin() {
+    if (document.getElementById("admin-pin-input").value.trim() === "0000") {
+      location.href = "admin.html";
     } else {
-      state.payees.unshift({ number: cleanNum, name, bank });
-    }
-    document.getElementById("adm-new-num").value = "";
-    document.getElementById("adm-new-name").value = "";
-    saveState();
-    renderAdminPayees();
-    showToast("Account added");
-  }
-
-  function deleteAdminPayee(idx) {
-    state.payees.splice(idx, 1);
-    saveState();
-    renderAdminPayees();
-  }
-
-  function renderAdminPayees() {
-    const wrap = document.getElementById("adm-payees-list");
-    if (!state.payees.length) {
-      wrap.innerHTML = `<div style="font-size:13px;color:#6b7280;">No accounts added.</div>`;
-      return;
-    }
-    wrap.innerHTML = state.payees.map((p, idx) => `
-      <div class="admin-payee-row">
-        <div>
-          <div style="font-size:14px;font-weight:600;color:#111827;">${escapeHtml(p.name)}</div>
-          <div style="font-size:12.5px;color:#4b5563;">${escapeHtml(p.number)} • ${escapeHtml(p.bank)}</div>
-        </div>
-        <button class="del-btn" onclick="deleteAdminPayee(${idx})">Delete</button>
-      </div>
-    `).join("");
-  }
-
-  /* Mini Statement */
-  function openMiniStatement() {
-    renderMiniStatement();
-    showScreen("screen-statement");
-  }
-
-  function renderMiniStatement() {
-    const wrap = document.getElementById("statement-list");
-    if (!state.transactions.length) {
-      wrap.innerHTML = `<div style="text-align:center;color:#6b7280;padding:30px 0;font-size:14px;">No transactions</div>`;
-      return;
-    }
-    wrap.innerHTML = state.transactions.map((tx, idx) => {
-      const isDebit = tx.type === "debit";
-      const arrowSvg = isDebit
-        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>`
-        : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>`;
-
-      return `
-        <div class="ms-card" id="ms-card-${idx}" onclick="toggleStatementCard(${idx})">
-          <div class="ms-collapsed-row">
-            <div class="ms-left">
-              <div class="ms-icon ${isDebit ? 'debit' : 'credit'}">${arrowSvg}</div>
-              <div>
-                <div class="ms-amt">${formatPKR(tx.amount)}</div>
-                <div class="ms-date">${escapeHtml(tx.date)}</div>
-              </div>
-            </div>
-            <div class="ms-right">
-              <div class="ms-bal">${formatPKR(tx.balanceAfter)}</div>
-              <div class="ms-bal-lbl">Balance</div>
-            </div>
-          </div>
-
-          <div class="ms-expanded">
-            <div class="ms-icon ${isDebit ? 'debit' : 'credit'}">${arrowSvg}</div>
-            <div class="ms-exp-type">${isDebit ? 'Amount Debited' : 'Amount Credited'}</div>
-            <div class="ms-exp-amt">${formatPKR(tx.amount)}</div>
-            <div class="ms-exp-desc">${escapeHtml(tx.description)}</div>
-            <div class="ms-exp-date">${escapeHtml(tx.date)}</div>
-            <div class="ms-exp-bal-lbl">Balance</div>
-            <div class="ms-exp-bal">${formatPKR(tx.balanceAfter)}</div>
-            <div class="ms-share-wrap">
-              <button class="ms-share-btn" onclick="event.stopPropagation(); openShareReceiptByIndex(${idx})">
-                <span>Share</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-    }).join("");
-  }
-
-  function toggleStatementCard(idx) {
-    const card = document.getElementById("ms-card-" + idx);
-    if (!card) return;
-    card.classList.toggle("expanded");
-  }
-
-  /* Share Receipt */
-  function openShareReceiptByIndex(idx) {
-    previousScreenBeforeShare = "screen-statement";
-    openShareReceipt(state.transactions[idx]);
-  }
-
-  function openShareReceipt(tx) {
-    if (!tx) return;
-    currentShareTx = tx;
-    const activeEl = document.querySelector(".screen.active");
-    if (activeEl && activeEl.id !== "screen-share-receipt") {
-      previousScreenBeforeShare = activeEl.id;
-    }
-
-    const isDebit = tx.type === "debit";
-    document.getElementById("sh-date").textContent = tx.date;
-    document.getElementById("sh-from-name").textContent = isDebit ? tx.fromName : tx.toName;
-    document.getElementById("sh-from-acc").textContent = isDebit ? tx.fromAcc : tx.toAcc;
-    document.getElementById("sh-to-label").textContent = isDebit ? "To" : "Details";
-    document.getElementById("sh-desc").textContent = tx.description;
-
-    const statusEl = document.getElementById("sh-status");
-    statusEl.textContent = isDebit ? "Debit" : "Credit";
-    statusEl.style.color = isDebit ? "#e06c65" : "#16a34a";
-
-    document.getElementById("sh-amt-label").innerHTML = isDebit ? "Amount<br>Debited" : "Amount<br>Credited";
-    document.getElementById("sh-amt").textContent = formatPKR(tx.amount);
-
-    showScreen("screen-share-receipt");
-  }
-
-  function closeShareReceipt() {
-    showScreen(previousScreenBeforeShare || "screen-home");
-  }
-
-  function triggerNativeShare() {
-    if (!currentShareTx) return;
-    const t = currentShareTx;
-    const text = `Transaction Details\nDate: ${t.date}\nFrom: ${t.fromName} (${t.fromAcc})\n${t.description}\nStatus: ${t.type === "debit" ? "Debit" : "Credit"}\nAmount: ${formatPKR(t.amount)}`;
-    if (navigator.share) {
-      navigator.share({ title: "Transaction Details", text }).catch(() => {});
-    } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(text).then(() => showToast("Receipt copied"));
-    } else {
-      showToast("Receipt ready");
+      showToast("Wrong Password");
     }
   }
 
-  /* Pay Anyone Flow */
-  function openMyPayees() {
-    document.getElementById("payee-search-input").value = "";
-    renderPayeesList();
-    showScreen("screen-payees");
+  syncHome();
+  if (sessionStorage.getItem("ubl_unlocked") === "1") {
+    showScreen("screen-home");
+  } else {
+    setTimeout(() => document.getElementById("location-alert").classList.add("open"), 1200);
   }
-
-  function renderPayeesList() {
-    const q = (document.getElementById("payee-search-input").value || "").toLowerCase().trim();
-    const container = document.getElementById("saved-payees-container");
-    const list = state.payees.filter(p =>
-      p.name.toLowerCase().includes(q) ||
-      p.number.toLowerCase().includes(q) ||
-      p.bank.toLowerCase().includes(q)
-    );
-    if (!list.length) {
-      container.innerHTML = `<div style="text-align:center;color:#6b7280;padding:24px 0;font-size:14px;">No payees found</div>`;
-      return;
-    }
-    container.innerHTML = list.map(p => `
-      <div class="payee-card" onclick='selectSavedPayee(${JSON.stringify(p).replace(/'/g, "&#39;")})'>
-        <div class="payee-left">
-          <div class="avatar-circle">${escapeHtml(getInitials(p.name))}</div>
-          <div>
-            <div class="payee-name">${escapeHtml(p.name)}</div>
-            <div class="payee-acc">${escapeHtml(p.number)}</div>
-            <div class="payee-bank">${escapeHtml(p.bank)}</div>
-          </div>
-        </div>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-      </div>
-    `).join("");
-  }
-
-  function selectSavedPayee(p) {
-    currentTransfer.toName = p.name;
-    currentTransfer.toAcc = p.number;
-    currentTransfer.toBank = p.bank;
-    loadPayScreen();
-  }
-
-  function openPayeeTypeSheet() {
-    closeAllSheets();
-    document.getElementById("sheet-payee-type").classList.add("open");
-    document.getElementById("sheet-backdrop").classList.add("open");
-    activeSheetId = "sheet-payee-type";
-  }
-
-  function selectPayeeType(type) {
-    currentPayeeType = type;
-    selectedBank = type === "Other Banks" ? "" : (type === "Raast ID" ? "Raast" : "UBL");
-    closeAllSheets();
-
-    const bankWrap = document.getElementById("bank-selector-wrap");
-    const accInput = document.getElementById("input-acc-number");
-    document.getElementById("bank-dropdown-card").style.display = "none";
-    document.getElementById("selected-bank-label").textContent = "Select Bank";
-    document.getElementById("auto-fetched-preview").style.display = "none";
-    accInput.value = "";
-
-    if (type === "Other Banks") {
-      bankWrap.style.display = "block";
-      accInput.placeholder = "Account Number/IBAN";
-      renderBankList();
-    } else if (type === "Raast ID") {
-      bankWrap.style.display = "none";
-      accInput.placeholder = "Raast ID / Mobile Number";
-    } else {
-      bankWrap.style.display = "none";
-      accInput.placeholder = "UBL Account Number/IBAN";
-    }
-
-    validateAccountStep();
-    showScreen("screen-account-details");
-  }
-
-  function toggleBankDropdown() {
-    const card = document.getElementById("bank-dropdown-card");
-    const isHidden = card.style.display === "none";
-    card.style.display = isHidden ? "block" : "none";
-    if (isHidden) {
-      document.getElementById("bank-search-input").value = "";
-      renderBankList();
-    }
-  }
-
-  function renderBankList() {
-    const q = (document.getElementById("bank-search-input").value || "").toLowerCase().trim();
-    const list = BANKS.filter(b => b.toLowerCase().includes(q));
-    document.getElementById("bank-list-container").innerHTML = list.map(b => `
-      <button class="bank-option ${selectedBank === b ? "selected" : ""}" onclick="chooseBank('${b.replace(/'/g, "\\'")}')">${escapeHtml(b)}</button>
-    `).join("");
-  }
-
-  function chooseBank(bank) {
-    selectedBank = bank;
-    document.getElementById("selected-bank-label").textContent = bank;
-    document.getElementById("bank-dropdown-card").style.display = "none";
-    validateAccountStep();
-  }
-
-  function lookupAdminPayee(accNum) {
-    const clean = (accNum || "").replace(/\s+/g, "").toLowerCase();
-    if (!clean) return null;
-    return state.payees.find(p => p.number.replace(/\s+/g, "").toLowerCase() === clean) || null;
-  }
-
-  function validateAccountStep() {
-    const acc = document.getElementById("input-acc-number").value.trim();
-    const preview = document.getElementById("auto-fetched-preview");
-    const matched = lookupAdminPayee(acc);
-
-    if (matched) {
-      preview.style.display = "block";
-      preview.textContent = `${matched.name} • ${matched.bank}`;
-      if (currentPayeeType === "Other Banks" && !selectedBank) {
-        selectedBank = matched.bank;
-        document.getElementById("selected-bank-label").textContent = matched.bank;
-      }
-    } else {
-      preview.style.display = "none";
-    }
-
-    const bankOk = currentPayeeType !== "Other Banks" || selectedBank !== "";
-    document.getElementById("btn-acc-continue").disabled = !(acc.length >= 6 && bankOk);
-  }
-
-  function proceedToPayScreen() {
-    const acc = document.getElementById("input-acc-number").value.trim();
-    const matched = lookupAdminPayee(acc);
-
-    currentTransfer.toAcc = acc;
-    if (matched) {
-      currentTransfer.toName = matched.name;
-      currentTransfer.toBank = selectedBank || matched.bank;
-    } else {
-      currentTransfer.toName = "Account Holder";
-      currentTransfer.toBank = selectedBank || (currentPayeeType === "Raast ID" ? "Raast" : "UBL");
-    }
-    loadPayScreen();
-  }
-
-  function loadPayScreen() {
-    document.getElementById("pay-from-name").textContent = state.sender.name;
-    document.getElementById("pay-from-acc").textContent = state.sender.account;
-    document.getElementById("pay-to-name").textContent = currentTransfer.toName;
-    document.getElementById("pay-to-acc").textContent = currentTransfer.toAcc;
-    document.getElementById("pay-to-bank").textContent = currentTransfer.toBank;
-    document.getElementById("pay-amount-input").value = "";
-    document.getElementById("btn-pay-continue").disabled = true;
-    showScreen("screen-pay");
-  }
-
-  function validatePayAmount() {
-    const val = parseFloat(document.getElementById("pay-amount-input").value);
-    document.getElementById("btn-pay-continue").disabled = !(val > 0);
-  }
-
-  function openReviewScreen() {
-    const amt = parseFloat(document.getElementById("pay-amount-input").value);
-    if (!(amt > 0)) return;
-    currentTransfer.amount = amt;
-    currentTransfer.purpose = document.getElementById("pay-purpose-select").value;
-    currentTransfer.date = formatDateNow();
-
-    document.getElementById("rev-from-name").textContent = state.sender.name;
-    document.getElementById("rev-from-acc").textContent = state.sender.account;
-    document.getElementById("rev-to-initial").textContent = getInitials(currentTransfer.toName)[0];
-    document.getElementById("rev-to-name").textContent = currentTransfer.toName;
-    document.getElementById("rev-to-acc").textContent = currentTransfer.toAcc;
-    document.getElementById("rev-to-bank").textContent = currentTransfer.toBank;
-    document.getElementById("rev-date").textContent = currentTransfer.date;
-    document.getElementById("rev-fee-text").textContent =
-      currentTransfer.toBank === "Raast" ? "Free of Cost via Raast" : "Free of Cost";
-    document.getElementById("rev-amount").textContent = formatPKR(amt);
-
-    showScreen("screen-review");
-  }
-
-  function completePayment() {
-    if (state.sender.balance >= currentTransfer.amount) {
-      state.sender.balance -= currentTransfer.amount;
-    }
-
-    const maskedTo = maskAccountIBAN(currentTransfer.toAcc, currentTransfer.toBank);
-    const msgId = generateMsgId(currentTransfer.toBank, false);
-    const desc = `Raast P2p Ft To ${currentTransfer.toName} ${currentTransfer.toBank} Acct: ${maskedTo} Msgid: ${msgId}`;
-
-    const tx = {
-      id: msgId,
-      type: "debit",
-      amount: currentTransfer.amount,
-      balanceAfter: state.sender.balance,
-      date: currentTransfer.date,
-      fromName: state.sender.name,
-      fromAcc: state.sender.account,
-      toName: currentTransfer.toName,
-      toAcc: currentTransfer.toAcc,
-      bank: currentTransfer.toBank,
-      description: desc
-    };
-
-    state.transactions.unshift(tx);
-    lastCompletedTx = tx;
-    saveState();
-
-    document.getElementById("suc-amount").textContent = formatPKR(tx.amount);
-    document.getElementById("suc-date").textContent = tx.date;
-    document.getElementById("suc-from-name").textContent = tx.fromName;
-    document.getElementById("suc-from-acc").textContent = tx.fromAcc;
-    document.getElementById("suc-to-name").textContent = tx.toName;
-    document.getElementById("suc-to-acc").textContent = tx.toAcc;
-
-    showScreen("screen-success");
-  }
-
-  /* Service Detail & Search */
-  function openServiceDetail(title, desc) {
-    const activeEl = document.querySelector(".screen.active");
-    previousScreenBeforeService = activeEl ? activeEl.id : "screen-home";
-    document.getElementById("srv-detail-title").textContent = title;
-    document.getElementById("srv-detail-desc").textContent = desc;
-    showScreen("screen-service-detail");
-  }
-
-  function goBackFromService() {
-    showScreen(previousScreenBeforeService || "screen-home");
-  }
-
-  function openSearch() {
-    document.getElementById("global-search-input").value = "";
-    runGlobalSearch();
-    showScreen("screen-search");
-  }
-
-  function runGlobalSearch() {
-    const q = (document.getElementById("global-search-input").value || "").toLowerCase().trim();
-    const wrap = document.getElementById("global-search-results");
-    const matchedPayees = state.payees.filter(p =>
-      p.name.toLowerCase().includes(q) || p.number.includes(q) || p.bank.toLowerCase().includes(q)
-    );
-    wrap.innerHTML = matchedPayees.map(p => `
-      <div class="payee-card" onclick='selectSavedPayee(${JSON.stringify(p).replace(/'/g, "&#39;")})'>
-        <div class="payee-left">
-          <div class="avatar-circle">${escapeHtml(getInitials(p.name))}</div>
-          <div>
-            <div class="payee-name">${escapeHtml(p.name)}</div>
-            <div class="payee-acc">${escapeHtml(p.number)} • ${escapeHtml(p.bank)}</div>
-          </div>
-        </div>
-      </div>
-    `).join("") || `<div style="text-align:center;color:#6b7280;padding:24px 0;font-size:14px;">No results</div>`;
-  }
-
-  function escapeHtml(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  let toastTimer = null;
-  function showToast(msg) {
-    const el = document.getElementById("toast");
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
-  }
-
-  /* Startup Init */
-  syncUI();
-  setTimeout(() => {
-    document.getElementById("location-alert").classList.add("open");
-  }, 1400);
 </script>
 </body>
 </html>
