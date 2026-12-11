@@ -118,7 +118,7 @@
         <button class="icon-btn" onclick="openProfile()">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </button>
-        <button class="icon-btn" onclick="location.href='payments.html'">
+        <button class="icon-btn" onclick="location.href='payments.html?tab=pay'">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <span class="blue-dot"></span>
         </button>
@@ -140,7 +140,7 @@
       <button class="balance-orb" onclick="toggleBalance()">
         <span class="orb-label" id="orb-text">Show<br>Balance</span>
       </button>
-      <button class="mic-btn" onclick="location.href='payments.html'">
+      <button class="mic-btn" onclick="location.href='payments.html?tab=pay'">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
       </button>
     </div>
@@ -176,7 +176,7 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         <span>Account<br>Statement</span>
       </button>
-      <button class="sq-card" onclick="location.href='payments.html'">
+      <button class="sq-card" onclick="location.href='payments.html?tab=pay'">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span>Payee<br>Management</span>
       </button>
@@ -186,6 +186,7 @@
   <!-- BACKDROP & BOTTOM SHEETS (SIRF IMAGES) -->
   <div id="sheet-backdrop" class="sheet-backdrop" onclick="closeAllSheets()"></div>
 
+  <!-- ACCOUNTS SHEET -->
   <div id="sheet-accounts" class="bottom-sheet">
     <div class="sheet-handle"></div>
     <div class="sheet-title" onclick="handleAdminTap()">Accounts</div>
@@ -202,22 +203,24 @@
     </div>
   </div>
 
+  <!-- PAYMENTS SHEET -->
   <div id="sheet-payments" class="bottom-sheet">
     <div class="sheet-handle"></div>
     <div class="sheet-title">Payments</div>
     <div class="grid-menu">
-      <button class="grid-tile img-only" onclick="location.href='payments.html'"><img src="pay.jpg" alt=""></button>
-      <button class="grid-tile img-only" onclick="showToast('Bills & Payments')"><img src="bills.jpg" alt=""></button>
-      <button class="grid-tile img-only" onclick="showToast('Mobile Payments')"><img src="mobiles.jpg" alt=""></button>
-      <button class="grid-tile img-only" onclick="showToast('Donations & Zakat')"><img src="donation.jpg" alt=""></button>
-      <button class="grid-tile img-only" onclick="showToast('QR Pay')"><img src="Qr.jpg" alt=""></button>
-      <button class="grid-tile img-only" onclick="showToast('Schedule Payments')"><img src="schedule.jpg" alt=""></button>
-      <button class="grid-tile img-only" onclick="showToast('Remittances')"><img src="remittancs.jpg" alt=""></button>
-      <button class="grid-tile img-only" onclick="showToast('Digital Invoice')"><img src="order details.jpg" alt=""></button>
-      <button class="grid-tile img-only" onclick="showToast('Payment Requests')"><img src="pay with Islam.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='payments.html?tab=pay'"><img src="pay.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='payments.html?tab=bills'"><img src="bills.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='payments.html?tab=mobile'"><img src="mobiles.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='payments.html?tab=donations'"><img src="donation.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='payments.html?tab=qr'"><img src="Qr.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='payments.html?tab=schedule'"><img src="schedule.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='payments.html?tab=remittances'"><img src="remittancs.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='payments.html?tab=invoice'"><img src="order details.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='payments.html?tab=requests'"><img src="pay with Islam.jpg" alt=""></button>
     </div>
   </div>
 
+  <!-- SERVICES SHEET -->
   <div id="sheet-services" class="bottom-sheet">
     <div class="sheet-handle"></div>
     <div class="sheet-title">Services</div>
