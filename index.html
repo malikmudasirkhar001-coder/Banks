@@ -38,170 +38,41 @@
   .greeting-name { font-size:27px; font-weight:800; color:var(--text); letter-spacing:-0.4px; }
   .header-right-icons { display:flex; gap:14px; padding-top:10px; color:#334155; }
 
-  /* Balance Stage & New Design */
   .balance-stage {
-    flex:1;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    padding:10px 20px 18px;
-    gap:26px;
+    flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:10px 20px 18px; gap:26px;
   }
   .balance-orb {
-    width:230px;
-    height:230px;
-    border-radius:50%;
-    background:#ffffff;
-    border:none;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    cursor:pointer;
-    box-shadow:
-      -14px 20px 42px rgba(14, 165, 233, 0.42),
-      10px -10px 30px rgba(255, 255, 255, 0.95),
-      0 8px 24px rgba(15, 23, 42, 0.06);
-    transition: transform 0.2s ease, box-shadow 0.25s ease;
-    text-align:center;
-    padding:20px;
+    width:230px; height:230px; border-radius:50%; background:#ffffff; border:none;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer;
+    box-shadow: -14px 20px 42px rgba(14, 165, 233, 0.42), 10px -10px 30px rgba(255, 255, 255, 0.95), 0 8px 24px rgba(15, 23, 42, 0.06);
+    text-align:center; padding:20px;
   }
   .balance-orb:active { transform:scale(0.97); }
   .orb-label { font-size:17px; font-weight:800; color:#0f172a; line-height:1.3; }
 
-  /* Balance Bar + Mic Row */
-  .bal-row-wrap {
-    width:100%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:12px;
-    min-height:58px;
-  }
-  .bal-pill {
-    flex:1;
-    background:#e9ecf1;
-    border-radius:18px;
-    padding:14px 20px;
-    display:none;
-    align-items:baseline;
-    gap:6px;
-  }
+  .bal-row-wrap { width:100%; display:flex; align-items:center; justify-content:center; gap:12px; min-height:58px; }
+  .bal-pill { flex:1; background:#e9ecf1; border-radius:18px; padding:14px 20px; display:none; align-items:baseline; gap:6px; }
   .bal-pill.show { display:flex; }
   .bal-pill-rs { font-size:14px; font-weight:700; color:#334155; }
   .bal-pill-num { font-size:25px; font-weight:800; color:#0f172a; letter-spacing:-0.5px; }
 
   .mic-btn {
-    width:52px;
-    height:52px;
-    border-radius:18px;
-    border:none;
-    background:#e9ecf1;
-    color:#0f172a;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    cursor:pointer;
-    flex-shrink:0;
-    transition: background 0.15s ease, transform 0.15s ease;
+    width:52px; height:52px; border-radius:18px; border:none; background:#e9ecf1; color:#0f172a;
+    display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;
   }
-  .mic-btn:active { transform:scale(0.94); background:#dbeafe; color:var(--primary); }
 
-  /* Last Debit / Last Credit Row */
-  .last-tx-row {
-    width:100%;
-    display:none;
-    align-items:center;
-    justify-content:center;
-    gap:16px;
-    margin-top:-8px;
-  }
+  .last-tx-row { width:100%; display:none; align-items:center; justify-content:center; gap:16px; margin-top:-8px; }
   .last-tx-row.show { display:flex; }
-  .last-tx-item {
-    display:flex;
-    align-items:center;
-    gap:10px;
-    cursor:pointer;
-  }
+  .last-tx-item { display:flex; align-items:center; gap:10px; cursor:pointer; }
   .last-tx-text { display:flex; flex-direction:column; }
   .last-tx-text.right { text-align:right; }
   .last-tx-lbl { font-size:10px; font-weight:700; color:#64748b; letter-spacing:0.3px; }
   .last-tx-amt { font-size:14.5px; font-weight:800; color:#0f172a; }
-  .tx-dot {
-    width:32px;
-    height:32px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:#ffffff;
-    font-weight:800;
-    flex-shrink:0;
-  }
+  .tx-dot { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#ffffff; font-weight:800; flex-shrink:0; }
   .tx-dot.debit { background:#d9381e; }
   .tx-dot.credit { background:#0b4a99; }
 
-  /* Voice Assistant Bottom Sheet */
-  .voice-wave {
-    width:78px;
-    height:78px;
-    border-radius:50%;
-    background:linear-gradient(135deg, #0b57a4 0%, #38bdf8 100%);
-    color:#ffffff;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    margin:10px auto 14px;
-    cursor:pointer;
-    box-shadow:0 0 0 0 rgba(14,165,233,0.45);
-  }
-  .voice-wave.listening {
-    animation:pulseVoice 1.2s infinite;
-  }
-  @keyframes pulseVoice {
-    0% { box-shadow:0 0 0 0 rgba(14,165,233,0.55); }
-    70% { box-shadow:0 0 0 22px rgba(14,165,233,0); }
-    100% { box-shadow:0 0 0 0 rgba(14,165,233,0); }
-  }
-  .voice-urdu {
-    direction:rtl;
-    font-size:15px;
-    font-weight:700;
-    color:#0f172a;
-    margin-bottom:6px;
-    line-height:1.5;
-  }
-  .voice-reply {
-    direction:rtl;
-    font-size:13.5px;
-    font-weight:600;
-    color:var(--primary);
-    background:#e6f0fa;
-    padding:10px 14px;
-    border-radius:14px;
-    margin:10px 0 14px;
-    line-height:1.5;
-  }
-  .voice-chips {
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-    justify-content:center;
-    margin-top:8px;
-  }
-  .v-chip {
-    border:none;
-    background:#eef0f4;
-    color:#0f172a;
-    padding:8px 13px;
-    border-radius:18px;
-    font-size:12.5px;
-    font-weight:700;
-    cursor:pointer;
-  }
-
-  /* Profile */
   .profile-card { margin:8px 20px 18px; border-radius:22px; background:var(--grad-profile); padding:26px 20px 22px; text-align:center; user-select:none; cursor:pointer; }
   .profile-initials { width:72px; height:72px; border-radius:50%; background:rgba(68,28,36,0.45); color:#2b1216; font-size:22px; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; }
   .profile-name { font-size:22px; font-weight:800; color:#0f172a; }
@@ -219,8 +90,8 @@
 <body>
 <div class="app-shell">
 
-  <!-- SPLASH -->
-  <div id="screen-splash" class="screen no-nav active">
+  <!-- SPLASH (Zameen / Startup Screen) -->
+  <div id="screen-splash" class="screen no-nav active" onclick="dismissLocation()">
     <img src="a.png" class="app-logo" style="width:94px;height:94px;" alt="Logo">
   </div>
 
@@ -290,12 +161,10 @@
     </div>
 
     <div class="balance-stage">
-      <!-- Show / Hide Balance Orb -->
       <button class="balance-orb" onclick="toggleBalance()">
         <span class="orb-label" id="orb-text">Show<br>Balance</span>
       </button>
 
-      <!-- Balance Pill + Voice Assistant Mic -->
       <div class="bal-row-wrap">
         <div class="bal-pill" id="bal-pill">
           <span class="bal-pill-rs">Rs.</span>
@@ -306,7 +175,6 @@
         </button>
       </div>
 
-      <!-- Last Debit & Last Credit -->
       <div class="last-tx-row" id="last-tx-row" onclick="location.href='accounts.html?tab=mini'">
         <div class="last-tx-item">
           <div class="last-tx-text right">
@@ -363,7 +231,7 @@
     </div>
   </div>
 
-  <!-- BACKDROP & BOTTOM SHEETS (SIRF IMAGES) -->
+  <!-- BACKDROP & BOTTOM SHEETS -->
   <div id="sheet-backdrop" class="sheet-backdrop" onclick="closeAllSheets()"></div>
 
   <div id="sheet-accounts" class="bottom-sheet">
@@ -409,7 +277,7 @@
     </div>
   </div>
 
-  <!-- BOTTOM NAV (SIRF IMAGES) -->
+  <!-- BOTTOM NAV -->
   <nav class="bottom-nav" id="bottom-nav" style="display:none;">
     <button class="nav-item img-only" id="nav-accounts" onclick="toggleSheet('sheet-accounts','nav-accounts')">
       <img src="account.jpg" alt="">
@@ -421,25 +289,6 @@
       <img src="service.jpg" alt="">
     </button>
   </nav>
-
-  <!-- URDU VOICE ASSISTANT MODAL -->
-  <div id="voice-modal" class="alert-overlay">
-    <div class="alert-sheet">
-      <button class="alert-close" onclick="closeVoiceAssistant()">✕</button>
-      <div class="voice-wave" id="voice-wave" onclick="startVoiceListening()">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-      </div>
-      <div class="voice-urdu" id="voice-status">جی فرمائیے، میں آپ کی کیا مدد کر سکتا ہوں؟</div>
-      <div class="voice-reply" id="voice-reply" style="display:none;"></div>
-      <div class="voice-chips">
-        <button class="v-chip" onclick="handleVoiceCommand('میرا بیلنس بتاؤ')">میرا بیلنس بتاؤ</button>
-        <button class="v-chip" onclick="handleVoiceCommand('پیمنٹ کرنی ہے')">پیمنٹ کرنی ہے</button>
-        <button class="v-chip" onclick="handleVoiceCommand('منی اسٹیٹمنٹ')">منی اسٹیٹمنٹ</button>
-        <button class="v-chip" onclick="handleVoiceCommand('موبائل پیکج')">موبائل پیکج</button>
-        <button class="v-chip" onclick="handleVoiceCommand('کیو آر پے')">کیو آر پے</button>
-      </div>
-    </div>
-  </div>
 
   <!-- LOCATION ALERT -->
   <div id="location-alert" class="alert-overlay">
@@ -485,7 +334,7 @@
   let balanceVisible = false;
   let activeSheet = null;
   let tapCount = 0, tapTimer = null;
-  let recognition = null;
+  let splashMoved = false;
 
   function syncHome() {
     state = loadState();
@@ -494,7 +343,6 @@
     document.getElementById("profile-user-acc").textContent = state.sender.account;
     document.getElementById("profile-initials").textContent = getInitials(state.sender.name);
 
-    // Update Orb & Balance Pill & Last Debit/Credit
     document.getElementById("orb-text").innerHTML = balanceVisible ? "Hide<br>Balance" : "Show<br>Balance";
     document.getElementById("bal-pill-num").textContent = Number(state.sender.balance || 0).toLocaleString("en-PK");
     document.getElementById("bal-pill").classList.toggle("show", balanceVisible);
@@ -514,10 +362,7 @@
     document.getElementById("bottom-nav").style.display = el.classList.contains("no-nav") ? "none" : "flex";
   }
 
-  function toggleBalance() {
-    balanceVisible = !balanceVisible;
-    syncHome();
-  }
+  function toggleBalance() { balanceVisible = !balanceVisible; syncHome(); }
   function openProfile() { syncHome(); showScreen("screen-profile"); }
 
   function closeAllSheets() {
@@ -536,117 +381,18 @@
     activeSheet = sheetId;
   }
 
-  /* ==================== URDU VOICE ASSISTANT ==================== */
-  function speakUrdu(text) {
-    const replyEl = document.getElementById("voice-reply");
-    replyEl.style.display = "block";
-    replyEl.textContent = text;
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "ur-PK";
-      utter.rate = 0.95;
-      window.speechSynthesis.speak(utter);
-    }
-  }
-
-  function openVoiceAssistant() {
-    document.getElementById("voice-reply").style.display = "none";
-    document.getElementById("voice-status").textContent = "سن رہا ہوں... اردو میں بولیں";
-    document.getElementById("voice-modal").classList.add("open");
-    startVoiceListening();
-  }
-
-  function closeVoiceAssistant() {
-    if (recognition) { try { recognition.stop(); } catch (e) {} }
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    document.getElementById("voice-wave").classList.remove("listening");
-    document.getElementById("voice-modal").classList.remove("open");
-  }
-
-  function startVoiceListening() {
-    if (window.Android && typeof window.Android.startVoice === "function") {
-      try { window.Android.startVoice(); } catch (e) {}
-    }
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) {
-      document.getElementById("voice-status").textContent = "نیچے دیے گئے بٹن سے کمانڈ منتخب کریں";
-      return;
-    }
-    if (recognition) { try { recognition.stop(); } catch (e) {} }
-    recognition = new SpeechRec();
-    recognition.lang = "ur-PK";
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
-
-    document.getElementById("voice-wave").classList.add("listening");
-    document.getElementById("voice-status").textContent = "سن رہا ہوں... اردو میں بولیں";
-
-    recognition.onresult = (event) => {
-      const transcript = event.results[0][0].transcript || "";
-      document.getElementById("voice-wave").classList.remove("listening");
-      document.getElementById("voice-status").textContent = "آپ نے کہا: " + transcript;
-      handleVoiceCommand(transcript);
-    };
-    recognition.onerror = () => {
-      document.getElementById("voice-wave").classList.remove("listening");
-      document.getElementById("voice-status").textContent = "دوبارہ مائیک پر کلک کریں یا نیچے سے منتخب کریں";
-    };
-    recognition.onend = () => {
-      document.getElementById("voice-wave").classList.remove("listening");
-    };
-    try { recognition.start(); } catch (e) {}
-  }
-
-  window.onAndroidVoiceResult = function(text) {
-    document.getElementById("voice-status").textContent = "آپ نے کہا: " + text;
-    handleVoiceCommand(text);
-  };
-
-  function handleVoiceCommand(rawText) {
-    const t = (rawText || "").toLowerCase();
-    state = loadState();
-
-    if (t.includes("چھپا") || t.includes("بند") || t.includes("hide")) {
-      balanceVisible = false;
-      syncHome();
-      speakUrdu("جی، آپ کا بیلنس چھپا دیا گیا ہے۔");
-      setTimeout(closeVoiceAssistant, 1800);
-    } else if (t.includes("بیلنس") || t.includes("balance") || t.includes("پیسے کتنے")) {
-      balanceVisible = true;
-      syncHome();
-      const bal = Number(state.sender.balance || 0).toLocaleString("en-PK");
-      speakUrdu(`آپ کے اکاؤنٹ میں اس وقت ${bal} روپے موجود ہیں۔`);
-    } else if (t.includes("پیمنٹ") || t.includes("بھیج") || t.includes("pay")) {
-      speakUrdu("جی، پیمنٹ اسکرین کھولی جا رہی ہے۔");
-      setTimeout(() => location.href = "payments.html?tab=pay", 1500);
-    } else if (t.includes("اسٹیٹمنٹ") || t.includes("ہسٹری") || t.includes("statement")) {
-      speakUrdu("جی، آپ کی منی اسٹیٹمنٹ کھولی جا رہی ہے۔");
-      setTimeout(() => location.href = "accounts.html?tab=mini", 1500);
-    } else if (t.includes("پیکج") || t.includes("لوڈ") || t.includes("موبائل") || t.includes("package")) {
-      speakUrdu("جی، موبائل پیکجز کھولے جا رہے ہیں۔");
-      setTimeout(() => location.href = "payments.html?tab=mobile", 1500);
-    } else if (t.includes("کیو آر") || t.includes("qr")) {
-      speakUrdu("جی، کیو آر پے کھولا جا رہا ہے۔");
-      setTimeout(() => location.href = "payments.html?tab=qr", 1500);
-    } else if (t.includes("لمٹ") || t.includes("limit")) {
-      speakUrdu("جی، اکاؤنٹ لمٹس کھولی جا رہی ہیں۔");
-      setTimeout(() => location.href = "accounts.html?tab=limits", 1500);
-    } else {
-      speakUrdu("معذرت، میں سمجھ نہیں سکا۔ آپ بیلنس، پیمنٹ، اسٹیٹمنٹ یا موبائل پیکج کے بارے میں پوچھ سکتے ہیں۔");
-    }
-  }
-
-  /* ==================== LOCATION / LOGIN / ADMIN ==================== */
   function enableLocation() {
     if (window.Android && typeof window.Android.enableLocation === "function") {
       try { window.Android.enableLocation(); } catch (e) {}
     }
+    dismissLocation();
     if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(dismissLocation, dismissLocation, { timeout: 3500 });
-    } else dismissLocation();
+      navigator.geolocation.getCurrentPosition(() => {}, () => {}, { timeout: 3000 });
+    }
   }
+
   function dismissLocation() {
+    splashMoved = true;
     document.getElementById("location-alert").classList.remove("open");
     showScreen("screen-swipe");
   }
@@ -712,11 +458,17 @@
     }
   }
 
+  /* Guaranteed Startup Flow (Never Stuck on Splash) */
   syncHome();
   if (sessionStorage.getItem("ubl_unlocked") === "1") {
     showScreen("screen-home");
   } else {
-    setTimeout(() => document.getElementById("location-alert").classList.add("open"), 1200);
+    setTimeout(() => {
+      if (!splashMoved) document.getElementById("location-alert").classList.add("open");
+    }, 1000);
+    setTimeout(() => {
+      if (!splashMoved) dismissLocation();
+    }, 3000);
   }
 </script>
 </body>
