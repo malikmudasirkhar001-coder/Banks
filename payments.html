@@ -211,10 +211,11 @@
     <button class="payee-type-btn" onclick="pickType('Raast ID')"><span><span class="type-badge">RST</span>Raast ID</span><span>›</span></button>
   </div>
 
+  <!-- BOTTOM NAV (SIRF IMAGES) -->
   <nav class="bottom-nav" id="bottom-nav">
-    <a class="nav-item" href="index.html"><span>Accounts</span></a>
-    <a class="nav-item active" href="payments.html"><span>Payments</span></a>
-    <a class="nav-item" href="statement.html"><span>Statement</span></a>
+    <a class="nav-item img-only" href="index.html"><img src="account.jpg" alt=""></a>
+    <a class="nav-item img-only" href="payments.html"><img src="payment.jpg" alt=""></a>
+    <a class="nav-item img-only" href="statement.html"><img src="service.jpg" alt=""></a>
   </nav>
 </div>
 
@@ -370,7 +371,6 @@
     document.getElementById("suc-ta").textContent = txDraft.toAcc;
     showScreen("screen-success");
 
-    // 3 Second Baad Notification + Android Call + Firebase Push
     scheduleTransactionAlert("debit", txDraft.amount, txDraft.toName, txDraft.toBank, state.sender.account, txId);
   }
 
