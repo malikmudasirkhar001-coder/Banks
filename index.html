@@ -131,7 +131,7 @@
         <div class="greeting-name" id="home-user-name">Mudasir Abbas</div>
       </div>
       <div class="header-right-icons">
-        <svg onclick="location.href='statement.html'" style="cursor:pointer;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <svg onclick="location.href='accounts.html?tab=mini'" style="cursor:pointer;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         <svg onclick="toggleSheet('sheet-accounts','nav-accounts')" style="cursor:pointer;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
       </div>
     </div>
@@ -167,12 +167,12 @@
 
     <div class="menu-list-card">
       <button class="menu-list-item" onclick="showScreen('screen-home')"><span>Dashboard</span></button>
-      <button class="menu-list-item" onclick="location.href='statement.html'"><span>Notifications</span></button>
+      <button class="menu-list-item" onclick="location.href='accounts.html?tab=mini'"><span>Notifications</span></button>
       <button class="menu-list-item" onclick="showToast('Complaint Portal')"><span>Complaint</span></button>
     </div>
 
     <div class="two-col-cards">
-      <button class="sq-card" onclick="location.href='statement.html'">
+      <button class="sq-card" onclick="location.href='accounts.html?tab=statement'">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         <span>Account<br>Statement</span>
       </button>
@@ -183,22 +183,22 @@
     </div>
   </div>
 
-  <!-- BACKDROP & BOTTOM SHEETS (SIRF IMAGES - NO TEXT) -->
+  <!-- BACKDROP & BOTTOM SHEETS (SIRF IMAGES) -->
   <div id="sheet-backdrop" class="sheet-backdrop" onclick="closeAllSheets()"></div>
 
   <div id="sheet-accounts" class="bottom-sheet">
     <div class="sheet-handle"></div>
     <div class="sheet-title" onclick="handleAdminTap()">Accounts</div>
     <div class="grid-menu">
-      <button class="grid-tile img-only" onclick="location.href='statement.html'"><img src="list of accounts.jpg" alt=""></button>
-      <button class="grid-tile img-only" onclick="location.href='statement.html'"><img src="new statement.jpg" alt=""></button>
-      <button class="grid-tile img-only" onclick="location.href='statement.html'"><img src="account statement.jpg" alt=""></button>
-      <button class="grid-tile img-only" onclick="showToast('Card Management')"><img src="card management.jpg" alt=""></button>
-      <button class="grid-tile img-only" onclick="showToast('Cheque Management')"><img src="cheque management.jpg" alt=""></button>
-      <button class="grid-tile img-only" onclick="showToast('Withholding Tax')"><img src="withholding.jpg" alt=""></button>
-      <button class="grid-tile img-only" onclick="showToast('Savings & Investments')"><img src="saving investment.jpg" alt=""></button>
-      <button class="grid-tile img-only" onclick="location.href='statement.html'"><img src="digital transaction.jpg" alt=""></button>
-      <button class="grid-tile img-only" onclick="showToast('Certificates')"><img src="certificate.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='accounts.html?tab=limits'"><img src="list of accounts.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='accounts.html?tab=mini'"><img src="new statement.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='accounts.html?tab=statement'"><img src="account statement.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='accounts.html?tab=cards'"><img src="card management.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='accounts.html?tab=cheque'"><img src="cheque management.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='accounts.html?tab=wht'"><img src="withholding.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='accounts.html?tab=savings'"><img src="saving investment.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='accounts.html?tab=digital'"><img src="digital transaction.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='accounts.html?tab=certificates'"><img src="certificate.jpg" alt=""></button>
     </div>
   </div>
 
