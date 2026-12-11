@@ -35,25 +35,130 @@
   .scallop-divider { height:10px; background-image:radial-gradient(circle at 10px 0, transparent 6px, #eceef2 6.5px); background-size:20px 10px; background-repeat:repeat-x; margin-top:-10px; position:relative; z-index:2; }
   .review-footer { margin-top:auto; padding:14px 20px 18px; display:flex; align-items:flex-end; justify-content:space-between; background:var(--bg); border-top:1px solid #e2e8f0; }
   .pay-now-btn { background:var(--primary); color:#ffffff; border:none; border-radius:12px; padding:14px 26px; font-size:15px; font-weight:800; cursor:pointer; }
-  .success-check { width:52px; height:52px; border-radius:50%; background:var(--green); color:#ffffff; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; }
+  .success-check { width:52px; height:52px; border-radius:50%; background:var(--green); color:#ffffff; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; font-size:24px; font-weight:800; }
   .receipt-body { background:#eceef2; padding:20px; }
   .receipt-row { display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid #dde1e7; }
   .receipt-row:last-of-type { border-bottom:none; }
   .receipt-actions { display:flex; justify-content:center; gap:28px; margin-top:18px; }
   .receipt-action-btn { border:none; background:transparent; color:var(--text); font-size:14.5px; font-weight:800; display:inline-flex; align-items:center; gap:6px; cursor:pointer; }
+
+  /* Intro Screens (Get Started Style) */
+  .intro-stage { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px 28px; }
+  .intro-orb {
+    width:170px; height:170px; border-radius:50%;
+    background:linear-gradient(135deg, #2563eb 0%, #38bdf8 55%, #10b981 100%);
+    display:flex; align-items:center; justify-content:center; color:#ffffff;
+    box-shadow:0 18px 45px rgba(37,99,235,0.28); margin-bottom:32px;
+  }
+  .intro-title { font-size:26px; font-weight:800; color:#0f172a; line-height:1.25; margin-bottom:10px; }
+  .intro-desc { font-size:14px; font-weight:600; color:#64748b; line-height:1.45; }
+
+  /* Two-Column Feature Grid */
+  .two-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .feat-tile {
+    background:#eceef2; border:none; border-radius:18px; padding:22px 12px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:10px; cursor:pointer; text-align:center; min-height:118px;
+  }
+  .feat-tile:active { transform:scale(0.97); background:#e2e6ec; }
+  .feat-tile svg { color:#1e40af; }
+  .feat-tile span { font-size:13px; font-weight:700; color:#0f172a; line-height:1.25; }
+
+  /* Mobile Packages UI */
+  .net-card {
+    background:#ffffff; border:1.5px solid #e2e8f0; border-radius:18px; padding:18px;
+    display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; cursor:pointer;
+  }
+  .net-badge {
+    width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:15px; color:#ffffff; flex-shrink:0;
+  }
+  .filter-row { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:10px; scrollbar-width:none; }
+  .filter-chip {
+    border:none; background:#e2e8f0; color:#334155; padding:8px 14px; border-radius:20px;
+    font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap;
+  }
+  .filter-chip.active { background:#0f172a; color:#ffffff; }
+
+  .pkg-card {
+    border-radius:18px; overflow:hidden; background:#ffffff;
+    box-shadow:0 6px 20px rgba(15,23,42,0.06); margin-bottom:14px; border:1px solid #e2e8f0;
+  }
+  .pkg-head {
+    background:linear-gradient(90deg, #0b57a4 0%, #2563eb 100%);
+    color:#ffffff; padding:11px 16px; display:flex; justify-content:space-between; align-items:center;
+  }
+  .pkg-head.jazz { background:linear-gradient(90deg, #b91c1c 0%, #dc2626 100%); }
+  .pkg-head.ufone { background:linear-gradient(90deg, #ea580c 0%, #f97316 100%); }
+  .pkg-head-title { font-size:15px; font-weight:800; }
+  .pkg-head-tag { font-size:11px; font-weight:700; background:rgba(255,255,255,0.22); padding:3px 9px; border-radius:12px; }
+  .pkg-body { padding:14px 16px; background:#ffffff; }
+  .pkg-stats { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:12px; }
+  .pkg-stat-box { background:#f8fafc; border-radius:10px; padding:8px; text-align:center; }
+  .pkg-stat-val { font-size:13px; font-weight:800; color:#0f172a; }
+  .pkg-stat-lbl { font-size:10.5px; font-weight:600; color:#64748b; }
+  .pkg-foot {
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:10px; border-top:1px solid #f1f5f9;
+  }
+  .pkg-price { font-size:18px; font-weight:800; color:#0f172a; }
+  .pkg-sub-btn {
+    background:#0b0d12; color:#ffffff; border:none; border-radius:10px;
+    padding:9px 18px; font-size:13px; font-weight:800; cursor:pointer;
+  }
+
+  /* QR Scanner Camera Screen */
+  #screen-qr-scan { background:#000000; padding-bottom:0; z-index:45; overflow:hidden; }
+  .qr-cam-wrap { position:relative; width:100%; height:100%; background:#050505; }
+  #qr-video { width:100%; height:100%; object-fit:cover; }
+  .qr-overlay {
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    justify-content:space-between; pointer-events:none;
+  }
+  .qr-shade-top { flex:1; background:rgba(0,0,0,0.72); display:flex; align-items:flex-start; justify-content:space-between; padding:18px 20px; pointer-events:auto; }
+  .qr-mid-row { display:flex; height:250px; }
+  .qr-shade-side { flex:1; background:rgba(0,0,0,0.72); }
+  .qr-cutout {
+    width:250px; height:250px; position:relative; pointer-events:auto; cursor:pointer;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,0.25);
+  }
+  .qr-corner { position:absolute; width:28px; height:28px; border:4px solid #38bdf8; }
+  .qr-c1 { top:-2px; left:-2px; border-right:none; border-bottom:none; border-radius:8px 0 0 0; }
+  .qr-c2 { top:-2px; right:-2px; border-left:none; border-bottom:none; border-radius:0 8px 0 0; }
+  .qr-c3 { bottom:-2px; left:-2px; border-right:none; border-top:none; border-radius:0 0 0 8px; }
+  .qr-c4 { bottom:-2px; right:-2px; border-left:none; border-top:none; border-radius:0 0 8px 0; }
+  .qr-scan-line {
+    position:absolute; left:10px; right:10px; height:2.5px; background:#38bdf8;
+    box-shadow:0 0 12px #38bdf8; animation:scanMove 2s infinite ease-in-out;
+  }
+  @keyframes scanMove { 0%,100%{top:14px;} 50%{top:232px;} }
+  .qr-shade-bot {
+    flex:1.2; background:rgba(0,0,0,0.72); display:flex; flex-direction:column;
+    align-items:center; justify-content:center; color:#ffffff; padding:20px; text-align:center; pointer-events:auto;
+  }
+
+  /* Loading Overlay */
+  .loader-overlay {
+    position:absolute; inset:0; background:rgba(15,23,42,0.72); display:none;
+    flex-direction:column; align-items:center; justify-content:center; z-index:75; color:#ffffff; gap:14px;
+  }
+  .loader-overlay.open { display:flex; }
+  .spinner {
+    width:44px; height:44px; border:4px solid rgba(255,255,255,0.25);
+    border-top-color:#38bdf8; border-radius:50%; animation:spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform:rotate(360deg); } }
 </style>
 </head>
 <body>
 <div class="app-shell">
 
-  <!-- MY PAYEES -->
-  <div id="screen-payees" class="screen active">
+  <!-- ==================== 1. PAY ANYONE ==================== -->
+  <div id="screen-payees" class="screen">
     <div class="top-bar">
-      <div class="top-left">
-        <button class="icon-btn" onclick="location.href='index.html'">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-        </button>
-      </div>
+      <button class="icon-btn" onclick="location.href='index.html'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
     </div>
     <div class="page-header">
       <div class="page-title">My Payees</div>
@@ -68,7 +173,7 @@
     </div>
   </div>
 
-  <!-- ACCOUNT DETAILS -->
+  <!-- ACCOUNT DETAILS (Admin Lookup -> Error 501 if missing) -->
   <div id="screen-account" class="screen">
     <div class="top-bar">
       <button class="icon-btn" onclick="showScreen('screen-payees')">
@@ -79,8 +184,7 @@
     <div class="section-pad">
       <div id="bank-wrap" style="display:none;">
         <button class="select-bank-trigger" onclick="toggleBanks()">
-          <span id="selected-bank-lbl">Select Bank</span>
-          <span>›</span>
+          <span id="selected-bank-lbl">Select Bank</span><span>›</span>
         </button>
         <div id="bank-card" class="bank-list-card" style="display:none;">
           <input type="text" id="bank-search" class="field-box" style="margin-bottom:0;" placeholder="Search Bank" oninput="renderBanks()">
@@ -95,10 +199,378 @@
     </div>
   </div>
 
-  <!-- PAY -->
+  <!-- ==================== 2. BILLS & PAYMENTS ==================== -->
+  <div id="screen-bills-intro" class="screen no-nav">
+    <div class="top-bar" style="justify-content:flex-end;">
+      <button class="alert-close" style="position:static;" onclick="location.href='index.html'">✕</button>
+    </div>
+    <div class="intro-stage">
+      <div class="intro-orb">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+      </div>
+      <div class="intro-title">Bills &amp; Payments</div>
+      <div class="intro-desc">Pay electricity, gas, internet, credit cards, 1Bill and government fees seamlessly.</div>
+    </div>
+    <div class="btn-bottom-wrap">
+      <button class="btn-primary" style="background:#e2e6ec;color:#0f172a;" onclick="finishIntro('bills','screen-bills')">Get Started</button>
+    </div>
+  </div>
+
+  <div id="screen-bills" class="screen">
+    <div class="top-bar">
+      <button class="icon-btn" onclick="location.href='index.html'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title">Bills &amp; Payments</div></div>
+    <div class="section-pad">
+      <div class="two-grid">
+        <button class="feat-tile" onclick="showErr('500')"><span>Utility Bills</span></button>
+        <button class="feat-tile" onclick="showErr('500')"><span>1Bill</span></button>
+        <button class="feat-tile" onclick="showErr('500')"><span>Credit Card Payment</span></button>
+        <button class="feat-tile" onclick="showErr('500')"><span>Corporate Payments</span></button>
+        <button class="feat-tile" onclick="showErr('500')"><span>Government Payments</span></button>
+        <button class="feat-tile" onclick="showErr('500')"><span>E-Tag / M-Tag</span></button>
+        <button class="feat-tile" onclick="showErr('500')"><span>Fee Payments</span></button>
+        <button class="feat-tile" onclick="showErr('500')"><span>Other Payments</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. MOBILE PAYMENTS ==================== -->
+  <div id="screen-mobile-intro" class="screen no-nav">
+    <div class="top-bar" style="justify-content:flex-end;">
+      <button class="alert-close" style="position:static;" onclick="location.href='index.html'">✕</button>
+    </div>
+    <div class="intro-stage">
+      <div class="intro-orb">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      </div>
+      <div class="intro-title">Mobile Payments</div>
+      <div class="intro-desc">Instant prepaid top-ups, postpaid bill payments and exclusive network bundles.</div>
+    </div>
+    <div class="btn-bottom-wrap">
+      <button class="btn-primary" style="background:#e2e6ec;color:#0f172a;" onclick="finishIntro('mobile','screen-mobile-menu')">Get Started</button>
+    </div>
+  </div>
+
+  <div id="screen-mobile-menu" class="screen">
+    <div class="top-bar">
+      <button class="icon-btn" onclick="location.href='index.html'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title">Mobile<br>Payments</div></div>
+    <div class="section-pad">
+      <div class="two-grid">
+        <button class="feat-tile" onclick="openMobilePayees('Mobile Top-up', 0)"><span>Mobile Top-up</span></button>
+        <button class="feat-tile" onclick="openMobilePayees('Mobile Postpaid Bills', 0)"><span>Mobile Postpaid Bills</span></button>
+        <button class="feat-tile" onclick="showScreen('screen-mobile-networks')"><span>Mobile Packages</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NETWORK SELECTION -->
+  <div id="screen-mobile-networks" class="screen">
+    <div class="top-bar">
+      <button class="icon-btn" onclick="showScreen('screen-mobile-menu')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title">Select Network</div></div>
+    <div class="section-pad">
+      <div class="net-card" onclick="openPackages('Jazz')">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="net-badge" style="background:#dc2626;">JAZZ</div>
+          <div>
+            <div style="font-size:16px;font-weight:800;">Jazz</div>
+            <div style="font-size:12px;font-weight:600;color:#64748b;">Monthly, Weekly &amp; Daily Bundles</div>
+          </div>
+        </div>
+        <span>›</span>
+      </div>
+      <div class="net-card" onclick="openPackages('Ufone')">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="net-badge" style="background:#f97316;">UFONE</div>
+          <div>
+            <div style="font-size:16px;font-weight:800;">Ufone</div>
+            <div style="font-size:12px;font-weight:600;color:#64748b;">Super Cards, Data &amp; Call Offers</div>
+          </div>
+        </div>
+        <span>›</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PACKAGES LIST WITH FILTERS -->
+  <div id="screen-packages" class="screen">
+    <div class="top-bar">
+      <button class="icon-btn" onclick="showScreen('screen-mobile-networks')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title" id="pkg-net-title">Jazz Packages</div></div>
+    <div class="section-pad">
+      <div class="filter-row" id="pkg-dur-filters">
+        <button class="filter-chip active" onclick="setPkgFilter('dur','All',this)">All</button>
+        <button class="filter-chip" onclick="setPkgFilter('dur','Monthly',this)">Monthly</button>
+        <button class="filter-chip" onclick="setPkgFilter('dur','Weekly',this)">Weekly</button>
+        <button class="filter-chip" onclick="setPkgFilter('dur','Daily',this)">Daily</button>
+      </div>
+      <div class="filter-row" id="pkg-cat-filters">
+        <button class="filter-chip active" onclick="setPkgFilter('cat','All',this)">All Types</button>
+        <button class="filter-chip" onclick="setPkgFilter('cat','Data',this)">Data</button>
+        <button class="filter-chip" onclick="setPkgFilter('cat','Call',this)">Call</button>
+        <button class="filter-chip" onclick="setPkgFilter('cat','Hybrid',this)">Hybrid</button>
+      </div>
+      <div id="pkg-list"></div>
+    </div>
+  </div>
+
+  <!-- MOBILE PAYEES (Add + Select to Pay Package/Load) -->
+  <div id="screen-mobile-payees" class="screen">
+    <div class="top-bar">
+      <button class="icon-btn" onclick="showScreen('screen-mobile-menu')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header">
+      <div class="page-title">Mobile Payees</div>
+      <button class="pill-btn" onclick="openAddMobileModal()">Add +</button>
+    </div>
+    <div class="section-pad">
+      <div id="sel-pkg-banner" style="display:none;background:#e6f0fa;color:#0b57a4;padding:12px 14px;border-radius:14px;font-size:13px;font-weight:800;margin-bottom:14px;"></div>
+      <div class="sub-label">Select Mobile Number</div>
+      <div id="mobile-payees-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. DONATIONS & ZAKAT ==================== -->
+  <div id="screen-donations-intro" class="screen no-nav">
+    <div class="top-bar" style="justify-content:flex-end;">
+      <button class="alert-close" style="position:static;" onclick="location.href='index.html'">✕</button>
+    </div>
+    <div class="intro-stage">
+      <div class="intro-orb">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <div class="intro-title">Donations &amp; Zakat</div>
+      <div class="intro-desc">Support trusted charitable organizations and pay your Zakat securely.</div>
+    </div>
+    <div class="btn-bottom-wrap">
+      <button class="btn-primary" style="background:#e2e6ec;color:#0f172a;" onclick="finishIntro('donations','screen-donations')">Get Started</button>
+    </div>
+  </div>
+
+  <div id="screen-donations" class="screen">
+    <div class="top-bar">
+      <button class="icon-btn" onclick="location.href='index.html'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title">Select<br>Organization</div></div>
+    <div class="section-pad" id="org-list"></div>
+  </div>
+
+  <!-- ==================== 5. QR PAY ==================== -->
+  <div id="screen-qr-intro" class="screen no-nav">
+    <div class="top-bar" style="justify-content:flex-end;">
+      <button class="alert-close" style="position:static;" onclick="location.href='index.html'">✕</button>
+    </div>
+    <div class="intro-stage">
+      <div class="intro-orb">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      </div>
+      <div class="intro-title">QR Pay</div>
+      <div class="intro-desc">Scan any Raast or merchant QR code to pay instantly, or show your QR to receive money.</div>
+    </div>
+    <div class="btn-bottom-wrap">
+      <button class="btn-primary" style="background:#e2e6ec;color:#0f172a;" onclick="finishIntro('qr','screen-qr-menu')">Get Started</button>
+    </div>
+  </div>
+
+  <div id="screen-qr-menu" class="screen">
+    <div class="top-bar">
+      <button class="icon-btn" onclick="location.href='index.html'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title">QR Pay</div></div>
+    <div class="section-pad">
+      <div class="two-grid">
+        <button class="feat-tile" onclick="openQrScanner()">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+          <span>Send Money</span>
+        </button>
+        <button class="feat-tile" onclick="openQrReceive()">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <span>Receive Money</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR RECEIVE (qr.png) -->
+  <div id="screen-qr-receive" class="screen">
+    <div class="top-bar">
+      <button class="icon-btn" onclick="showScreen('screen-qr-menu')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title">My QR Code</div></div>
+    <div class="section-pad" style="text-align:center;">
+      <div style="background:#ffffff;border-radius:22px;padding:24px;box-shadow:0 10px 28px rgba(15,23,42,0.08);">
+        <div style="font-size:18px;font-weight:800;margin-bottom:4px;" id="qr-rec-name"></div>
+        <div style="font-size:13px;font-weight:600;color:#64748b;margin-bottom:18px;" id="qr-rec-acc"></div>
+        <img src="qr.png" alt="QR Code" style="width:230px;height:230px;object-fit:contain;border-radius:14px;margin:0 auto;display:block;background:#f8fafc;">
+      </div>
+    </div>
+  </div>
+
+  <!-- QR SCANNER CAMERA (3 TAPS -> LOADING -> TILL DETAILS) -->
+  <div id="screen-qr-scan" class="screen no-nav">
+    <div class="qr-cam-wrap">
+      <video id="qr-video" autoplay playsinline muted></video>
+      <div class="qr-overlay">
+        <div class="qr-shade-top">
+          <button class="icon-btn" style="color:#ffffff;background:rgba(255,255,255,0.16);" onclick="closeQrScanner()">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <span style="color:#ffffff;font-weight:800;font-size:16px;padding-top:6px;">Scan QR Code</span>
+          <div style="width:36px;"></div>
+        </div>
+        <div class="qr-mid-row">
+          <div class="qr-shade-side"></div>
+          <div class="qr-cutout" onclick="handleQrBoxTap()">
+            <div class="qr-corner qr-c1"></div>
+            <div class="qr-corner qr-c2"></div>
+            <div class="qr-corner qr-c3"></div>
+            <div class="qr-corner qr-c4"></div>
+            <div class="qr-scan-line"></div>
+          </div>
+          <div class="qr-shade-side"></div>
+        </div>
+        <div class="qr-shade-bot">
+          <div style="font-size:14px;font-weight:700;opacity:0.9;">Align QR code inside the frame to scan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR TILL / PAYEE DETAILS ENTRY -->
+  <div id="screen-qr-till" class="screen">
+    <div class="top-bar">
+      <button class="icon-btn" onclick="showScreen('screen-qr-menu')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title">Merchant / Till<br>Details</div></div>
+    <div class="section-pad">
+      <label class="sub-label" style="display:block;">Merchant / Payee Name</label>
+      <input type="text" id="qr-m-name" class="field-box" placeholder="Enter Merchant or Store Name">
+      <label class="sub-label" style="display:block;">Till ID / Account Number</label>
+      <input type="text" id="qr-m-till" class="field-box" placeholder="Enter Till ID or Account Number">
+    </div>
+    <div class="btn-bottom-wrap">
+      <button class="btn-primary" onclick="proceedQrToPay()">Continue</button>
+    </div>
+  </div>
+
+  <!-- ==================== 6. REMITTANCES ==================== -->
+  <div id="screen-remit-intro" class="screen no-nav">
+    <div class="top-bar" style="justify-content:flex-end;">
+      <button class="alert-close" style="position:static;" onclick="location.href='index.html'">✕</button>
+    </div>
+    <div class="intro-stage">
+      <div class="intro-orb">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <div class="intro-title">Remittances</div>
+      <div class="intro-desc">Send and receive international home remittances directly in your UBL account.</div>
+    </div>
+    <div class="btn-bottom-wrap">
+      <button class="btn-primary" style="background:#e2e6ec;color:#0f172a;" onclick="finishIntro('remit','screen-remit')">Get Started</button>
+    </div>
+  </div>
+
+  <div id="screen-remit" class="screen">
+    <div class="top-bar">
+      <button class="icon-btn" onclick="location.href='index.html'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title">Remittances</div></div>
+    <div class="section-pad">
+      <div class="two-grid">
+        <button class="feat-tile" onclick="showErr('501')"><span>Send Remittance</span></button>
+        <button class="feat-tile" onclick="showErr('501')"><span>Receive Remittance</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. DIGITAL INVOICE ==================== -->
+  <div id="screen-invoice" class="screen">
+    <div class="top-bar">
+      <button class="icon-btn" onclick="location.href='index.html'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title">Digital Invoice</div></div>
+    <div class="section-pad">
+      <div class="sub-label">Account</div>
+      <div class="pay-from-card">
+        <div>
+          <div style="font-size:15.5px;font-weight:800;" id="inv-acc-name"></div>
+          <div style="font-size:13px;font-weight:600;color:#475569;" id="inv-acc-num"></div>
+        </div>
+      </div>
+      <label class="sub-label" style="display:block;">Client Name</label>
+      <input type="text" id="inv-client" class="field-box" placeholder="Enter Client Name">
+      <label class="sub-label" style="display:block;">Invoice Number</label>
+      <input type="text" id="inv-num" class="field-box" placeholder="Enter Invoice Number">
+    </div>
+    <div class="btn-bottom-wrap">
+      <button class="btn-primary" onclick="showErr('501')">Continue</button>
+    </div>
+  </div>
+
+  <!-- ==================== 8. PAYMENT REQUESTS ==================== -->
+  <div id="screen-req-intro" class="screen no-nav">
+    <div class="top-bar" style="justify-content:flex-end;">
+      <button class="alert-close" style="position:static;" onclick="location.href='index.html'">✕</button>
+    </div>
+    <div class="intro-stage">
+      <div class="intro-orb">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <div class="intro-title">Payment Requests</div>
+      <div class="intro-desc">Create and send instant payment requests to anyone via Raast or UBL Digital.</div>
+    </div>
+    <div class="btn-bottom-wrap">
+      <button class="btn-primary" style="background:#e2e6ec;color:#0f172a;" onclick="finishIntro('requests','screen-requests')">Get Started</button>
+    </div>
+  </div>
+
+  <div id="screen-requests" class="screen">
+    <div class="top-bar">
+      <button class="icon-btn" onclick="location.href='index.html'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header">
+      <div class="page-title">Payment<br>Requests</div>
+      <button class="pill-btn" onclick="showErr('501')">Add Request +</button>
+    </div>
+    <div class="section-pad" style="text-align:center;padding-top:50px;">
+      <div style="font-size:14px;font-weight:600;color:#64748b;margin-bottom:16px;">No active payment requests</div>
+      <button class="btn-primary" style="max-width:240px;margin:0 auto;" onclick="showErr('501')">Add Payment Request</button>
+    </div>
+  </div>
+
+  <!-- ==================== SHARED PAY / REVIEW / SUCCESS ==================== -->
   <div id="screen-pay" class="screen">
     <div class="top-bar">
-      <button class="icon-btn" onclick="showScreen('screen-payees')">
+      <button class="icon-btn" onclick="location.href='index.html'">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
       </button>
     </div>
@@ -115,9 +587,9 @@
       <div class="sub-label">Pay To</div>
       <div class="pay-to-card">
         <div style="font-size:20px;font-weight:800;margin-bottom:12px;" id="pt-name"></div>
-        <div style="font-size:11.5px;opacity:0.85;">Account Number</div>
+        <div style="font-size:11.5px;opacity:0.85;">Account / Reference</div>
         <div style="font-size:14.5px;font-weight:700;margin-bottom:10px;" id="pt-acc"></div>
-        <div style="font-size:11.5px;opacity:0.85;">Bank</div>
+        <div style="font-size:11.5px;opacity:0.85;">Details / Bank</div>
         <div style="font-size:14.5px;font-weight:700;" id="pt-bank"></div>
       </div>
       <div class="amount-card">
@@ -133,7 +605,6 @@
     </div>
   </div>
 
-  <!-- REVIEW -->
   <div id="screen-review" class="screen no-nav">
     <div class="top-bar">
       <button class="icon-btn" onclick="showScreen('screen-pay')">
@@ -150,9 +621,9 @@
       <div class="ticket-grad">
         <div style="font-size:11.5px;opacity:0.85;">Pay To</div>
         <div style="font-size:19px;font-weight:800;margin-bottom:12px;" id="rev-to-name"></div>
-        <div style="font-size:11.5px;opacity:0.85;">Account Number</div>
+        <div style="font-size:11.5px;opacity:0.85;">Account / Number</div>
         <div style="font-size:14.5px;font-weight:700;margin-bottom:10px;" id="rev-to-acc"></div>
-        <div style="font-size:11.5px;opacity:0.85;">Bank</div>
+        <div style="font-size:11.5px;opacity:0.85;">Bank / Package</div>
         <div style="font-size:14.5px;font-weight:700;margin-bottom:10px;" id="rev-to-bank"></div>
         <div style="font-size:11.5px;opacity:0.85;">Date</div>
         <div style="font-size:14.5px;font-weight:700;" id="rev-date"></div>
@@ -160,25 +631,24 @@
     </div>
     <div class="review-footer">
       <div>
-        <div style="font-size:12px;font-weight:600;color:#64748b;">Free of Cost via Raast</div>
+        <div style="font-size:12px;font-weight:600;color:#64748b;">Free of Cost</div>
         <div style="font-size:25px;font-weight:800;" id="rev-amt"></div>
       </div>
       <button class="pay-now-btn" onclick="confirmPayment()">Pay Now</button>
     </div>
   </div>
 
-  <!-- SUCCESS -->
   <div id="screen-success" class="screen">
     <div class="top-bar">
       <button class="icon-btn" onclick="location.href='index.html'">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
       </button>
     </div>
-    <div class="page-header"><div class="page-title">Payment Successful</div></div>
+    <div class="page-header"><div class="page-title" id="suc-heading">Payment Successful</div></div>
     <div class="ticket-card">
       <div class="ticket-grad" style="text-align:center;padding:28px 20px;">
         <div class="success-check">✓</div>
-        <div style="font-size:13px;font-weight:600;opacity:0.9;">Amount Sent</div>
+        <div style="font-size:13px;font-weight:600;opacity:0.9;" id="suc-sub">Amount Sent</div>
         <div style="font-size:30px;font-weight:800;margin:6px 0;" id="suc-amt"></div>
         <div style="font-size:13px;font-weight:600;" id="suc-date"></div>
       </div>
@@ -211,15 +681,34 @@
     <button class="payee-type-btn" onclick="pickType('Raast ID')"><span><span class="type-badge">RST</span>Raast ID</span><span>›</span></button>
   </div>
 
-  <!-- ERROR 501 ALERT SHEET -->
+  <!-- ADD MOBILE PAYEE MODAL -->
+  <div id="add-mob-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title">Add Mobile Payee</div>
+      <input type="text" id="mob-p-name" class="field-box" placeholder="Name (e.g. Ali)">
+      <input type="tel" id="mob-p-num" class="field-box" placeholder="Mobile Number (03XXXXXXXXX)">
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeAddMobileModal()">Cancel</button>
+        <button class="btn-confirm" onclick="saveMobilePayee()">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERIC ERROR ALERT (500 / 501) -->
   <div id="error-alert" class="alert-overlay">
     <div class="alert-sheet">
       <button class="alert-close" onclick="closeErrorAlert()">✕</button>
       <div class="alert-icon-blue">!</div>
       <div class="alert-title">Alert!</div>
-      <div class="alert-msg">Temporary issue. Unable to fetch account details at the moment. Please try again later.<br><strong style="color:#0f172a;">Error 501</strong></div>
+      <div class="alert-msg" id="err-msg-text">Temporary issue. Please try again later.<br><strong style="color:#0f172a;">Error 501</strong></div>
       <button class="alert-btn" onclick="closeErrorAlert()">Done</button>
     </div>
+  </div>
+
+  <!-- LOADING OVERLAY (QR 3-Tap) -->
+  <div id="qr-loader" class="loader-overlay">
+    <div class="spinner"></div>
+    <div style="font-size:14px;font-weight:700;">Verifying QR Details...</div>
   </div>
 
   <!-- BOTTOM NAV (SIRF IMAGES) -->
@@ -233,20 +722,87 @@
 <script src="app.js"></script>
 <script>
   let state = loadState();
+  if (!state.mobilePayees) {
+    state.mobilePayees = [
+      { name: "Mudasir Jazz", number: "03084191378" },
+      { name: "Personal Ufone", number: "03331234567" }
+    ];
+    saveState(state);
+  }
+
   let pType = "Raast ID", selBank = "";
-  let txDraft = { toName:"", toAcc:"", toBank:"", amount:0, date:"" };
+  let txDraft = { toName:"", toAcc:"", toBank:"", amount:0, date:"", isPkg:false };
+  let errorReturnHome = false;
+
+  /* Mobile Packages Data */
+  const PACKAGES = {
+    Jazz: [
+      { name:"Monthly Super Duper", dur:"Monthly", cat:"Hybrid", data:"12 GB", mins:"3000 On / 300 Off", sms:"3000 SMS", price:1350 },
+      { name:"Monthly Max", dur:"Monthly", cat:"Hybrid", data:"30 GB", mins:"5000 On / 500 Off", sms:"5000 SMS", price:1750 },
+      { name:"Monthly Mega Plus", dur:"Monthly", cat:"Data", data:"25 GB", mins:"0 Mins", sms:"0 SMS", price:950 },
+      { name:"Monthly Bachat Offer", dur:"Monthly", cat:"Call", data:"6 GB", mins:"1000 On / 100 Off", sms:"1000 SMS", price:650 },
+      { name:"Monthly Social Plus", dur:"Monthly", cat:"Data", data:"10 GB Social", mins:"300 On / 50 Off", sms:"300 SMS", price:420 },
+      { name:"Weekly Super Max", dur:"Weekly", cat:"Hybrid", data:"30 GB", mins:"6000 On / 150 Off", sms:"6000 SMS", price:490 },
+      { name:"Weekly All Network", dur:"Weekly", cat:"Hybrid", data:"10 GB", mins:"1000 On / 100 Off", sms:"1000 SMS", price:380 },
+      { name:"Weekly Mega Data", dur:"Weekly", cat:"Data", data:"15 GB", mins:"0 Mins", sms:"0 SMS", price:340 },
+      { name:"Weekly Call Offer", dur:"Weekly", cat:"Call", data:"1 GB", mins:"1500 On / 60 Off", sms:"1500 SMS", price:250 },
+      { name:"Daily Super Plus", dur:"Daily", cat:"Hybrid", data:"500 MB", mins:"500 On / 5 Off", sms:"500 SMS", price:45 },
+      { name:"Daily Mega Data", dur:"Daily", cat:"Data", data:"2 GB", mins:"0 Mins", sms:"0 SMS", price:55 },
+      { name:"Daily Day Bundle", dur:"Daily", cat:"Call", data:"100 MB", mins:"300 On-Net", sms:"300 SMS", price:30 }
+    ],
+    Ufone: [
+      { name:"Super Card Max", dur:"Monthly", cat:"Hybrid", data:"15 GB", mins:"5000 On / 350 Off", sms:"4500 SMS", price:1150 },
+      { name:"Super Card Gold", dur:"Monthly", cat:"Hybrid", data:"30 GB", mins:"Unlimited On / 600 Off", sms:"Unlimited", price:1800 },
+      { name:"Super Card Plus", dur:"Monthly", cat:"Hybrid", data:"10 GB", mins:"2000 On / 250 Off", sms:"4200 SMS", price:850 },
+      { name:"Monthly Heavy Internet", dur:"Monthly", cat:"Data", data:"40 GB", mins:"0 Mins", sms:"0 SMS", price:1100 },
+      { name:"Monthly Call Power", dur:"Monthly", cat:"Call", data:"2 GB", mins:"3000 On / 150 Off", sms:"3000 SMS", price:590 },
+      { name:"Weekly Grand Offer", dur:"Weekly", cat:"Hybrid", data:"12 GB", mins:"1000 On / 100 Off", sms:"1000 SMS", price:370 },
+      { name:"Sab Se Bari Offer", dur:"Weekly", cat:"Data", data:"20 GB", mins:"0 Mins", sms:"0 SMS", price:330 },
+      { name:"Weekly Super Minutes", dur:"Weekly", cat:"Call", data:"500 MB", mins:"700 On / 75 Off", sms:"700 SMS", price:220 },
+      { name:"Daily Heavy Data", dur:"Daily", cat:"Data", data:"1.5 GB", mins:"0 Mins", sms:"0 SMS", price:45 },
+      { name:"Daily Pakistan Offer", dur:"Daily", cat:"Call", data:"50 MB", mins:"100 On-Net", sms:"100 SMS", price:28 }
+    ]
+  };
+
+  const ORGS = [
+    { name:"Edhi Foundation", acc:"EDHI-001", bank:"Donation" },
+    { name:"Shaukat Khanum Hospital", acc:"SKMCH-786", bank:"Donation / Zakat" },
+    { name:"Saylani Welfare Trust", acc:"SAYLANI-100", bank:"Donation / Zakat" },
+    { name:"Indus Hospital", acc:"INDUS-202", bank:"Donation / Zakat" },
+    { name:"Chhipa Welfare", acc:"CHHIPA-303", bank:"Donation" },
+    { name:"Alkhidmat Foundation", acc:"ALKHIDMAT-404", bank:"Donation / Zakat" },
+    { name:"Akhuwat Foundation", acc:"AKHUWAT-505", bank:"Donation" }
+  ];
+
+  let activeNet = "Jazz", filterDur = "All", filterCat = "All";
+  let pendingPkg = { title:"", price:0 };
+  let qrStream = null, qrTaps = 0, qrTapTimer = null;
 
   function showScreen(id) {
+    stopQrCamera();
     document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
     const el = document.getElementById(id);
     el.classList.add("active");
     document.getElementById("bottom-nav").style.display = el.classList.contains("no-nav") ? "none" : "flex";
   }
 
-  function closeErrorAlert() {
-    document.getElementById("error-alert").classList.remove("open");
+  function finishIntro(key, targetScreen) {
+    localStorage.setItem("ubl_intro_" + key, "1");
+    showScreen(targetScreen);
   }
 
+  function showErr(code, goHomeAfter = false) {
+    errorReturnHome = goHomeAfter;
+    document.getElementById("err-msg-text").innerHTML =
+      `Temporary issue. Unable to process your request at the moment. Please try again later.<br><strong style="color:#0f172a;">Error ${code}</strong>`;
+    document.getElementById("error-alert").classList.add("open");
+  }
+  function closeErrorAlert() {
+    document.getElementById("error-alert").classList.remove("open");
+    if (errorReturnHome) location.href = "index.html";
+  }
+
+  /* ==================== PAY ANYONE ==================== */
   function renderPayees() {
     state = loadState();
     const q = (document.getElementById("payee-search").value || "").toLowerCase();
@@ -267,7 +823,7 @@
   }
 
   function choosePayee(p) {
-    txDraft.toName = p.name; txDraft.toAcc = p.number; txDraft.toBank = p.bank;
+    txDraft = { toName:p.name, toAcc:p.number, toBank:p.bank, amount:0, date:"", isPkg:false };
     loadPayUI();
   }
 
@@ -287,8 +843,7 @@
     document.getElementById("selected-bank-lbl").textContent = "Select Bank";
     document.getElementById("acc-input").value = "";
     document.getElementById("auto-preview").style.display = "none";
-    renderBanks();
-    checkAccount();
+    renderBanks(); checkAccount();
     showScreen("screen-account");
   }
 
@@ -296,14 +851,12 @@
     const c = document.getElementById("bank-card");
     c.style.display = c.style.display === "none" ? "block" : "none";
   }
-
   function renderBanks() {
     const q = (document.getElementById("bank-search").value || "").toLowerCase();
     document.getElementById("bank-list").innerHTML = BANKS.filter(b => b.toLowerCase().includes(q)).map(b => `
       <button class="bank-option ${selBank===b?'selected':''}" onclick="selectBank('${b.replace(/'/g,"\\'")}')">${escapeHtml(b)}</button>
     `).join("");
   }
-
   function selectBank(b) {
     selBank = b;
     document.getElementById("selected-bank-lbl").textContent = b;
@@ -332,33 +885,219 @@
     document.getElementById("btn-acc-next").disabled = !(num.length >= 6 && (pType !== "Other Banks" || selBank));
   }
 
-  /* Strict Admin Panel Lookup - Error 501 if not found */
   function goPayScreen() {
     const num = document.getElementById("acc-input").value.trim();
     const m = findPayee(num);
-    if (!m) {
-      document.getElementById("error-alert").classList.add("open");
-      return;
-    }
-    txDraft.toAcc = m.number;
-    txDraft.toName = m.name;
-    txDraft.toBank = selBank || m.bank;
+    if (!m) { showErr("501"); return; }
+    txDraft = { toAcc:m.number, toName:m.name, toBank:selBank || m.bank, amount:0, date:"", isPkg:false };
     loadPayUI();
   }
 
+  /* ==================== MOBILE PACKAGES ==================== */
+  function openPackages(net) {
+    activeNet = net; filterDur = "All"; filterCat = "All";
+    document.getElementById("pkg-net-title").textContent = net + " Packages";
+    document.querySelectorAll("#pkg-dur-filters .filter-chip").forEach((c,i) => c.classList.toggle("active", i===0));
+    document.querySelectorAll("#pkg-cat-filters .filter-chip").forEach((c,i) => c.classList.toggle("active", i===0));
+    renderPackages();
+    showScreen("screen-packages");
+  }
+
+  function setPkgFilter(type, val, btn) {
+    if (type === "dur") {
+      filterDur = val;
+      document.querySelectorAll("#pkg-dur-filters .filter-chip").forEach(c => c.classList.remove("active"));
+    } else {
+      filterCat = val;
+      document.querySelectorAll("#pkg-cat-filters .filter-chip").forEach(c => c.classList.remove("active"));
+    }
+    btn.classList.add("active");
+    renderPackages();
+  }
+
+  function renderPackages() {
+    const list = (PACKAGES[activeNet] || []).filter(p =>
+      (filterDur === "All" || p.dur === filterDur) &&
+      (filterCat === "All" || p.cat === filterCat)
+    );
+    const cls = activeNet.toLowerCase();
+    document.getElementById("pkg-list").innerHTML = list.map(p => `
+      <div class="pkg-card">
+        <div class="pkg-head ${cls}">
+          <span class="pkg-head-title">${escapeHtml(p.name)}</span>
+          <span class="pkg-head-tag">${escapeHtml(p.dur)} • ${escapeHtml(p.cat)}</span>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-stats">
+            <div class="pkg-stat-box"><div class="pkg-stat-val">${escapeHtml(p.data)}</div><div class="pkg-stat-lbl">Internet</div></div>
+            <div class="pkg-stat-box"><div class="pkg-stat-val">${escapeHtml(p.mins)}</div><div class="pkg-stat-lbl">Minutes</div></div>
+            <div class="pkg-stat-box"><div class="pkg-stat-val">${escapeHtml(p.sms)}</div><div class="pkg-stat-lbl">SMS</div></div>
+          </div>
+          <div class="pkg-foot">
+            <div class="pkg-price">Rs. ${p.price}</div>
+            <button class="pkg-sub-btn" onclick="openMobilePayees('${activeNet} - ${p.name.replace(/'/g,"\\'")}', ${p.price})">Subscribe</button>
+          </div>
+        </div>
+      </div>
+    `).join("") || `<div style="text-align:center;color:#64748b;padding:24px;">No packages found</div>`;
+  }
+
+  function openMobilePayees(title, price) {
+    pendingPkg = { title, price };
+    const b = document.getElementById("sel-pkg-banner");
+    if (price > 0) {
+      b.style.display = "block";
+      b.textContent = `${title} — Rs. ${price}`;
+    } else {
+      b.style.display = "block";
+      b.textContent = title;
+    }
+    renderMobilePayees();
+    showScreen("screen-mobile-payees");
+  }
+
+  function renderMobilePayees() {
+    state = loadState();
+    document.getElementById("mobile-payees-list").innerHTML = state.mobilePayees.map(m => `
+      <div class="payee-card" onclick='selectMobilePayee(${JSON.stringify(m).replace(/'/g,"&#39;")})'>
+        <div class="payee-left">
+          <div class="avatar-circle">${escapeHtml(getInitials(m.name))}</div>
+          <div>
+            <div class="payee-name">${escapeHtml(m.name)}</div>
+            <div class="payee-acc">${escapeHtml(m.number)}</div>
+          </div>
+        </div>
+        <span>›</span>
+      </div>
+    `).join("");
+  }
+
+  function openAddMobileModal() {
+    document.getElementById("mob-p-name").value = "";
+    document.getElementById("mob-p-num").value = "";
+    document.getElementById("add-mob-modal").classList.add("open");
+  }
+  function closeAddMobileModal() { document.getElementById("add-mob-modal").classList.remove("open"); }
+  function saveMobilePayee() {
+    const name = document.getElementById("mob-p-name").value.trim();
+    const num = document.getElementById("mob-p-num").value.trim();
+    if (!name || num.length < 10) { showToast("Enter valid name & number"); return; }
+    state.mobilePayees.unshift({ name, number: num });
+    saveState(state);
+    closeAddMobileModal();
+    renderMobilePayees();
+    showToast("Mobile payee added");
+  }
+
+  function selectMobilePayee(m) {
+    txDraft = {
+      toName: m.name,
+      toAcc: m.number,
+      toBank: pendingPkg.title || "Mobile Payment",
+      amount: pendingPkg.price || 0,
+      date: formatDateLong(),
+      isPkg: pendingPkg.price > 0
+    };
+    if (pendingPkg.price > 0) {
+      openReviewWithAmount(pendingPkg.price);
+    } else {
+      loadPayUI();
+    }
+  }
+
+  /* ==================== DONATIONS ==================== */
+  function renderOrgs() {
+    document.getElementById("org-list").innerHTML = ORGS.map(o => `
+      <div class="payee-card" onclick='chooseOrg(${JSON.stringify(o).replace(/'/g,"&#39;")})'>
+        <div class="payee-left">
+          <div class="avatar-circle">${escapeHtml(getInitials(o.name))}</div>
+          <div>
+            <div class="payee-name">${escapeHtml(o.name)}</div>
+            <div class="payee-bank">${escapeHtml(o.bank)}</div>
+          </div>
+        </div>
+        <span>›</span>
+      </div>
+    `).join("");
+  }
+  function chooseOrg(o) {
+    txDraft = { toName:o.name, toAcc:o.acc, toBank:o.bank, amount:0, date:"", isPkg:false };
+    loadPayUI();
+  }
+
+  /* ==================== QR PAY ==================== */
+  function openQrReceive() {
+    document.getElementById("qr-rec-name").textContent = state.sender.name;
+    document.getElementById("qr-rec-acc").textContent = state.sender.account;
+    showScreen("screen-qr-receive");
+  }
+
+  function openQrScanner() {
+    qrTaps = 0;
+    showScreen("screen-qr-scan");
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } })
+        .then(stream => {
+          qrStream = stream;
+          document.getElementById("qr-video").srcObject = stream;
+        })
+        .catch(() => {});
+    }
+  }
+  function stopQrCamera() {
+    if (qrStream) {
+      qrStream.getTracks().forEach(t => t.stop());
+      qrStream = null;
+    }
+  }
+  function closeQrScanner() {
+    stopQrCamera();
+    showScreen("screen-qr-menu");
+  }
+  function handleQrBoxTap() {
+    qrTaps++;
+    clearTimeout(qrTapTimer);
+    if (qrTaps >= 3) {
+      qrTaps = 0;
+      document.getElementById("qr-loader").classList.add("open");
+      setTimeout(() => {
+        document.getElementById("qr-loader").classList.remove("open");
+        document.getElementById("qr-m-name").value = "";
+        document.getElementById("qr-m-till").value = "";
+        showScreen("screen-qr-till");
+      }, 2500);
+      return;
+    }
+    qrTapTimer = setTimeout(() => qrTaps = 0, 900);
+  }
+  function proceedQrToPay() {
+    const name = document.getElementById("qr-m-name").value.trim();
+    const till = document.getElementById("qr-m-till").value.trim();
+    if (!name || !till) { showToast("Enter merchant & till ID"); return; }
+    txDraft = { toName:name, toAcc:till, toBank:"QR Pay / Raast", amount:0, date:"", isPkg:false };
+    loadPayUI();
+  }
+
+  /* ==================== SHARED PAY / REVIEW / SUCCESS ==================== */
   function loadPayUI() {
     document.getElementById("pf-name").textContent = state.sender.name;
     document.getElementById("pf-acc").textContent = state.sender.account;
     document.getElementById("pt-name").textContent = txDraft.toName;
     document.getElementById("pt-acc").textContent = txDraft.toAcc;
     document.getElementById("pt-bank").textContent = txDraft.toBank;
-    document.getElementById("pay-amt").value = "";
-    document.getElementById("btn-pay-next").disabled = true;
+    document.getElementById("pay-amt").value = txDraft.amount > 0 ? txDraft.amount : "";
+    document.getElementById("btn-pay-next").disabled = !(txDraft.amount > 0);
     showScreen("screen-pay");
   }
 
   function openReview() {
-    txDraft.amount = parseFloat(document.getElementById("pay-amt").value);
+    const amt = parseFloat(document.getElementById("pay-amt").value);
+    if (!(amt > 0)) return;
+    openReviewWithAmount(amt);
+  }
+
+  function openReviewWithAmount(amt) {
+    txDraft.amount = amt;
     txDraft.date = formatDateLong();
     document.getElementById("rev-from-name").textContent = state.sender.name;
     document.getElementById("rev-from-acc").textContent = state.sender.account;
@@ -375,7 +1114,9 @@
     const msgId = generateMsgId(false);
     const txId = generateTxId();
     const masked = maskAccountIBAN(txDraft.toAcc, txDraft.toBank);
-    const desc = `Raast P2p Ft To ${txDraft.toName} ${txDraft.toBank} Acct: ${masked} Msgid: ${msgId}`;
+    const desc = txDraft.isPkg
+      ? `Package Activated: ${txDraft.toBank} for ${txDraft.toName} (${txDraft.toAcc}) Msgid: ${msgId}`
+      : `Raast P2p Ft To ${txDraft.toName} ${txDraft.toBank} Acct: ${masked} Msgid: ${msgId}`;
 
     state.transactions.unshift({
       id: msgId, txId: txId, type: "debit", amount: txDraft.amount,
@@ -385,6 +1126,8 @@
     });
     saveState(state);
 
+    document.getElementById("suc-heading").textContent = txDraft.isPkg ? "Package Activated" : "Payment Successful";
+    document.getElementById("suc-sub").textContent = txDraft.isPkg ? txDraft.toBank : "Amount Sent";
     document.getElementById("suc-amt").textContent = formatPKR(txDraft.amount);
     document.getElementById("suc-date").textContent = txDraft.date;
     document.getElementById("suc-fn").textContent = state.sender.name;
@@ -396,7 +1139,42 @@
     scheduleTransactionAlert("debit", txDraft.amount, txDraft.toName, txDraft.toBank, state.sender.account, txId);
   }
 
+  /* ==================== TAB ROUTER ==================== */
   renderPayees();
+  renderOrgs();
+  document.getElementById("inv-acc-name").textContent = state.sender.name;
+  document.getElementById("inv-acc-num").textContent = state.sender.account;
+
+  const tab = new URLSearchParams(location.search).get("tab") || "pay";
+  if (tab === "pay") {
+    showScreen("screen-payees");
+  } else if (tab === "bills") {
+    const tries = parseInt(sessionStorage.getItem("ubl_bills_tries") || "0", 10) + 1;
+    sessionStorage.setItem("ubl_bills_tries", String(tries));
+    if (tries <= 3) {
+      showScreen("screen-payees");
+      showErr("500", true);
+    } else {
+      showScreen(localStorage.getItem("ubl_intro_bills") ? "screen-bills" : "screen-bills-intro");
+    }
+  } else if (tab === "mobile") {
+    showScreen(localStorage.getItem("ubl_intro_mobile") ? "screen-mobile-menu" : "screen-mobile-intro");
+  } else if (tab === "donations") {
+    showScreen(localStorage.getItem("ubl_intro_donations") ? "screen-donations" : "screen-donations-intro");
+  } else if (tab === "qr") {
+    showScreen(localStorage.getItem("ubl_intro_qr") ? "screen-qr-menu" : "screen-qr-intro");
+  } else if (tab === "schedule") {
+    showScreen("screen-payees");
+    showErr("501", true);
+  } else if (tab === "remittances") {
+    showScreen(localStorage.getItem("ubl_intro_remit") ? "screen-remit" : "screen-remit-intro");
+  } else if (tab === "invoice") {
+    showScreen("screen-invoice");
+  } else if (tab === "requests") {
+    showScreen(localStorage.getItem("ubl_intro_requests") ? "screen-requests" : "screen-req-intro");
+  } else {
+    showScreen("screen-payees");
+  }
 </script>
 </body>
 </html>
