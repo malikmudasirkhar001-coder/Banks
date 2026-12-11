@@ -183,22 +183,22 @@
     </div>
   </div>
 
-  <!-- BACKDROP & BOTTOM SHEETS -->
+  <!-- BACKDROP & BOTTOM SHEETS (SIRF IMAGES - NO TEXT) -->
   <div id="sheet-backdrop" class="sheet-backdrop" onclick="closeAllSheets()"></div>
 
   <div id="sheet-accounts" class="bottom-sheet">
     <div class="sheet-handle"></div>
     <div class="sheet-title" onclick="handleAdminTap()">Accounts</div>
     <div class="grid-menu">
-      <button class="grid-tile" onclick="location.href='statement.html'"><span>List of Accounts</span></button>
-      <button class="grid-tile" onclick="location.href='statement.html'"><span>Mini Statement</span></button>
-      <button class="grid-tile" onclick="location.href='statement.html'"><span>Account Statement</span></button>
-      <button class="grid-tile" onclick="showToast('Card Management')"><span>Card Management</span></button>
-      <button class="grid-tile" onclick="showToast('Cheque Management')"><span>Cheque Management</span></button>
-      <button class="grid-tile" onclick="showToast('Withholding Tax')"><span>Withholding Tax</span></button>
-      <button class="grid-tile" onclick="showToast('Savings & Investments')"><span>Savings &amp; Investments</span></button>
-      <button class="grid-tile" onclick="location.href='statement.html'"><span>Digital Transactions</span></button>
-      <button class="grid-tile" onclick="showToast('Certificates')"><span>Certificates</span></button>
+      <button class="grid-tile img-only" onclick="location.href='statement.html'"><img src="list of accounts.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='statement.html'"><img src="new statement.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='statement.html'"><img src="account statement.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="showToast('Card Management')"><img src="card management.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="showToast('Cheque Management')"><img src="cheque management.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="showToast('Withholding Tax')"><img src="withholding.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="showToast('Savings & Investments')"><img src="saving investment.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='statement.html'"><img src="digital transaction.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="showToast('Certificates')"><img src="certificate.jpg" alt=""></button>
     </div>
   </div>
 
@@ -206,15 +206,15 @@
     <div class="sheet-handle"></div>
     <div class="sheet-title">Payments</div>
     <div class="grid-menu">
-      <button class="grid-tile" onclick="location.href='payments.html'"><span>Pay Anyone</span></button>
-      <button class="grid-tile" onclick="showToast('Bills & Payments')"><span>Bills &amp; Payments</span></button>
-      <button class="grid-tile" onclick="showToast('Mobile Payments')"><span>Mobile Payments</span></button>
-      <button class="grid-tile" onclick="showToast('Donations & Zakat')"><span>Donations &amp; Zakat</span></button>
-      <button class="grid-tile" onclick="showToast('QR Pay')"><span>QR Pay</span></button>
-      <button class="grid-tile" onclick="showToast('Schedule Payments')"><span>Schedule Payments</span></button>
-      <button class="grid-tile" onclick="showToast('Remittances')"><span>Remittances</span></button>
-      <button class="grid-tile" onclick="showToast('Digital Invoice')"><span>Digital Invoice</span></button>
-      <button class="grid-tile" onclick="showToast('Payment Requests')"><span>Payment Requests</span></button>
+      <button class="grid-tile img-only" onclick="location.href='payments.html'"><img src="pay.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="showToast('Bills & Payments')"><img src="bills.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="showToast('Mobile Payments')"><img src="mobiles.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="showToast('Donations & Zakat')"><img src="donation.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="showToast('QR Pay')"><img src="Qr.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="showToast('Schedule Payments')"><img src="schedule.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="showToast('Remittances')"><img src="remittancs.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="showToast('Digital Invoice')"><img src="order details.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="showToast('Payment Requests')"><img src="pay with Islam.jpg" alt=""></button>
     </div>
   </div>
 
@@ -222,26 +222,23 @@
     <div class="sheet-handle"></div>
     <div class="sheet-title">Services</div>
     <div class="grid-menu">
-      <button class="grid-tile" onclick="showToast('Car Loan')"><span>Car Loan</span></button>
-      <button class="grid-tile" onclick="showToast('Debit Card Services')"><span>Debit Card Services</span></button>
-      <button class="grid-tile" onclick="showToast('Deals & Discounts')"><span>Deals &amp; Discounts</span></button>
-      <button class="grid-tile" onclick="showToast('Rewards')"><span>Rewards</span></button>
+      <button class="grid-tile img-only" onclick="showToast('Car Loan')"><img src="car loan.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="openProfile()"><img src="profile update.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="showToast('Deals & Discounts')"><img src="claim documents.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="showToast('Favourites')"><img src="favourite.jpg" alt=""></button>
     </div>
   </div>
 
-  <!-- BOTTOM NAV -->
+  <!-- BOTTOM NAV (SIRF IMAGES) -->
   <nav class="bottom-nav" id="bottom-nav" style="display:none;">
-    <button class="nav-item" id="nav-accounts" onclick="toggleSheet('sheet-accounts','nav-accounts')">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-      <span>Accounts</span>
+    <button class="nav-item img-only" id="nav-accounts" onclick="toggleSheet('sheet-accounts','nav-accounts')">
+      <img src="account.jpg" alt="">
     </button>
-    <button class="nav-item" id="nav-payments" onclick="toggleSheet('sheet-payments','nav-payments')">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-      <span>Payments</span>
+    <button class="nav-item img-only" id="nav-payments" onclick="toggleSheet('sheet-payments','nav-payments')">
+      <img src="payment.jpg" alt="">
     </button>
-    <button class="nav-item" id="nav-services" onclick="toggleSheet('sheet-services','nav-services')">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-8h6v8"/></svg>
-      <span>Services</span>
+    <button class="nav-item img-only" id="nav-services" onclick="toggleSheet('sheet-services','nav-services')">
+      <img src="service.jpg" alt="">
     </button>
   </nav>
 
@@ -328,7 +325,6 @@
     activeSheet = sheetId;
   }
 
-  /* Location & Startup */
   function enableLocation() {
     if (window.Android && typeof window.Android.enableLocation === "function") {
       try { window.Android.enableLocation(); } catch (e) {}
@@ -342,7 +338,6 @@
     showScreen("screen-swipe");
   }
 
-  /* Swipe Up */
   let sy = 0;
   document.getElementById("screen-swipe").addEventListener("touchstart", e => sy = e.changedTouches[0].screenY, { passive: true });
   document.getElementById("screen-swipe").addEventListener("touchend", e => {
@@ -384,7 +379,6 @@
     }
   }
 
-  /* 3-Tap Admin */
   function handleAdminTap() {
     tapCount++;
     clearTimeout(tapTimer);
