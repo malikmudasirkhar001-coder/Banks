@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Payments - UBL Digital</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .payee-card { background:#eceef2; border-radius:16px; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; cursor:pointer; }
+  .payee-left { display:flex; align-items:center; gap:14px; }
+  .avatar-circle { width:42px; height:42px; border-radius:50%; background:#dfe3e8; color:#1e293b; font-size:14px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .payee-name { font-size:15px; font-weight:800; color:var(--text); }
+  .payee-acc { font-size:13px; font-weight:600; color:#475569; margin-top:2px; }
+  .payee-bank { font-size:11.5px; font-weight:700; color:var(--text-muted); }
+
+  .payee-type-btn { width:100%; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; font-size:15px; font-weight:800; color:var(--text); margin-bottom:10px; }
+  .type-badge { width:36px; height:36px; border-radius:10px; background:var(--primary-light); color:var(--primary); display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; margin-right:12px; }
+
+  .select-bank-trigger { width:100%; background:#e9ecf1; border:none; border-radius:14px; padding:16px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; margin-bottom:14px; font-size:15px; font-weight:700; color:var(--text); }
+  .bank-list-card { background:#ffffff; border-radius:18px; padding:14px; box-shadow:0 4px 20px rgba(0,0,0,0.06); margin-bottom:16px; }
+  .bank-scroll { max-height:260px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+  .bank-option { width:100%; text-align:left; background:#f5f6f8; border:none; border-radius:12px; padding:14px; font-size:14px; font-weight:700; color:var(--text); cursor:pointer; }
+  .bank-option.selected { background:var(--primary-light); color:var(--primary); }
+
+  .pay-from-card { background:#eceef2; border-radius:16px; padding:16px; display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+  .pay-to-card { background:var(--grad-card); border-radius:18px; padding:20px; color:#ffffff; margin-bottom:18px; box-shadow:0 10px 26px rgba(79,70,229,0.25); }
+  .amount-card { background:#ffffff; border-radius:16px; padding:16px; margin-bottom:14px; border:1px solid #e2e8f0; }
+  .amount-input-wrap { display:flex; align-items:center; gap:8px; margin-top:6px; }
+  .amount-input { border:none; outline:none; font-size:28px; font-weight:800; color:var(--text); width:100%; }
+
+  .ticket-card { border-radius:20px; overflow:hidden; box-shadow:0 10px 30px rgba(15,23,42,0.08); margin:6px 20px 18px; background:#ffffff; }
+  .ticket-top-white { background:#eceef2; padding:20px; }
+  .ticket-grad { background:var(--grad-card); color:#ffffff; padding:24px 20px; }
+  .scallop-to-grad { height:10px; background-color:#eceef2; background-image:radial-gradient(circle at 10px 10px, #4f5df2 6px, transparent 6.5px); background-size:20px 10px; background-repeat:repeat-x; }
+  .scallop-divider { height:10px; background-image:radial-gradient(circle at 10px 0, transparent 6px, #eceef2 6.5px); background-size:20px 10px; background-repeat:repeat-x; margin-top:-10px; position:relative; z-index:2; }
+  .review-footer { margin-top:auto; padding:14px 20px 18px; display:flex; align-items:flex-end; justify-content:space-between; background:var(--bg); border-top:1px solid #e2e8f0; }
+  .pay-now-btn { background:var(--primary); color:#ffffff; border:none; border-radius:12px; padding:14px 26px; font-size:15px; font-weight:800; cursor:pointer; }
+  .success-check { width:52px; height:52px; border-radius:50%; background:var(--green); color:#ffffff; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; }
+  .receipt-body { background:#eceef2; padding:20px; }
+  .receipt-row { display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid #dde1e7; }
+  .receipt-row:last-of-type { border-bottom:none; }
+  .receipt-actions { display:flex; justify-content:center; gap:28px; margin-top:18px; }
+  .receipt-action-btn { border:none; background:transparent; color:var(--text); font-size:14.5px; font-weight:800; display:inline-flex; align-items:center; gap:6px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- MY PAYEES -->
+  <div id="screen-payees" class="screen active">
+    <div class="top-bar">
+      <div class="top-left">
+        <button class="icon-btn" onclick="location.href='index.html'">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="page-header">
+      <div class="page-title">My Payees</div>
+      <button class="pill-btn" onclick="openPayeeTypeSheet()">New Payee +</button>
+    </div>
+    <div class="section-pad">
+      <div class="search-box">
+        <input type="text" id="payee-search" placeholder="Search" oninput="renderPayees()">
+      </div>
+      <div class="sub-label">Saved</div>
+      <div id="payees-list"></div>
+    </div>
+  </div>
+
+  <!-- ACCOUNT DETAILS -->
+  <div id="screen-account" class="screen">
+    <div class="top-bar">
+      <button class="icon-btn" onclick="showScreen('screen-payees')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title">Account Details</div></div>
+    <div class="section-pad">
+      <div id="bank-wrap" style="display:none;">
+        <button class="select-bank-trigger" onclick="toggleBanks()">
+          <span id="selected-bank-lbl">Select Bank</span>
+          <span>›</span>
+        </button>
+        <div id="bank-card" class="bank-list-card" style="display:none;">
+          <input type="text" id="bank-search" class="field-box" style="margin-bottom:0;" placeholder="Search Bank" oninput="renderBanks()">
+          <div class="bank-scroll" id="bank-list"></div>
+        </div>
+      </div>
+      <input type="text" id="acc-input" class="field-box" placeholder="Account Number/IBAN" oninput="checkAccount()">
+      <div id="auto-preview" style="display:none;background:#e6f0fa;color:#0b57a4;padding:12px 14px;border-radius:12px;font-size:13.5px;font-weight:700;margin-bottom:14px;"></div>
+    </div>
+    <div class="btn-bottom-wrap">
+      <button id="btn-acc-next" class="btn-primary" disabled onclick="goPayScreen()">Continue</button>
+    </div>
+  </div>
+
+  <!-- PAY -->
+  <div id="screen-pay" class="screen">
+    <div class="top-bar">
+      <button class="icon-btn" onclick="showScreen('screen-payees')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title">Pay</div></div>
+    <div class="section-pad">
+      <div class="sub-label">Pay From</div>
+      <div class="pay-from-card">
+        <div>
+          <div style="font-size:12px;color:#64748b;font-weight:600;">Account</div>
+          <div style="font-size:15.5px;font-weight:800;" id="pf-name"></div>
+          <div style="font-size:13px;font-weight:600;color:#475569;" id="pf-acc"></div>
+        </div>
+      </div>
+      <div class="sub-label">Pay To</div>
+      <div class="pay-to-card">
+        <div style="font-size:20px;font-weight:800;margin-bottom:12px;" id="pt-name"></div>
+        <div style="font-size:11.5px;opacity:0.85;">Account Number</div>
+        <div style="font-size:14.5px;font-weight:700;margin-bottom:10px;" id="pt-acc"></div>
+        <div style="font-size:11.5px;opacity:0.85;">Bank</div>
+        <div style="font-size:14.5px;font-weight:700;" id="pt-bank"></div>
+      </div>
+      <div class="amount-card">
+        <div class="sub-label" style="margin-bottom:4px;">Amount (PKR)</div>
+        <div class="amount-input-wrap">
+          <span style="font-size:24px;font-weight:800;">Rs.</span>
+          <input type="number" id="pay-amt" class="amount-input" placeholder="0" oninput="document.getElementById('btn-pay-next').disabled = !(parseFloat(this.value)>0)">
+        </div>
+      </div>
+    </div>
+    <div class="btn-bottom-wrap">
+      <button id="btn-pay-next" class="btn-primary" disabled onclick="openReview()">Continue</button>
+    </div>
+  </div>
+
+  <!-- REVIEW -->
+  <div id="screen-review" class="screen no-nav">
+    <div class="top-bar">
+      <button class="icon-btn" onclick="showScreen('screen-pay')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title">Review<br>Payment</div></div>
+    <div class="ticket-card">
+      <div class="ticket-top-white">
+        <div style="font-size:16px;font-weight:800;" id="rev-from-name"></div>
+        <div style="font-size:13px;font-weight:600;color:#475569;" id="rev-from-acc"></div>
+      </div>
+      <div class="scallop-to-grad"></div>
+      <div class="ticket-grad">
+        <div style="font-size:11.5px;opacity:0.85;">Pay To</div>
+        <div style="font-size:19px;font-weight:800;margin-bottom:12px;" id="rev-to-name"></div>
+        <div style="font-size:11.5px;opacity:0.85;">Account Number</div>
+        <div style="font-size:14.5px;font-weight:700;margin-bottom:10px;" id="rev-to-acc"></div>
+        <div style="font-size:11.5px;opacity:0.85;">Bank</div>
+        <div style="font-size:14.5px;font-weight:700;margin-bottom:10px;" id="rev-to-bank"></div>
+        <div style="font-size:11.5px;opacity:0.85;">Date</div>
+        <div style="font-size:14.5px;font-weight:700;" id="rev-date"></div>
+      </div>
+    </div>
+    <div class="review-footer">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:#64748b;">Free of Cost via Raast</div>
+        <div style="font-size:25px;font-weight:800;" id="rev-amt"></div>
+      </div>
+      <button class="pay-now-btn" onclick="confirmPayment()">Pay Now</button>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div id="screen-success" class="screen">
+    <div class="top-bar">
+      <button class="icon-btn" onclick="location.href='index.html'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title">Payment Successful</div></div>
+    <div class="ticket-card">
+      <div class="ticket-grad" style="text-align:center;padding:28px 20px;">
+        <div class="success-check">✓</div>
+        <div style="font-size:13px;font-weight:600;opacity:0.9;">Amount Sent</div>
+        <div style="font-size:30px;font-weight:800;margin:6px 0;" id="suc-amt"></div>
+        <div style="font-size:13px;font-weight:600;" id="suc-date"></div>
+      </div>
+      <div class="scallop-divider"></div>
+      <div class="receipt-body">
+        <div class="receipt-row">
+          <span style="font-size:13px;font-weight:600;color:#64748b;">From</span>
+          <div style="text-align:right;"><strong id="suc-fn"></strong><br><span style="font-size:12.5px;color:#64748b;" id="suc-fa"></span></div>
+        </div>
+        <div class="receipt-row">
+          <span style="font-size:13px;font-weight:600;color:#64748b;">To</span>
+          <div style="text-align:right;"><strong id="suc-tn"></strong><br><span style="font-size:12.5px;color:#64748b;" id="suc-ta"></span></div>
+        </div>
+        <div class="receipt-actions">
+          <button class="receipt-action-btn" onclick="location.href='statement.html?share=0'">Share</button>
+          <button class="receipt-action-btn" onclick="location.href='index.html'">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYEE TYPE SHEET -->
+  <div id="sheet-backdrop" class="sheet-backdrop" onclick="closeTypeSheet()"></div>
+  <div id="sheet-payee-type" class="bottom-sheet full-bottom">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">Select Payee Type</div>
+    <div class="sheet-subtitle">Choose the type of payee for this transaction.</div>
+    <button class="payee-type-btn" onclick="pickType('UBL')"><span><span class="type-badge">UBL</span>UBL</span><span>›</span></button>
+    <button class="payee-type-btn" onclick="pickType('Other Banks')"><span><span class="type-badge">BNK</span>Other Banks</span><span>›</span></button>
+    <button class="payee-type-btn" onclick="pickType('Raast ID')"><span><span class="type-badge">RST</span>Raast ID</span><span>›</span></button>
+  </div>
+
+  <nav class="bottom-nav" id="bottom-nav">
+    <a class="nav-item" href="index.html"><span>Accounts</span></a>
+    <a class="nav-item active" href="payments.html"><span>Payments</span></a>
+    <a class="nav-item" href="statement.html"><span>Statement</span></a>
+  </nav>
+</div>
+
+<script src="app.js"></script>
+<script>
+  let state = loadState();
+  let pType = "Raast ID", selBank = "";
+  let txDraft = { toName:"", toAcc:"", toBank:"", amount:0, date:"" };
+
+  function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    const el = document.getElementById(id);
+    el.classList.add("active");
+    document.getElementById("bottom-nav").style.display = el.classList.contains("no-nav") ? "none" : "flex";
+  }
+
+  function renderPayees() {
+    const q = (document.getElementById("payee-search").value || "").toLowerCase();
+    const list = state.payees.filter(p => p.name.toLowerCase().includes(q) || p.number.includes(q));
+    document.getElementById("payees-list").innerHTML = list.map(p => `
+      <div class="payee-card" onclick='choosePayee(${JSON.stringify(p).replace(/'/g,"&#39;")})'>
+        <div class="payee-left">
+          <div class="avatar-circle">${escapeHtml(getInitials(p.name))}</div>
+          <div>
+            <div class="payee-name">${escapeHtml(p.name)}</div>
+            <div class="payee-acc">${escapeHtml(p.number)}</div>
+            <div class="payee-bank">${escapeHtml(p.bank)}</div>
+          </div>
+        </div>
+        <span>›</span>
+      </div>
+    `).join("");
+  }
+
+  function choosePayee(p) {
+    txDraft.toName = p.name; txDraft.toAcc = p.number; txDraft.toBank = p.bank;
+    loadPayUI();
+  }
+
+  function openPayeeTypeSheet() {
+    document.getElementById("sheet-payee-type").classList.add("open");
+    document.getElementById("sheet-backdrop").classList.add("open");
+  }
+  function closeTypeSheet() {
+    document.getElementById("sheet-payee-type").classList.remove("open");
+    document.getElementById("sheet-backdrop").classList.remove("open");
+  }
+
+  function pickType(t) {
+    pType = t; selBank = t === "Other Banks" ? "" : (t === "Raast ID" ? "Raast" : "UBL");
+    closeTypeSheet();
+    document.getElementById("bank-wrap").style.display = t === "Other Banks" ? "block" : "none";
+    document.getElementById("selected-bank-lbl").textContent = "Select Bank";
+    document.getElementById("acc-input").value = "";
+    document.getElementById("auto-preview").style.display = "none";
+    renderBanks();
+    checkAccount();
+    showScreen("screen-account");
+  }
+
+  function toggleBanks() {
+    const c = document.getElementById("bank-card");
+    c.style.display = c.style.display === "none" ? "block" : "none";
+  }
+
+  function renderBanks() {
+    const q = (document.getElementById("bank-search").value || "").toLowerCase();
+    document.getElementById("bank-list").innerHTML = BANKS.filter(b => b.toLowerCase().includes(q)).map(b => `
+      <button class="bank-option ${selBank===b?'selected':''}" onclick="selectBank('${b.replace(/'/g,"\\'")}')">${escapeHtml(b)}</button>
+    `).join("");
+  }
+
+  function selectBank(b) {
+    selBank = b;
+    document.getElementById("selected-bank-lbl").textContent = b;
+    document.getElementById("bank-card").style.display = "none";
+    checkAccount();
+  }
+
+  function findPayee(num) {
+    const clean = (num || "").replace(/\s+/g, "").toLowerCase();
+    return state.payees.find(p => p.number.replace(/\s+/g, "").toLowerCase() === clean) || null;
+  }
+
+  function checkAccount() {
+    const num = document.getElementById("acc-input").value.trim();
+    const m = findPayee(num);
+    const prev = document.getElementById("auto-preview");
+    if (m) {
+      prev.style.display = "block";
+      prev.textContent = `${m.name} • ${m.bank}`;
+      if (pType === "Other Banks" && !selBank) {
+        selBank = m.bank;
+        document.getElementById("selected-bank-lbl").textContent = m.bank;
+      }
+    } else prev.style.display = "none";
+    document.getElementById("btn-acc-next").disabled = !(num.length >= 6 && (pType !== "Other Banks" || selBank));
+  }
+
+  function goPayScreen() {
+    const num = document.getElementById("acc-input").value.trim();
+    const m = findPayee(num);
+    txDraft.toAcc = num;
+    txDraft.toName = m ? m.name : "Account Holder";
+    txDraft.toBank = selBank || (m ? m.bank : "Raast");
+    loadPayUI();
+  }
+
+  function loadPayUI() {
+    document.getElementById("pf-name").textContent = state.sender.name;
+    document.getElementById("pf-acc").textContent = state.sender.account;
+    document.getElementById("pt-name").textContent = txDraft.toName;
+    document.getElementById("pt-acc").textContent = txDraft.toAcc;
+    document.getElementById("pt-bank").textContent = txDraft.toBank;
+    document.getElementById("pay-amt").value = "";
+    document.getElementById("btn-pay-next").disabled = true;
+    showScreen("screen-pay");
+  }
+
+  function openReview() {
+    txDraft.amount = parseFloat(document.getElementById("pay-amt").value);
+    txDraft.date = formatDateLong();
+    document.getElementById("rev-from-name").textContent = state.sender.name;
+    document.getElementById("rev-from-acc").textContent = state.sender.account;
+    document.getElementById("rev-to-name").textContent = txDraft.toName;
+    document.getElementById("rev-to-acc").textContent = txDraft.toAcc;
+    document.getElementById("rev-to-bank").textContent = txDraft.toBank;
+    document.getElementById("rev-date").textContent = txDraft.date;
+    document.getElementById("rev-amt").textContent = formatPKR(txDraft.amount);
+    showScreen("screen-review");
+  }
+
+  function confirmPayment() {
+    if (state.sender.balance >= txDraft.amount) state.sender.balance -= txDraft.amount;
+    const msgId = generateMsgId(false);
+    const txId = generateTxId();
+    const masked = maskAccountIBAN(txDraft.toAcc, txDraft.toBank);
+    const desc = `Raast P2p Ft To ${txDraft.toName} ${txDraft.toBank} Acct: ${masked} Msgid: ${msgId}`;
+
+    state.transactions.unshift({
+      id: msgId, txId: txId, type: "debit", amount: txDraft.amount,
+      balanceAfter: state.sender.balance, date: txDraft.date,
+      fromName: state.sender.name, fromAcc: state.sender.account,
+      toName: txDraft.toName, toAcc: txDraft.toAcc, bank: txDraft.toBank, description: desc
+    });
+    saveState(state);
+
+    document.getElementById("suc-amt").textContent = formatPKR(txDraft.amount);
+    document.getElementById("suc-date").textContent = txDraft.date;
+    document.getElementById("suc-fn").textContent = state.sender.name;
+    document.getElementById("suc-fa").textContent = state.sender.account;
+    document.getElementById("suc-tn").textContent = txDraft.toName;
+    document.getElementById("suc-ta").textContent = txDraft.toAcc;
+    showScreen("screen-success");
+
+    // 3 Second Baad Notification + Android Call + Firebase Push
+    scheduleTransactionAlert("debit", txDraft.amount, txDraft.toName, txDraft.toBank, state.sender.account, txId);
+  }
+
+  renderPayees();
+</script>
+</body>
+</html>
