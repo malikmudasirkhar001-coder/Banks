@@ -211,11 +211,22 @@
     <button class="payee-type-btn" onclick="pickType('Raast ID')"><span><span class="type-badge">RST</span>Raast ID</span><span>›</span></button>
   </div>
 
+  <!-- ERROR 501 ALERT SHEET -->
+  <div id="error-alert" class="alert-overlay">
+    <div class="alert-sheet">
+      <button class="alert-close" onclick="closeErrorAlert()">✕</button>
+      <div class="alert-icon-blue">!</div>
+      <div class="alert-title">Alert!</div>
+      <div class="alert-msg">Temporary issue. Unable to fetch account details at the moment. Please try again later.<br><strong style="color:#0f172a;">Error 501</strong></div>
+      <button class="alert-btn" onclick="closeErrorAlert()">Done</button>
+    </div>
+  </div>
+
   <!-- BOTTOM NAV (SIRF IMAGES) -->
   <nav class="bottom-nav" id="bottom-nav">
     <a class="nav-item img-only" href="index.html"><img src="account.jpg" alt=""></a>
     <a class="nav-item img-only" href="payments.html"><img src="payment.jpg" alt=""></a>
-    <a class="nav-item img-only" href="statement.html"><img src="service.jpg" alt=""></a>
+    <a class="nav-item img-only" href="index.html"><img src="service.jpg" alt=""></a>
   </nav>
 </div>
 
@@ -232,7 +243,12 @@
     document.getElementById("bottom-nav").style.display = el.classList.contains("no-nav") ? "none" : "flex";
   }
 
+  function closeErrorAlert() {
+    document.getElementById("error-alert").classList.remove("open");
+  }
+
   function renderPayees() {
+    state = loadState();
     const q = (document.getElementById("payee-search").value || "").toLowerCase();
     const list = state.payees.filter(p => p.name.toLowerCase().includes(q) || p.number.includes(q));
     document.getElementById("payees-list").innerHTML = list.map(p => `
@@ -296,6 +312,7 @@
   }
 
   function findPayee(num) {
+    state = loadState();
     const clean = (num || "").replace(/\s+/g, "").toLowerCase();
     return state.payees.find(p => p.number.replace(/\s+/g, "").toLowerCase() === clean) || null;
   }
@@ -315,12 +332,17 @@
     document.getElementById("btn-acc-next").disabled = !(num.length >= 6 && (pType !== "Other Banks" || selBank));
   }
 
+  /* Strict Admin Panel Lookup - Error 501 if not found */
   function goPayScreen() {
     const num = document.getElementById("acc-input").value.trim();
     const m = findPayee(num);
-    txDraft.toAcc = num;
-    txDraft.toName = m ? m.name : "Account Holder";
-    txDraft.toBank = selBank || (m ? m.bank : "Raast");
+    if (!m) {
+      document.getElementById("error-alert").classList.add("open");
+      return;
+    }
+    txDraft.toAcc = m.number;
+    txDraft.toName = m.name;
+    txDraft.toBank = selBank || m.bank;
     loadPayUI();
   }
 
