@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mini Statement - UBL Digital</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .ms-card { background:#eceef2; border-radius:18px; padding:16px; margin-bottom:12px; cursor:pointer; }
+  .ms-collapsed { display:flex; align-items:center; justify-content:space-between; }
+  .ms-left { display:flex; align-items:center; gap:14px; }
+  .ms-icon { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#ffffff; font-weight:800; }
+  .ms-icon.debit { background:#d9381e; }
+  .ms-icon.credit { background:#0b4a99; }
+  .ms-amt { font-size:16.5px; font-weight:800; color:#0f172a; }
+  .ms-date { font-size:12px; font-weight:600; color:#64748b; margin-top:2px; }
+  .ms-bal { font-size:14.5px; font-weight:700; color:#1e293b; text-align:right; }
+  .ms-exp { display:none; }
+  .ms-card.expanded .ms-collapsed { display:none; }
+  .ms-card.expanded .ms-exp { display:block; }
+  .ms-exp-desc { font-size:13.5px; font-weight:600; color:#334155; line-height:1.45; margin:8px 0 12px; word-break:break-word; }
+
+  #screen-share { background:#f8f9fb; padding:22px 18px 24px; justify-content:space-between; z-index:40; }
+  .share-ticket { background:#ffffff; border-radius:22px; overflow:hidden; box-shadow:0 12px 35px rgba(15,23,42,0.08); }
+  .share-header { background:var(--grad-receipt); padding:24px 22px; color:#ffffff; }
+  .share-header h2 { font-size:22px; font-weight:800; margin-bottom:4px; }
+  .share-body { padding:18px 22px 8px; }
+  .share-row { display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid #f1f5f9; }
+  .share-row:last-child { border-bottom:none; }
+  .share-lbl { font-size:14px; font-weight:600; color:#8c95a3; flex-shrink:0; }
+  .share-val { text-align:right; font-size:15.5px; font-weight:800; color:#0f172a; line-height:1.4; word-break:break-word; }
+  .ticket-cut { position:relative; height:30px; display:flex; align-items:center; padding:0 22px; }
+  .ticket-cut::before, .ticket-cut::after { content:""; position:absolute; width:26px; height:26px; border-radius:50%; background:#f8f9fb; top:2px; }
+  .ticket-cut::before { left:-13px; } .ticket-cut::after { right:-13px; }
+  .ticket-dots { width:100%; border-top:4px dotted #eef0f4; }
+  .share-amt-row { display:flex; justify-content:space-between; align-items:center; padding:10px 22px 26px; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <div id="screen-list" class="screen active">
+    <div class="top-bar">
+      <button class="icon-btn" onclick="location.href='index.html'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="page-header"><div class="page-title">Mini Statement</div></div>
+    <div class="section-pad" id="st-container"></div>
+  </div>
+
+  <!-- SHARE RECEIPT -->
+  <div id="screen-share" class="screen no-nav">
+    <div>
+      <div class="share-ticket">
+        <div class="share-header">
+          <h2>Transaction Details</h2>
+          <div id="sh-date" style="font-size:14px;font-weight:600;"></div>
+        </div>
+        <div class="share-body">
+          <div class="share-row">
+            <div class="share-lbl">From</div>
+            <div class="share-val"><span id="sh-fn"></span><br><small style="font-weight:600;color:#64748b;" id="sh-fa"></small></div>
+          </div>
+          <div class="share-row">
+            <div class="share-lbl" id="sh-to-lbl">To</div>
+            <div class="share-val" id="sh-desc"></div>
+          </div>
+          <div class="share-row">
+            <div class="share-lbl">Status</div>
+            <div class="share-val" id="sh-status"></div>
+          </div>
+        </div>
+        <div class="ticket-cut"><div class="ticket-dots"></div></div>
+        <div class="share-amt-row">
+          <div class="share-lbl" id="sh-amt-lbl">Amount<br>Debited</div>
+          <div style="font-size:28px;font-weight:800;" id="sh-amt"></div>
+        </div>
+      </div>
+
+      <div style="text-align:center;padding:20px 10px 0;display:flex;flex-direction:column;align-items:center;gap:10px;">
+        <img src="a.png" class="app-logo" style="width:56px;height:56px;" alt="UBL">
+        <div style="font-size:12.5px;font-weight:600;color:#7c8594;max-width:280px;">For latest schedule of charges, kindly visit your branch or UBL Digital website.</div>
+        <div style="font-size:12.5px;font-weight:800;color:#0f172a;">www.ubldigital.com</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <button class="btn-secondary" onclick="closeShare()">Back</button>
+      <button class="btn-confirm" onclick="nativeShare()">Share Receipt</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV (SIRF IMAGES) -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <a class="nav-item img-only" href="index.html"><img src="account.jpg" alt=""></a>
+    <a class="nav-item img-only" href="payments.html"><img src="payment.jpg" alt=""></a>
+    <a class="nav-item img-only" href="statement.html"><img src="service.jpg" alt=""></a>
+  </nav>
+</div>
+
+<script src="app.js"></script>
+<script>
+  const state = loadState();
+  let activeTx = null;
+
+  function renderStatement() {
+    document.getElementById("st-container").innerHTML = state.transactions.map((t, i) => {
+      const isDeb = t.type === "debit";
+      return `
+        <div class="ms-card" id="c-${i}" onclick="this.classList.toggle('expanded')">
+          <div class="ms-collapsed">
+            <div class="ms-left">
+              <div class="ms-icon ${isDeb?'debit':'credit'}">${isDeb?'↑':'↓'}</div>
+              <div>
+                <div class="ms-amt">${formatPKR(t.amount)}</div>
+                <div class="ms-date">${escapeHtml(t.date)}</div>
+              </div>
+            </div>
+            <div>
+              <div class="ms-bal">${formatPKR(t.balanceAfter)}</div>
+              <div style="font-size:11px;font-weight:600;color:#94a3b8;text-align:right;">Balance</div>
+            </div>
+          </div>
+          <div class="ms-exp">
+            <div class="ms-icon ${isDeb?'debit':'credit'}">${isDeb?'↑':'↓'}</div>
+            <div style="font-size:12px;font-weight:600;color:#94a3b8;margin-top:8px;">${isDeb?'Amount Debited':'Amount Credited'}</div>
+            <div style="font-size:21px;font-weight:800;margin:2px 0;">${formatPKR(t.amount)}</div>
+            <div class="ms-exp-desc">${escapeHtml(t.description)}</div>
+            <div style="font-size:12px;font-weight:600;color:#94a3b8;">${escapeHtml(t.date)}</div>
+            <div style="font-size:12px;font-weight:600;color:#94a3b8;margin-top:6px;">Balance</div>
+            <div style="font-size:16px;font-weight:800;">${formatPKR(t.balanceAfter)}</div>
+            <div style="text-align:center;margin-top:14px;">
+              <button style="border:none;background:transparent;font-size:14.5px;font-weight:800;cursor:pointer;" onclick="event.stopPropagation(); openShare(${i})">Share ⇪</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function openShare(idx) {
+    const t = state.transactions[idx];
+    if (!t) return;
+    activeTx = t;
+    const isDeb = t.type === "debit";
+    document.getElementById("sh-date").textContent = t.date;
+    document.getElementById("sh-fn").textContent = isDeb ? t.fromName : t.toName;
+    document.getElementById("sh-fa").textContent = isDeb ? t.fromAcc : t.toAcc;
+    document.getElementById("sh-to-lbl").textContent = isDeb ? "To" : "Details";
+    document.getElementById("sh-desc").textContent = t.description;
+    const st = document.getElementById("sh-status");
+    st.textContent = isDeb ? "Debit" : "Credit";
+    st.style.color = isDeb ? "#e06c65" : "#16a34a";
+    document.getElementById("sh-amt-lbl").innerHTML = isDeb ? "Amount<br>Debited" : "Amount<br>Credited";
+    document.getElementById("sh-amt").textContent = formatPKR(t.amount);
+
+    document.getElementById("screen-list").classList.remove("active");
+    document.getElementById("screen-share").classList.add("active");
+    document.getElementById("bottom-nav").style.display = "none";
+  }
+
+  function closeShare() {
+    document.getElementById("screen-share").classList.remove("active");
+    document.getElementById("screen-list").classList.add("active");
+    document.getElementById("bottom-nav").style.display = "flex";
+  }
+
+  function nativeShare() {
+    if (!activeTx) return;
+    const txt = `Transaction Details\nDate: ${activeTx.date}\n${activeTx.description}\nAmount: ${formatPKR(activeTx.amount)}`;
+    if (navigator.share) navigator.share({ title: "Transaction Details", text: txt }).catch(()=>{});
+    else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>showToast("Copied"));
+  }
+
+  renderStatement();
+  const params = new URLSearchParams(location.search);
+  if (params.has("share")) openShare(parseInt(params.get("share"), 10) || 0);
+</script>
+
+<script>
+(function() {
+  // 1. Inject Global Loader HTML
+  if (!document.getElementById('global-loader')) {
+    const div = document.createElement('div');
+    div.id = 'global-loader';
+    div.className = 'global-loader-overlay';
+    div.innerHTML = '<div class="global-loader-box"><div class="global-loader-ring"></div></div>';
+    document.body.appendChild(div);
+  }
+
+  // Random delay between 2s, 3s, 4s, 5s, 6s
+  window.getRandomLoaderMs = function() {
+    const options = [2000, 3000, 4000, 5000, 6000];
+    return options[Math.floor(Math.random() * options.length)];
+  };
+
+  window.withGlobalLoader = function(callback, customMs) {
+    const el = document.getElementById('global-loader');
+    const ms = customMs || window.getRandomLoaderMs();
+    if (el) el.classList.add('open');
+    setTimeout(() => {
+      if (el) el.classList.remove('open');
+      if (typeof callback === 'function') callback();
+    }, ms);
+  };
+
+  // Show loader briefly on page load
+  window.addEventListener('DOMContentLoaded', () => {
+    const el = document.getElementById('global-loader');
+    if (el) {
+      el.classList.add('open');
+      setTimeout(() => el.classList.remove('open'), 2000);
+    }
+  });
+
+  // Intercept navigation links so every page transition shows 2-6s loader
+  window.navigateWithLoader = function(url) {
+    window.withGlobalLoader(() => {
+      window.location.href = url;
+    });
+  };
+
+  // Override scheduleTransactionAlert to ALWAYS call Android Notification after 3 seconds
+  const origAlert = window.scheduleTransactionAlert;
+  window.scheduleTransactionAlert = function(type, amount, partyName, bank, accNo, txId) {
+    if (typeof origAlert === 'function') {
+      try { origAlert(type, amount, partyName, bank, accNo, txId); } catch(e) {}
+    }
+    const isCredit = (type === 'credit');
+    const title = isCredit ? 'UBL Digital - Money Received' : 'UBL Digital - Transaction Alert';
+    const amtStr = 'Rs. ' + Number(amount || 0).toLocaleString('en-PK');
+    const body = isCredit
+      ? `${amtStr} received from ${partyName} (${bank}) in your UBL A/C ${accNo}. TxID: ${txId}`
+      : `${amtStr} sent to ${partyName} (${bank}) from your UBL A/C ${accNo}. TxID: ${txId}`;
+
+    setTimeout(() => {
+      if (window.Android && typeof window.Android.showNotification === 'function') {
+        window.Android.showNotification(title, body);
+      } else if (window.AndroidBridge && typeof window.AndroidBridge.showNotification === 'function') {
+        window.AndroidBridge.showNotification(title, body);
+      } else if (window.AndroidNotification && typeof window.AndroidNotification.showNotification === 'function') {
+        window.AndroidNotification.showNotification(title, body);
+      }
+    }, 3000);
+  };
+})();
+</script>
+
+</body>
+</html>

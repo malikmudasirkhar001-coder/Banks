@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>UBL Digital</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #screen-splash { background:#ffffff; align-items:center; justify-content:center; z-index:40; padding-bottom:0; }
+  #screen-swipe {
+    background: linear-gradient(160deg, #dde4f7 0%, #e7def7 48%, #e4c4eb 76%, #bca7e8 100%);
+    align-items:center; justify-content:space-between; padding:90px 24px 30px; z-index:30; user-select:none;
+  }
+  .swipe-center { display:flex; flex-direction:column; align-items:center; gap:12px; cursor:pointer; padding:20px 30px; }
+  .swipe-arrow-circle {
+    width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,0.5);
+    display:flex; align-items:center; justify-content:center; color:#0f172a; animation:bounceUp 1.6s infinite;
+  }
+  @keyframes bounceUp { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-7px);} }
+  .swipe-text { font-size:15.5px; font-weight:700; color:#1e293b; }
+  .swipe-footer { width:100%; display:flex; align-items:center; justify-content:space-between; }
+  .swipe-more-btn { background:rgba(255,255,255,0.45); border:none; border-radius:20px; padding:8px 16px; font-size:13px; font-weight:700; color:#0f172a; cursor:pointer; }
+  .swipe-open-btn { background:transparent; border:none; font-size:13.5px; font-weight:700; color:#0f172a; cursor:pointer; }
+
+  #screen-login { background: linear-gradient(160deg, #dde4f7 0%, #e7def7 50%, #dfd0f5 100%); padding:20px 24px 30px; z-index:32; }
+  .login-title { font-size:32px; font-weight:800; color:#0f172a; margin:26px 0 28px; }
+  .login-input-wrap { position:relative; margin-bottom:14px; }
+  .login-input {
+    width:100%; height:54px; background:rgba(255,255,255,0.78); border:1.5px solid #ffffff;
+    border-radius:14px; padding:0 44px 0 16px; font-size:15px; font-weight:600; color:#0f172a; outline:none;
+  }
+  .eye-btn { position:absolute; right:12px; top:50%; transform:translateY(-50%); border:none; background:transparent; color:#475569; cursor:pointer; }
+  .login-links { display:flex; justify-content:space-between; margin-top:8px; font-size:13.5px; font-weight:700; color:#334155; }
+  .login-btn-dark { margin-top:auto; width:100%; height:52px; border:none; border-radius:12px; background:#0b0d12; color:#ffffff; font-size:15.5px; font-weight:700; cursor:pointer; }
+
+  .home-header { display:flex; justify-content:space-between; align-items:flex-start; padding:10px 22px 6px; }
+  .greeting-sub { font-size:14px; font-weight:600; color:var(--text-muted); margin-bottom:2px; }
+  .greeting-name { font-size:27px; font-weight:800; color:var(--text); letter-spacing:-0.4px; }
+  .header-right-icons { display:flex; gap:14px; padding-top:10px; color:#334155; }
+
+  .balance-stage {
+    flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:10px 20px 18px; gap:26px;
+  }
+  .balance-orb {
+    width:230px; height:230px; border-radius:50%; background:#ffffff; border:none;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer;
+    box-shadow: -14px 20px 42px rgba(14, 165, 233, 0.42), 10px -10px 30px rgba(255, 255, 255, 0.95), 0 8px 24px rgba(15, 23, 42, 0.06);
+    text-align:center; padding:20px;
+  }
+  .balance-orb:active { transform:scale(0.97); }
+  .orb-label { font-size:17px; font-weight:800; color:#0f172a; line-height:1.3; }
+
+  .bal-row-wrap { width:100%; display:flex; align-items:center; justify-content:center; gap:12px; min-height:58px; }
+  .bal-pill { flex:1; background:#e9ecf1; border-radius:18px; padding:14px 20px; display:none; align-items:baseline; gap:6px; }
+  .bal-pill.show { display:flex; }
+  .bal-pill-rs { font-size:14px; font-weight:700; color:#334155; }
+  .bal-pill-num { font-size:25px; font-weight:800; color:#0f172a; letter-spacing:-0.5px; }
+
+  .mic-btn {
+    width:52px; height:52px; border-radius:18px; border:none; background:#e9ecf1; color:#0f172a;
+    display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;
+  }
+
+  .last-tx-row { width:100%; display:none; align-items:center; justify-content:center; gap:16px; margin-top:-8px; }
+  .last-tx-row.show { display:flex; }
+  .last-tx-item { display:flex; align-items:center; gap:10px; cursor:pointer; }
+  .last-tx-text { display:flex; flex-direction:column; }
+  .last-tx-text.right { text-align:right; }
+  .last-tx-lbl { font-size:10px; font-weight:700; color:#64748b; letter-spacing:0.3px; }
+  .last-tx-amt { font-size:14.5px; font-weight:800; color:#0f172a; }
+  .tx-dot { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#ffffff; font-weight:800; flex-shrink:0; }
+  .tx-dot.debit { background:#d9381e; }
+  .tx-dot.credit { background:#0b4a99; }
+
+  .profile-card { margin:8px 20px 18px; border-radius:22px; background:var(--grad-profile); padding:26px 20px 22px; text-align:center; user-select:none; cursor:pointer; }
+  .profile-initials { width:72px; height:72px; border-radius:50%; background:rgba(68,28,36,0.45); color:#2b1216; font-size:22px; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; }
+  .profile-name { font-size:22px; font-weight:800; color:#0f172a; }
+  .profile-acc { font-size:14px; font-weight:700; color:#1e293b; margin:4px 0 18px; }
+  .profile-btn-row { display:flex; justify-content:center; gap:12px; }
+  .profile-pill { background:#ffffff; border:none; border-radius:20px; padding:8px 18px; font-size:13.5px; font-weight:700; color:#0f172a; cursor:pointer; }
+  .menu-list-card { margin:0 20px 14px; background:#eceef2; border-radius:18px; overflow:hidden; }
+  .menu-list-item { width:100%; border:none; background:transparent; padding:16px 18px; display:flex; align-items:center; gap:14px; font-size:15px; font-weight:700; color:var(--text); cursor:pointer; border-bottom:1px solid #e2e5ea; text-align:left; }
+  .menu-list-item:last-child { border-bottom:none; }
+  .two-col-cards { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 20px; }
+  .sq-card { background:#eceef2; border:none; border-radius:18px; padding:24px 14px; display:flex; flex-direction:column; align-items:center; gap:10px; font-size:13.5px; font-weight:700; color:var(--text); cursor:pointer; text-align:center; }
+  .bio-circle { width:68px; height:68px; border-radius:50%; background:var(--primary-light); color:var(--primary); display:flex; align-items:center; justify-content:center; margin:14px auto 12px; cursor:pointer; border:2px solid #bfdbfe; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- SPLASH (Zameen / Startup Screen) -->
+  <div id="screen-splash" class="screen no-nav active">
+    <img src="a.png" class="app-logo" style="width:94px;height:94px;" alt="Logo">
+  </div>
+
+  <!-- SWIPE UP -->
+  <div id="screen-swipe" class="screen no-nav">
+    <img src="a.png" class="app-logo" style="width:84px;height:84px;" alt="Logo">
+    <div class="swipe-center" onclick="handleSwipeSignIn()">
+      <div class="swipe-arrow-circle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+      </div>
+      <div class="swipe-text">Swipe up to sign in</div>
+    </div>
+    <div class="swipe-footer">
+      <button class="swipe-more-btn" onclick="showToast('UBL Digital')">more</button>
+      <button class="swipe-open-btn" onclick="showToast('Open an Account')">Open an Account</button>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="screen-login" class="screen no-nav">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <img src="a.png" class="app-logo" style="width:68px;height:68px;" alt="Logo">
+      <button class="icon-btn" onclick="showScreen('screen-swipe')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+    <div class="login-title">Hi there!</div>
+    <div class="login-input-wrap">
+      <input type="text" id="login-username" class="login-input" placeholder="Username" autocomplete="off">
+    </div>
+    <div class="login-input-wrap">
+      <input type="password" id="login-password" class="login-input" placeholder="Password">
+      <button class="eye-btn" type="button" onclick="togglePass()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+    <div class="login-links">
+      <span>Sign Up</span>
+      <span>Forgot Password?</span>
+    </div>
+    <button class="login-btn-dark" onclick="performLogin()">Sign in</button>
+  </div>
+
+  <!-- HOME -->
+  <div id="screen-home" class="screen">
+    <div class="top-bar">
+      <div class="top-left">
+        <button class="icon-btn" onclick="openProfile()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+        <button class="icon-btn" onclick="location.href='payments.html?tab=pay'">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="blue-dot"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="home-header">
+      <div>
+        <div class="greeting-sub">Hello</div>
+        <div class="greeting-name" id="home-user-name">Mudasir Abbas</div>
+      </div>
+      <div class="header-right-icons">
+        <svg onclick="location.href='accounts.html?tab=mini'" style="cursor:pointer;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <svg onclick="toggleSheet('sheet-accounts','nav-accounts')" style="cursor:pointer;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      </div>
+    </div>
+
+    <div class="balance-stage">
+      <button class="balance-orb" onclick="toggleBalance()">
+        <span class="orb-label" id="orb-text">Show<br>Balance</span>
+      </button>
+
+      <div class="bal-row-wrap">
+        <div class="bal-pill" id="bal-pill">
+          <span class="bal-pill-rs">Rs.</span>
+          <span class="bal-pill-num" id="bal-pill-num">489,990</span>
+        </div>
+        <button class="mic-btn" onclick="openVoiceAssistant()" aria-label="Voice Assistant">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </button>
+      </div>
+
+      <div class="last-tx-row" id="last-tx-row" onclick="location.href='accounts.html?tab=mini'">
+        <div class="last-tx-item">
+          <div class="last-tx-text right">
+            <span class="last-tx-lbl">LAST DEBIT</span>
+            <span class="last-tx-amt" id="last-debit-val">Rs. 10</span>
+          </div>
+          <div class="tx-dot debit">↑</div>
+        </div>
+        <div class="last-tx-item">
+          <div class="tx-dot credit">↓</div>
+          <div class="last-tx-text">
+            <span class="last-tx-lbl">LAST CREDIT</span>
+            <span class="last-tx-amt" id="last-credit-val">Rs. 50,000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE (3-TAP ADMIN TRIGGER) -->
+  <div id="screen-profile" class="screen no-nav">
+    <div class="top-bar">
+      <button class="pill-btn" onclick="showScreen('screen-swipe')">Log Out</button>
+      <button class="icon-btn" onclick="showScreen('screen-home')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+    </div>
+
+    <div class="profile-card" onclick="handleAdminTap()">
+      <div class="profile-initials" id="profile-initials">MA</div>
+      <div class="profile-name" id="profile-user-name">Mudasir Abbas</div>
+      <div class="profile-acc" id="profile-user-acc">334798918</div>
+      <div class="profile-btn-row" onclick="event.stopPropagation()">
+        <button class="profile-pill" onclick="handleAdminTap()">Profile</button>
+        <button class="profile-pill" onclick="handleAdminTap()">Settings</button>
+      </div>
+    </div>
+
+    <div class="menu-list-card">
+      <button class="menu-list-item" onclick="showScreen('screen-home')"><span>Dashboard</span></button>
+      <button class="menu-list-item" onclick="location.href='accounts.html?tab=mini'"><span>Notifications</span></button>
+      <button class="menu-list-item" onclick="showToast('Complaint Portal')"><span>Complaint</span></button>
+    </div>
+
+    <div class="two-col-cards">
+      <button class="sq-card" onclick="location.href='accounts.html?tab=statement'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Account<br>Statement</span>
+      </button>
+      <button class="sq-card" onclick="location.href='payments.html?tab=pay'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Payee<br>Management</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- BACKDROP & BOTTOM SHEETS -->
+  <div id="sheet-backdrop" class="sheet-backdrop" onclick="closeAllSheets()"></div>
+
+  <div id="sheet-accounts" class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title" onclick="handleAdminTap()">Accounts</div>
+    <div class="grid-menu">
+      <button class="grid-tile img-only" onclick="location.href='accounts.html?tab=limits'"><img src="list of accounts.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='accounts.html?tab=mini'"><img src="new statement.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='accounts.html?tab=statement'"><img src="account statement.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='accounts.html?tab=cards'"><img src="card management.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='accounts.html?tab=cheque'"><img src="cheque management.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='accounts.html?tab=wht'"><img src="withholding.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='accounts.html?tab=savings'"><img src="saving investment.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='accounts.html?tab=digital'"><img src="digital transaction.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='accounts.html?tab=certificates'"><img src="certificate.jpg" alt=""></button>
+    </div>
+  </div>
+
+  <div id="sheet-payments" class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">Payments</div>
+    <div class="grid-menu">
+      <button class="grid-tile img-only" onclick="location.href='payments.html?tab=pay'"><img src="pay.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='payments.html?tab=bills'"><img src="bills.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='payments.html?tab=mobile'"><img src="mobiles.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='payments.html?tab=donations'"><img src="donation.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='payments.html?tab=qr'"><img src="Qr.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='payments.html?tab=schedule'"><img src="schedule.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='payments.html?tab=remittances'"><img src="remittancs.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='payments.html?tab=invoice'"><img src="order details.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="location.href='payments.html?tab=requests'"><img src="pay with Islam.jpg" alt=""></button>
+    </div>
+  </div>
+
+  <div id="sheet-services" class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">Services</div>
+    <div class="grid-menu">
+      <button class="grid-tile img-only" onclick="showToast('Car Loan')"><img src="car loan.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="openProfile()"><img src="profile update.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="showToast('Deals & Discounts')"><img src="claim documents.jpg" alt=""></button>
+      <button class="grid-tile img-only" onclick="showToast('Favourites')"><img src="favourite.jpg" alt=""></button>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav" id="bottom-nav" style="display:none;">
+    <button class="nav-item img-only" id="nav-accounts" onclick="toggleSheet('sheet-accounts','nav-accounts')">
+      <img src="account.jpg" alt="">
+    </button>
+    <button class="nav-item img-only" id="nav-payments" onclick="toggleSheet('sheet-payments','nav-payments')">
+      <img src="payment.jpg" alt="">
+    </button>
+    <button class="nav-item img-only" id="nav-services" onclick="toggleSheet('sheet-services','nav-services')">
+      <img src="service.jpg" alt="">
+    </button>
+  </nav>
+
+  <!-- LOCATION ALERT -->
+  <div id="location-alert" class="alert-overlay">
+    <div class="alert-sheet">
+      <button class="alert-close" onclick="dismissLocation()">✕</button>
+      <div class="alert-icon-blue">!</div>
+      <div class="alert-title">Alert!</div>
+      <div class="alert-msg">Please enable device location to continue using UBL Digital services.</div>
+      <button class="alert-btn primary" onclick="enableLocation()">Enable Location</button>
+    </div>
+  </div>
+
+  <!-- BIOMETRIC MODAL -->
+  <div id="biometric-modal" class="alert-overlay">
+    <div class="alert-sheet">
+      <button class="alert-close" onclick="closeBio()">✕</button>
+      <img src="a.png" class="app-logo" style="width:62px;height:62px;margin:4px auto 10px;" alt="Logo">
+      <div class="alert-title">Biometric Sign In</div>
+      <div class="alert-msg" style="margin-bottom:8px;">Touch the fingerprint sensor to sign in</div>
+      <div class="bio-circle" onclick="confirmBio()">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
+      </div>
+      <button class="alert-btn" onclick="closeBio(); showScreen('screen-login');">Use Password</button>
+    </div>
+  </div>
+
+
+  <!-- ENABLE FINGERPRINT PROMPT MODAL -->
+  <div id="fp-setup-modal" class="alert-overlay">
+    <div class="alert-sheet">
+      <img src="a.png" class="app-logo" style="width:58px;height:58px;margin:4px auto 10px;" alt="Logo">
+      <div class="alert-title">Enable Fingerprint?</div>
+      <div class="alert-msg">Would you like to enable fingerprint sign-in for faster login next time?</div>
+      <div style="display:flex;gap:10px;">
+        <button class="alert-btn" onclick="skipFingerprintSetup()">Not Now</button>
+        <button class="alert-btn primary" onclick="enableFingerprintSetup()">Enable</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PIN MODAL -->
+  <div id="pin-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title">Admin Password</div>
+      <input type="password" id="admin-pin-input" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••">
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closePinModal()">Cancel</button>
+        <button class="btn-confirm" onclick="verifyPin()">Unlock</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  let state = loadState();
+  let balanceVisible = false;
+  let activeSheet = null;
+  let tapCount = 0, tapTimer = null;
+  let splashMoved = false;
+
+  function syncHome() {
+    state = loadState();
+    document.getElementById("home-user-name").textContent = state.sender.name;
+    document.getElementById("profile-user-name").textContent = state.sender.name;
+    document.getElementById("profile-user-acc").textContent = state.sender.account;
+    document.getElementById("profile-initials").textContent = getInitials(state.sender.name);
+
+    document.getElementById("orb-text").innerHTML = balanceVisible ? "Hide<br>Balance" : "Show<br>Balance";
+    document.getElementById("bal-pill-num").textContent = Number(state.sender.balance || 0).toLocaleString("en-PK");
+    document.getElementById("bal-pill").classList.toggle("show", balanceVisible);
+    document.getElementById("last-tx-row").classList.toggle("show", balanceVisible);
+
+    const lastDeb = state.transactions.find(t => t.type === "debit");
+    const lastCred = state.transactions.find(t => t.type === "credit");
+    document.getElementById("last-debit-val").textContent = lastDeb ? formatPKR(lastDeb.amount) : "Rs. 0";
+    document.getElementById("last-credit-val").textContent = lastCred ? formatPKR(lastCred.amount) : "Rs. 0";
+  }
+
+  function showScreen(id, skipLoader) {
+    const doSwitch = () => {
+      closeAllSheets();
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      const el = document.getElementById(id);
+      el.classList.add("active");
+      document.getElementById("bottom-nav").style.display = el.classList.contains("no-nav") ? "none" : "flex";
+    };
+    if (skipLoader || id === "screen-splash") {
+      doSwitch();
+    } else if (typeof window.withGlobalLoader === "function") {
+      window.withGlobalLoader(doSwitch);
+    } else {
+      doSwitch();
+    }
+  }
+
+  function toggleBalance() { balanceVisible = !balanceVisible; syncHome(); }
+  function openProfile() { syncHome(); showScreen("screen-profile"); }
+
+  function closeAllSheets() {
+    document.querySelectorAll(".bottom-sheet").forEach(s => s.classList.remove("open"));
+    document.getElementById("sheet-backdrop").classList.remove("open");
+    document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+    activeSheet = null;
+  }
+
+  function toggleSheet(sheetId, navId) {
+    if (activeSheet === sheetId) { closeAllSheets(); return; }
+    closeAllSheets();
+    document.getElementById(sheetId).classList.add("open");
+    document.getElementById("sheet-backdrop").classList.add("open");
+    document.getElementById(navId).classList.add("active");
+    activeSheet = sheetId;
+  }
+
+  let locationVerified = false;
+
+  function enableLocation() {
+    if (window.Android && typeof window.Android.enableLocation === "function") {
+      try { window.Android.enableLocation(); } catch (e) {}
+      return; // Wait for Android callback onLocationEnabled()
+    }
+    // Fallback for browser testing
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        () => { window.onLocationEnabled(); },
+        () => { window.onLocationDenied(); },
+        { timeout: 5000 }
+      );
+    } else {
+      showToast("Please enable device location");
+    }
+  }
+
+  window.onLocationEnabled = function() {
+    locationVerified = true;
+    splashMoved = true;
+    document.getElementById("location-alert").classList.remove("open");
+    showScreen("screen-swipe");
+  };
+
+  window.onLocationDenied = function() {
+    locationVerified = false;
+    showToast("Location is required to continue");
+    document.getElementById("location-alert").classList.add("open");
+  };
+
+  function dismissLocation() {
+    if (!locationVerified) {
+      showToast("Please enable device location first");
+      return;
+    }
+    splashMoved = true;
+    document.getElementById("location-alert").classList.remove("open");
+    showScreen("screen-swipe");
+  }
+
+  let sy = 0;
+  document.getElementById("screen-swipe").addEventListener("touchstart", e => sy = e.changedTouches[0].screenY, { passive: true });
+  document.getElementById("screen-swipe").addEventListener("touchend", e => {
+    if (sy - e.changedTouches[0].screenY > 45) handleSwipeSignIn();
+  }, { passive: true });
+
+  function handleSwipeSignIn() {
+    state = loadState();
+    if (state.isLoggedInOnce && state.fingerprintEnabled) {
+      document.getElementById("biometric-modal").classList.add("open");
+      if (window.Android && typeof window.Android.requestBiometric === "function") {
+        try { window.Android.requestBiometric(); } catch (e) {}
+      }
+    } else {
+      showScreen("screen-login");
+    }
+  }
+
+  window.onBiometricSuccess = () => confirmBio();
+  window.onBiometricFailed = () => showToast("Fingerprint not recognized");
+  function closeBio() { document.getElementById("biometric-modal").classList.remove("open"); }
+  function confirmBio() { closeBio(); sessionStorage.setItem("ubl_unlocked", "1"); syncHome(); showScreen("screen-home"); }
+
+  function togglePass() {
+    const p = document.getElementById("login-password");
+    p.type = p.type === "password" ? "text" : "password";
+  }
+
+  function performLogin() {
+    const u = (document.getElementById("login-username").value || "").trim().toLowerCase().replace(/[\s:]/g, "");
+    const p = (document.getElementById("login-password").value || "").trim().toLowerCase().replace(/\s+/g, "");
+    if (u === "mudasir1233" && p === "mudasir110") {
+      state.isLoggedInOnce = true;
+      saveState(state);
+      if (!state.fingerprintEnabled) {
+        document.getElementById("fp-setup-modal").classList.add("open");
+      } else {
+        sessionStorage.setItem("ubl_unlocked", "1");
+        syncHome();
+        showScreen("screen-home");
+      }
+    } else {
+      showToast("Invalid username or password");
+    }
+  }
+
+  function enableFingerprintSetup() {
+    state.fingerprintEnabled = true;
+    saveState(state);
+    document.getElementById("fp-setup-modal").classList.remove("open");
+    showToast("Fingerprint enabled!");
+    sessionStorage.setItem("ubl_unlocked", "1");
+    syncHome();
+    showScreen("screen-home");
+  }
+
+  function skipFingerprintSetup() {
+    state.fingerprintEnabled = false;
+    saveState(state);
+    document.getElementById("fp-setup-modal").classList.remove("open");
+    sessionStorage.setItem("ubl_unlocked", "1");
+    syncHome();
+    showScreen("screen-home");
+  }
+
+  function handleAdminTap() {
+    tapCount++;
+    clearTimeout(tapTimer);
+    if (tapCount >= 3) {
+      tapCount = 0;
+      document.getElementById("admin-pin-input").value = "";
+      document.getElementById("pin-modal").classList.add("open");
+      return;
+    }
+    tapTimer = setTimeout(() => tapCount = 0, 700);
+  }
+  function closePinModal() { document.getElementById("pin-modal").classList.remove("open"); }
+  function verifyPin() {
+    if (document.getElementById("admin-pin-input").value.trim() === "0000") {
+      location.href = "admin.html";
+    } else {
+      showToast("Wrong Password");
+    }
+  }
+
+  /* Strict Location Startup Flow */
+  syncHome();
+  if (sessionStorage.getItem("ubl_unlocked") === "1") {
+    showScreen("screen-home", true);
+  } else {
+    setTimeout(() => {
+      if (window.Android && typeof window.Android.isLocationEnabled === "function") {
+        try {
+          if (window.Android.isLocationEnabled()) {
+            window.onLocationEnabled();
+            return;
+          }
+        } catch (e) {}
+      }
+      document.getElementById("location-alert").classList.add("open");
+    }, 1200);
+  }
+</script>
+
+<script>
+(function() {
+  // 1. Inject Global Loader HTML
+  if (!document.getElementById('global-loader')) {
+    const div = document.createElement('div');
+    div.id = 'global-loader';
+    div.className = 'global-loader-overlay';
+    div.innerHTML = '<div class="global-loader-box"><div class="global-loader-ring"></div></div>';
+    document.body.appendChild(div);
+  }
+
+  // Random delay between 2s, 3s, 4s, 5s, 6s
+  window.getRandomLoaderMs = function() {
+    const options = [2000, 3000, 4000, 5000, 6000];
+    return options[Math.floor(Math.random() * options.length)];
+  };
+
+  window.withGlobalLoader = function(callback, customMs) {
+    const el = document.getElementById('global-loader');
+    const ms = customMs || window.getRandomLoaderMs();
+    if (el) el.classList.add('open');
+    setTimeout(() => {
+      if (el) el.classList.remove('open');
+      if (typeof callback === 'function') callback();
+    }, ms);
+  };
+
+  // Show loader briefly on page load
+  window.addEventListener('DOMContentLoaded', () => {
+    const el = document.getElementById('global-loader');
+    if (el) {
+      el.classList.add('open');
+      setTimeout(() => el.classList.remove('open'), 2000);
+    }
+  });
+
+  // Intercept navigation links so every page transition shows 2-6s loader
+  window.navigateWithLoader = function(url) {
+    window.withGlobalLoader(() => {
+      window.location.href = url;
+    });
+  };
+
+  // Override scheduleTransactionAlert to ALWAYS call Android Notification after 3 seconds
+  const origAlert = window.scheduleTransactionAlert;
+  window.scheduleTransactionAlert = function(type, amount, partyName, bank, accNo, txId) {
+    if (typeof origAlert === 'function') {
+      try { origAlert(type, amount, partyName, bank, accNo, txId); } catch(e) {}
+    }
+    const isCredit = (type === 'credit');
+    const title = isCredit ? 'UBL Digital - Money Received' : 'UBL Digital - Transaction Alert';
+    const amtStr = 'Rs. ' + Number(amount || 0).toLocaleString('en-PK');
+    const body = isCredit
+      ? `${amtStr} received from ${partyName} (${bank}) in your UBL A/C ${accNo}. TxID: ${txId}`
+      : `${amtStr} sent to ${partyName} (${bank}) from your UBL A/C ${accNo}. TxID: ${txId}`;
+
+    setTimeout(() => {
+      if (window.Android && typeof window.Android.showNotification === 'function') {
+        window.Android.showNotification(title, body);
+      } else if (window.AndroidBridge && typeof window.AndroidBridge.showNotification === 'function') {
+        window.AndroidBridge.showNotification(title, body);
+      } else if (window.AndroidNotification && typeof window.AndroidNotification.showNotification === 'function') {
+        window.AndroidNotification.showNotification(title, body);
+      }
+    }, 3000);
+  };
+})();
+</script>
+
+</body>
+</html>

@@ -648,3 +648,39 @@ html, body {
   font-weight: 800;
   cursor: pointer;
 }
+
+
+/* Global Sleek Circular Loader (Dark/Grey Circle + Thin Rotating Line) */
+.global-loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.28);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+}
+.global-loader-overlay.open {
+  display: flex;
+}
+.global-loader-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(30, 32, 36, 0.88);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.global-loader-ring {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  border-top: 2px solid #ffffff;
+  animation: globalSpin 0.75s linear infinite;
+}
+@keyframes globalSpin {
+  to { transform: rotate(360deg); }
+}
